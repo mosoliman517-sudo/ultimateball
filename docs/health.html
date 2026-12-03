@@ -25,7 +25,7 @@ function card(a,state,word,b){const c=el("div","card"),r=el("div","row");r.appen
    for(const w of s.warnings||[])box.append(card("Warning","warn","Check",[w]));
    box.append(card("Last sync",s.ok?"ok":"bad",s.ok?"Healthy":"Problem",["Last success: "+ago(s.last_success),"Last failure: "+ago(s.last_failure)]))}
   catch(e){unknown++;box.append(card("Sync status","warn","Unknown",[e.message]))}
-  else try{for(const n of["football","fixtures","basketball","chess"]){let s;try{s=await get(`https://raw.githubusercontent.com/${O}/${repo}/main/docs/data/status/${n}.json?t=${Date.now()}`)}catch(e){if(/404/.test(e.message))continue;throw e}
+  else try{for(const n of["football","fixtures","basketball","chess","facts","photos"]){let s;try{s=await get(`https://raw.githubusercontent.com/${O}/${repo}/main/docs/data/status/${n}.json?t=${Date.now()}`)}catch(e){if(/404/.test(e.message))continue;throw e}
    if(!s.ok)bad++;box.append(card(s.feed||n,s.ok?"ok":"bad",s.ok?"Working":"Failed",["Last success: "+ago(s.lastSuccess),s.error]))}}
   catch(e){unknown++;box.append(card("Feeds","warn","Unknown",[e.message]))}
   try{const j=await get(`https://api.github.com/repos/${O}/${repo}/actions/runs?per_page=100`),by={};
