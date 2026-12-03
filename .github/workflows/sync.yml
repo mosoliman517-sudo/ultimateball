@@ -28,6 +28,8 @@ jobs:
             /02_processed_data/*.json
             /docs/football/data.*.js
             /docs/basketball/data.*.js
+            /docs/chess/data.*.js
+            /docs/chess/events.*.js
           sparse-checkout-cone-mode: false
       - uses: actions/setup-python@v5
         with:
@@ -44,7 +46,7 @@ jobs:
         continue-on-error: true
         run: |
           cp -r docs/img img
-          if git diff --quiet -- packs site; then echo "no data changes"; exit 0; fi
+          if git diff --quiet -- packs site docs/chessroom.html; then echo "no data changes"; exit 0; fi
           python3 pipelines/kpop_audit.py
           python3 build.py
           python3 -m unittest discover -s tests
@@ -55,7 +57,7 @@ jobs:
         run: |
           git config user.name "ultimateball bot"
           git config user.email "bot@users.noreply.github.com"
-          git diff --quiet -- packs site && exit 0
+          git diff --quiet -- packs site docs/chessroom.html && exit 0
           git add packs site/bk_history.json docs
           git commit -m "Data refresh"
           git pull --rebase --autostash && git push

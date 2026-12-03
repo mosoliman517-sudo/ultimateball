@@ -3,7 +3,7 @@ Cloud refresh, run by .github/workflows/sync.yml (no Mac, no Claude). BK_DIR mus
 Each step works on its own packs, is checked, and is rolled back if the check fails, so one bad source cannot spoil the site.
 Writes sync_status.json (published on the `status` branch, read by /health). Exit code 1 when any step failed.
 """
-import collections, datetime, json, os, re, shutil, sys, traceback
+import collections, datetime, glob, hashlib, json, os, re, sys, traceback
 import requests
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -79,6 +79,44 @@ def kpop(warn):
     return {"new_songs": len(added), "titles": [f"{s['by']} - {s['n']}" for s in added][:30]}
 
 
+def chess(warn):
+    """World rankings, championships and tournaments in the chess room. Data only: the room's code stays as pipelines/chess_lab.py built it."""
+    def read(path, head):
+        t = open(path, encoding="utf-8").read()
+        if not t.startswith(head): raise ValueError(f"{os.path.basename(path)} no longer starts with {head}")
+        return json.loads(t[len(head):].rstrip().rstrip(";"))
+    def one(folder, stem):
+        f = glob.glob(os.path.join(folder, stem + ".*.js"))
+        if len(f) != 1: raise ValueError(f"expected one {stem} file in {folder}, found {len(f)}")
+        return f[0]
+    lab, src, page = os.path.join(ROOT, "docs", "lab"), os.path.join(BK, "docs", "chess"), os.path.join(ROOT, "docs", "chessroom.html")
+    D, V = "window.__BK_DATA=", "window.__BK_EV="
+    old_d, old_v = one(lab, "data"), one(lab, "events")
+    d, v, nd, nv = read(old_d, D), read(old_v, V), read(one(src, "data"), D), read(one(src, "events"), V)
+    for k in ("champ", "ratings"):
+        if set(nd[k]) != set(d[k]) or len(nd[k]["players"]) < 0.8 * len(d[k]["players"]): raise ValueError(f"chess {k} changed shape or lost players")
+    if set(nv) != set(v) or len(nv["events"]) < 0.8 * len(v["events"]): raise ValueError("chess tournaments changed shape or shrank")
+    for k, x in nd["ratings"]["lists"].items():
+        if k not in d["ratings"]["lists"] or len(x) < 0.8 * len(d["ratings"]["lists"][k]): raise ValueError(f"chess list {k} shrank")
+    days = (datetime.date.today() - datetime.date.fromisoformat(nd["ratings"]["asOf"])).days
+    if days > 35: warn.append(f"Chess rankings on the main site are {days} days old")
+    changed = any(nd[k] != d[k] for k in ("champ", "ratings", "events")) or nv != v
+    if changed:
+        dump = lambda x: json.dumps(x, ensure_ascii=False, separators=(",", ":"))
+        name = lambda stem, t: f"{stem}.{hashlib.sha1(t.encode()).hexdigest()[:10]}.js"
+        vt = V + dump(nv) + ";"; vn = name("events", vt)
+        for k in ("champ", "ratings", "events"): d[k] = nd[k]
+        d["eventsFile"] = "lab/" + vn
+        dt = D + dump(d) + ";"; dn = name("data", dt)
+        if "supabase.co" in dt + vt: raise ValueError("the main site's database address is in the chess data")
+        html = open(page, encoding="utf-8").read(); was = os.path.basename(old_d)
+        if was not in html: raise ValueError("chessroom.html does not load " + was)
+        os.remove(old_d); os.remove(old_v)
+        for f, t in ((dn, dt), (vn, vt)): open(os.path.join(lab, f), "w", encoding="utf-8").write(t)
+        open(page, "w", encoding="utf-8").write(html.replace(was, dn))
+    return {"rankings": nd["ratings"]["list"], "data_as_of": nd["ratings"]["asOf"], "tournaments": len(nv["events"]), "updated": changed}
+
+
 def database(warn):
     """Only a reachability check with the public key already in the page."""
     s = open(os.path.join(ROOT, "site", "social.js"), encoding="utf-8").read()
@@ -90,7 +128,7 @@ def database(warn):
 
 STEPS = [("football", football, ["packs/football.json"]), ("basketball", basketball, ["packs/basketball.json"]),
          ("lineups", lineups, ["packs/football.json", "packs/basketball.json"]), ("season tables", history, ["site/bk_history.json"]),
-         ("k-pop songs", kpop, ["packs/kpop.json"]), ("accounts database", database, [])]
+         ("k-pop songs", kpop, ["packs/kpop.json"]), ("chess room", chess, []), ("accounts database", database, [])]
 
 
 def check(before):
@@ -115,7 +153,7 @@ def main():
             before[f] = (collections.Counter(x["kind"] for x in d.get("items", [])), len(keep[p]))
         try:
             detail = fn(status["warnings"]); check(before)
-            status["steps"][name] = {"ok": True, "detail": detail, "changed": any(open(p, "rb").read() != b for p, b in keep.items())}
+            status["steps"][name] = {"ok": True, "detail": detail, "changed": any(open(p, "rb").read() != b for p, b in keep.items()) or bool(detail.get("updated"))}
         except Exception as e:
             for p, b in keep.items(): open(p, "wb").write(b)
             traceback.print_exc(); status["ok"] = False
