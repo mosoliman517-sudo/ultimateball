@@ -47,7 +47,7 @@ def parse_members(w, group, strict=True, skip=()):
         if strict and not re.search(r"\d{4}\s*[–—-]\s*(?:present|\d{4})|present", row, re.I): continue   # a member row has a years-active cell; footnote rows do not
         for l in LINK.finditer(row):
             title, disp = l.group(1).strip(), (l.group(2) or l.group(1)).strip()
-            if ":" in title or key(title) == key(group) or key(title) in skip or key(disp) in skip or re.search(r"Entertainment|Records|Wikipedia", title): continue
+            if re.match(r"(File|Image|Category|Template|Help|User|w|wikipedia)\s*:", title, re.I) or key(title) == key(group) or key(title) in skip or key(disp) in skip or re.search(r"Entertainment|Records|Wikipedia", title): continue
             out.append((title, re.sub(r"\s*\(.*?\)$", "", disp).strip())); break
     return out
 def infobox(w):
@@ -61,7 +61,7 @@ def links_of(txt):
     out = []
     for l in LINK.finditer(txt or ""):
         t, dsp = l.group(1).strip(), (l.group(2) or l.group(1)).strip()
-        if ":" not in t: out.append((t, re.sub(r"\s*\(.*?\)$", "", dsp).strip()))
+        if not re.match(r"(File|Image|Category|Template|Help|User|w|wikipedia)\s*:", t, re.I): out.append((t, re.sub(r"\s*\(.*?\)$", "", dsp).strip()))
     return out
 def clean(t):
     t = re.sub(r"\[\[(?:[^\]|]*\|)?([^\]]*)\]\]", r"\1", t or ""); t = re.sub(r"\{\{.*?\}\}|<[^>]*>|'''|''|\*", "", t)
