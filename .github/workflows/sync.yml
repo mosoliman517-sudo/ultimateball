@@ -1,5 +1,5 @@
 name: Refresh data
-# Keeps ultimateball's data fresh without a Mac or Claude. Reads ballknowledge's public repo (football, basketball) and Apple (K-pop songs).
+# Keeps ultimateball's data fresh without a Mac or Claude. Reads ballknowledge's public repo (football, basketball, chess) and Apple (K-pop songs).
 # Commits (and so redeploys) only when data really changed. Run status goes to the `status` branch, which never deploys.
 on:
   schedule:
