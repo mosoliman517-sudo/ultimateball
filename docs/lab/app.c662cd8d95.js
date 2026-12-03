@@ -4778,6 +4778,8 @@ addEventListener("keydown", (e) => { if (e.key === "Escape" && !/INPUT|TEXTAREA/
 addEventListener("hashchange", labRoute);
 { let light = false; try { const v = localStorage.getItem("gp_look"); light = v === "light" || (v === "device" && matchMedia("(prefers-color-scheme: light)").matches); } catch (e) { /* dark */ }
   document.documentElement.setAttribute("data-theme", light ? "light" : "classic"); }
+{ const e = CP_EVENTS.open.find((x) => x.v === "wcc"), d = new Date().toISOString().slice(0, 10);   /* 24 Nov to 11 Dec 2026: the label follows the date */
+  if (e && d >= "2026-11-24") e.badge = d <= "2026-12-11" ? ["soon", "On now"] : ["done", "Finished"]; }
 labRoute();
 
 /* slow device? measure two seconds while the tab is visible, and switch to lighter visuals only if it is clearly low */
