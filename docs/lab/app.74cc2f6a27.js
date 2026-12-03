@@ -4780,6 +4780,15 @@ addEventListener("hashchange", labRoute);
   document.documentElement.setAttribute("data-theme", light ? "light" : "classic"); }
 { const e = CP_EVENTS.open.find((x) => x.v === "wcc"), d = new Date().toISOString().slice(0, 10);   /* 24 Nov to 11 Dec 2026: the label follows the date */
   if (e && d >= "2026-11-24") e.badge = d <= "2026-12-11" ? ["soon", "On now"] : ["done", "Finished"]; }
+/* The match in one request. One request per game made Lichess answer 429 for some of them, and the score was then added up from the rest. */
+whFetch = async (force) => {
+  if (!force && WH.d && Date.now() - WH.at < 12000) return;
+  const get = async (u, o) => { for (let k = 0; ; k++) { const r = await fetch(u, o); if (r.ok) return r; if (r.status !== 429 || k === 2) throw new Error("http " + r.status); await new Promise((f) => setTimeout(f, 4000 * (k + 1))); } };
+  const d = await (await get(`${LI}/${WH.tour}`, { headers: { Accept: "application/json" } })).json(), txt = await (await get(`${LI}/${WH.tour}.pgn`)).text(), games = {};
+  txt.split(/\n\n(?=\[Event )/).map((x) => x.trim()).filter(Boolean).forEach((x) => { const m = x.match(/\[BroadcastURL "[^"]*\/([A-Za-z0-9]{8})"\]/), r = m && d.rounds.find((y) => y.id === m[1]); if (r && (r.finished || r.ongoing || r.startsAt <= Date.now())) games[r.id] = { g: liParse(x), fin: !!r.finished }; });
+  if (d.rounds.some((r) => r.finished && !(games[r.id] && games[r.id].g && games[r.id].g.h.Result && games[r.id].g.h.Result !== "*"))) throw new Error("a finished game is missing");
+  WH.d = d; WH.games = games; WH.at = Date.now();
+};
 labRoute();
 
 /* slow device? measure two seconds while the tab is visible, and switch to lighter visuals only if it is clearly low */
