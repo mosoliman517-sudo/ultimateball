@@ -7,7 +7,7 @@ Run after build_packs.py:  python3 pipelines/lineups.py
 import json, os
 
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
-BK = os.path.expanduser("~/Desktop/football-prediction-model/02_processed_data")
+BK = os.path.join(os.environ.get("BK_DIR") or os.path.expanduser("~/Desktop/football-prediction-model"), "02_processed_data")
 
 def add(world, new):
     p = os.path.join(ROOT, "packs", world + ".json"); d = json.load(open(p, encoding="utf-8"))

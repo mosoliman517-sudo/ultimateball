@@ -15,19 +15,15 @@ ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
 P = os.path.join(ROOT, "packs", "kpop.json")
 CACHE = os.path.join(ROOT, "packs", "_itunes_cache.json")   # raw answers, so a re-run does not ask Apple again
 norm = lambda s: re.sub(r"[^a-z0-9]", "", unicodedata.normalize("NFKD", s or "").encode("ascii", "ignore").decode().lower())
-SKIP = re.compile(r"\b(mixed|remixed|remixx|inst|instrumental|remix|mix|ver|version|sped|slowed|live|acoustic|karaoke|english|japanese|chinese|japan|edit|demo|acapella|a cappella|orchestra|piano|intro|outro|interlude|skit|mr removed|reprise|clean|radio)\b", re.I)
 PER_ALBUM = 9
 QUOTA = {1: 90, 2: 70, 3: 50}
 OLDER = 50   # on top of the recent ones, for the legacy four: their best-known songs from before 2022
-# live recordings, edits and spoken tracks that the version words above do not catch
-SKIP_MORE = re.compile(r"\b(arena tour|dome tour|world tour|concert|voice memo|commentary|medley|full length|edition|interview|eng|jpn?)\b|\bbts on\b|~|ano bashode", re.I)
-SKIP_ALBUM = re.compile(r"\b(arena tour|dome tour|world tour|concert|commentary|interview)\b", re.I)   # "Edition" albums are real releases
-CREDIT = re.compile(r"\s*[\(\[](from|music from|sung by|prod|feat|with)\b[^\)\]]*[\)\]]|\s*[\(\[][^\)\]]*\bost[\)\]]", re.I)   # credits are not part of the title
 LEGACY_ALL_YEARS = {"twice", "bts", "blackpink", "izone"}   # these four draw from their whole careers; everyone else from 2022 on
 
 d = json.load(open(P, encoding="utf-8"))
 import sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from kpop_filters import SKIP, SKIP_MORE, SKIP_ALBUM, CREDIT
 from kpop_named import NAMED, key as nkey   # only the groups you named: the rest of the data is never fetched
 NAMEDK = {nkey(n) for n in NAMED}
 groups = [x for x in d["items"] if x["kind"] == "group" and nkey(x["n"]) in NAMEDK]

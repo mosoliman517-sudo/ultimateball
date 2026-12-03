@@ -1,0 +1,87 @@
+name: Refresh data
+# Keeps ultimateball's data fresh without a Mac or Claude. Reads ballknowledge's public repo (football, basketball) and Apple (K-pop songs).
+# Commits (and so redeploys) only when data really changed. Run status goes to the `status` branch, which never deploys.
+on:
+  schedule:
+    - cron: "40 9 * * *"
+    - cron: "40 21 * * *"
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [".github/workflows/sync.yml", "pipelines/cloud_sync.py"]
+permissions:
+  contents: write
+concurrency:
+  group: refresh-data
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          repository: mosoliman517-sudo/football-prediction-model
+          path: .bk
+          persist-credentials: false
+          sparse-checkout: |
+            /02_processed_data/*.json
+            /docs/football/data.*.js
+            /docs/basketball/data.*.js
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - run: pip install requests pillow
+      - name: Refresh the data
+        id: sync
+        continue-on-error: true
+        env:
+          BK_DIR: ${{ github.workspace }}/.bk
+        run: python3 pipelines/cloud_sync.py
+      - name: Build and test
+        id: build
+        continue-on-error: true
+        run: |
+          cp -r docs/img img
+          if git diff --quiet -- packs site; then echo "no data changes"; exit 0; fi
+          python3 pipelines/kpop_audit.py
+          python3 build.py
+          python3 -m unittest discover -s tests
+      - name: Publish
+        id: publish
+        if: steps.build.outcome == 'success'
+        continue-on-error: true
+        run: |
+          git config user.name "ultimateball bot"
+          git config user.email "bot@users.noreply.github.com"
+          git diff --quiet -- packs site && exit 0
+          git add packs site/bk_history.json docs
+          git commit -m "Data refresh"
+          git pull --rebase --autostash && git push
+      - name: Publish the run status
+        if: always()
+        run: |
+          python3 - <<'P'
+          import json, os
+          try: s = json.load(open("sync_status.json"))
+          except Exception: s = {"site": "ultimateball", "ok": False, "steps": {}, "warnings": ["the refresh script did not finish"]}
+          s["build"], s["publish"] = "${{ steps.build.outcome }}", "${{ steps.publish.outcome }}"
+          s["ok"] = bool(s.get("ok")) and s["build"] == "success" and s["publish"] == "success"
+          s["run"] = "https://github.com/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+          os.makedirs("/tmp/st", exist_ok=True)
+          try:
+              import urllib.request
+              old = json.load(urllib.request.urlopen("https://raw.githubusercontent.com/${{ github.repository }}/status/sync_status.json", timeout=20))
+          except Exception: old = {}
+          import datetime; t = datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="seconds")
+          s["last_success"] = t if s["ok"] else old.get("last_success")
+          s["last_failure"] = old.get("last_failure") if s["ok"] else t
+          json.dump(s, open("/tmp/st/sync_status.json", "w"), ensure_ascii=False, indent=1)
+          json.dump({"git": {"deploymentEnabled": False}}, open("/tmp/st/vercel.json", "w"))
+          P
+          cd /tmp/st && git init -q -b status && git add . && git -c user.name="ultimateball bot" -c user.email="bot@users.noreply.github.com" commit -qm "Run status"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" status
+      - name: Fail the run if anything went wrong (GitHub then emails the owner)
+        if: steps.sync.outcome != 'success' || steps.build.outcome != 'success' || steps.publish.outcome != 'success'
+        run: exit 1

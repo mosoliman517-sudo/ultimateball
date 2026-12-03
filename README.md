@@ -58,6 +58,16 @@ Younger groups only (debut 2015 on, plus BTS by request); groups from 2020 on we
 - **Ranked seasons, player links, watching live** (`site/online_extras.js`): shared boards and links need `db/003_seasons_profiles.sql` run once.
 - **Sidekick voices** (`site/voice.js`, `pipelines/make_voices.py`): recorded clips in `docs/voice/`, one Kokoro voice per sidekick. Lines ballknowledge already recorded are copied (some are its expressive Chatterbox takes). Extra lines are in `site/more_lines.js`. After changing any line, run `~/Desktop/football-prediction-model/.venv-tts/bin/python pipelines/make_voices.py` and commit `docs/voice/`.
 
+## Automatic updates (no Mac, no Claude)
+
+`.github/workflows/sync.yml` runs in GitHub's cloud at 09:40 and 21:40 UTC (GitHub often starts late) and on demand from the Actions tab.
+It checks out ballknowledge's public repo and runs `pipelines/cloud_sync.py`: footballers (club, caps, value, history, new players), managers, NBA players, line-ups, season tables, new K-pop songs (`kpop_new_songs.py`, Apple; only adds), and a check that the accounts database answers.
+- Each step is validated (no duplicate ids, no item kind shrinking by over 2%, no more than 25% of players moving club at once) and rolled back alone if it fails. The K-pop audit, the build and the tests must pass before anything is published.
+- It commits, and so redeploys, only when data changed: Vercel's free 10 GB of deployment storage is full, so each deploy costs old ones.
+- Run status is on the `status` branch (never deployed). `/health` on the site shows both websites' jobs. A failed run emails the repo owner.
+- Not automatic: K-pop line-up changes and pictures (the audit warns), anime, geography, history, food, general. Games data is not stored in Supabase; Supabase holds accounts and scores only.
+- Troubleshooting: open `/health`, then "Open the last run"; re-run from Actions > Refresh data > Run workflow. Locally: `BK_DIR=~/Desktop/football-prediction-model python3 pipelines/cloud_sync.py`.
+
 ## K-pop data: one source, validated
 
 `packs/kpop.json` is the only place group, idol and song facts live; every game reads it. Pipeline, in order:

@@ -9,3 +9,7 @@ prototype.html
 packs/_*
 voice_cb_status.json
 voice_cb.log
+
+# cloud refresh (pipelines/cloud_sync.py)
+/.bk/
+sync_status.json

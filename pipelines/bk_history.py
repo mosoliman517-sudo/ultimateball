@@ -6,7 +6,7 @@ public football and basketball builds (read only). Writes site/bk_history.json.
 import glob, json, os
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-BK = os.path.expanduser("~/Desktop/football-prediction-model")
+BK = os.environ.get("BK_DIR") or os.path.expanduser("~/Desktop/football-prediction-model")
 
 
 def data(sport):

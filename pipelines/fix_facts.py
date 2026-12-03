@@ -7,7 +7,7 @@ Run by itself to correct the existing packs:  python3 pipelines/fix_facts.py
 import json, os, re
 
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
-BK = os.path.expanduser("~/Desktop/football-prediction-model")
+BK = os.environ.get("BK_DIR") or os.path.expanduser("~/Desktop/football-prediction-model")   # BK_DIR: the cloud job checks ballknowledge out beside this repo
 
 # name | capital | other accepted capitals | languages (main first) | currency | continent
 COUNTRIES = """

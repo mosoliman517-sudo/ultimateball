@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex">
+<title>Update health</title>
+<style>
+:root{--bg:#120a1c;--card:#1d122c;--line:#3a2850;--ink:#f6f0ff;--dim:#b7a8cc;--ok:#5fe3a1;--warn:#ffc857;--bad:#ff6b81}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(900px 420px at 80% -10%,#3b1560,transparent),var(--bg);color:var(--ink);font:16px/1.5 system-ui,sans-serif;padding:28px 16px 60px}
+main{max-width:960px;margin:auto}h1{font-size:30px;margin:0 0 4px}h2{font-size:19px;margin:30px 0 10px}p{margin:0 0 10px;color:var(--dim)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin:0 0 10px}
+.row{display:flex;gap:10px;justify-content:space-between;align-items:baseline;flex-wrap:wrap}.row b{font-weight:650}
+.s{font-weight:700}.ok{color:var(--ok)}.warn{color:var(--warn)}.bad{color:var(--bad)}small{color:var(--dim);overflow-wrap:anywhere}a{color:#c9a6ff}
+</style></head><body><main>
+<h1>Update health</h1><p id="top">Checking both websites…</p><div id="out"></div>
+<p><small>Read live from GitHub's public API, which allows 60 checks an hour. Late: no success for over 36 hours for daily jobs, 9 days for weekly, 35 days for monthly. A failing job also emails the repository owner.</small></p>
+</main><script>
+const O="mosoliman517-sudo",REPOS=[["ultimateball","ultimateball (sister site)"],["football-prediction-model","ballknowledge (main site)"]];
+const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
+const ago=t=>{if(!t)return"never";const h=(Date.now()-new Date(t))/36e5;return h<1?Math.max(1,Math.round(h*60))+" min ago":h<48?Math.round(h)+" h ago":Math.round(h/24)+" days ago"};
+const get=async u=>{const r=await fetch(u,{cache:"no-store"});if(!r.ok)throw new Error(u.includes("api.github")&&r.status===403?"GitHub's hourly limit reached, try later":"answer "+r.status);return r.json()};
+const limit=n=>/month/i.test(n)?35*24:/week|facts|photo/i.test(n)?9*24:36;
+function card(a,state,word,b){const c=el("div","card"),r=el("div","row");r.append(el("b","",a),el("span","s "+state,word));c.append(r);for(const l of b)if(l){const d=el("div");d.append(el("small","",l));c.append(d)}return c}
+(async()=>{const out=document.getElementById("out");let bad=0,late=0,unknown=0;
+ for(const[repo,label]of REPOS){out.append(el("h2","",label));const box=el("div");out.append(box);
+  if(repo==="ultimateball")try{const s=await get(`https://raw.githubusercontent.com/${O}/${repo}/status/sync_status.json?t=${Date.now()}`);if(!s.ok)bad++;
+   for(const[n,v]of Object.entries(s.steps||{})){const d=v.detail||{};box.append(card(n,v.ok?"ok":"bad",v.ok?(v.changed?"Updated":"Up to date"):"Failed",[v.error,Object.entries(d).filter(([,x])=>!Array.isArray(x)).map(([k,x])=>k.replace(/_/g," ")+": "+x).join(" · "),(d.titles||[]).join(", ")]))}
+   for(const w of s.warnings||[])box.append(card("Warning","warn","Check",[w]));
+   box.append(card("Last sync",s.ok?"ok":"bad",s.ok?"Healthy":"Problem",["Last success: "+ago(s.last_success),"Last failure: "+ago(s.last_failure)]))}
+  catch(e){unknown++;box.append(card("Sync status","warn","Unknown",[e.message]))}
+  try{const j=await get(`https://api.github.com/repos/${O}/${repo}/actions/runs?per_page=100`),by={};
+   for(const r of j.workflow_runs)if(!/pages build/i.test(r.name))(by[r.name]=by[r.name]||[]).push(r);
+   for(const[n,rs]of Object.entries(by)){const done=rs.filter(r=>r.status==="completed"),good=done.find(r=>r.conclusion==="success"),fail=done.find(r=>r.conclusion==="failure"),last=done[0];
+    const isLate=!good||(Date.now()-new Date(good.updated_at))/36e5>limit(n),failed=last&&last.conclusion==="failure";if(failed)bad++;else if(isLate)late++;
+    const c=card("Job: "+n,failed?"bad":isLate?"warn":"ok",failed?"Failing":isLate?"Late":"Working",["Last success: "+(good?ago(good.updated_at):"none in recent runs"),"Last failure: "+(fail?ago(fail.updated_at):"none in recent runs")]);
+    if(last){const a=el("a","","Open the last run");a.href=last.html_url;c.append(a)}box.append(c)}}
+  catch(e){unknown++;box.append(card("Jobs","warn","Unknown",[e.message]))}}
+ const t=document.getElementById("top");t.className="s "+(bad?"bad":late||unknown?"warn":"ok");t.textContent=bad?bad+" problem"+(bad>1?"s":"")+" found":late?"Running, but "+late+" job"+(late>1?"s are":" is")+" late":unknown?"Some checks could not be read":"Everything is updating normally";
+})();
+</script></body></html>
