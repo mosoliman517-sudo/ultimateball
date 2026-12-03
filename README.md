@@ -66,6 +66,7 @@ It checks out ballknowledge's public repo and runs `pipelines/cloud_sync.py`: fo
 - It commits, and so redeploys, only when data changed: Vercel's free 10 GB of deployment storage is full, so each deploy costs old ones.
 - Run status is on the `status` branch (never deployed). `/health` on the site shows both websites' jobs. A failed run emails the repo owner.
 - The World Championship hub is live in the browser (Lichess). `site/lab/lab.js` fetches the whole match in one request; one request per game got 429s and showed a wrong score. A partial match is never scored.
+- Vercel: `lumo` serves the site. The duplicate project `ultimateball` skips builds (Ignored Build Step `exit 0`).
 - Not automatic: K-pop line-up changes and pictures (the audit warns), anime, geography, history, food, general. Games data is not stored in Supabase; Supabase holds accounts and scores only.
 - Troubleshooting: open `/health`, then "Open the last run"; re-run from Actions > Refresh data > Run workflow. Locally: `BK_DIR=~/Desktop/football-prediction-model python3 pipelines/cloud_sync.py`.
 
