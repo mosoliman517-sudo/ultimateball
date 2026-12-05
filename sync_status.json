@@ -1,0 +1,76 @@
+{
+ "site": "ultimateball",
+ "checked": "2026-12-05T03:01:58+00:00",
+ "ok": true,
+ "steps": {
+  "football": {
+   "ok": true,
+   "detail": {
+    "coach": 0,
+    "club": 0,
+    "val": 0,
+    "new_players": 0,
+    "data_as_of": "2026-12-03"
+   },
+   "changed": false
+  },
+  "basketball": {
+   "ok": true,
+   "detail": {
+    "data_as_of": "2026-12-03"
+   },
+   "changed": false
+  },
+  "lineups": {
+   "ok": true,
+   "detail": {
+    "football": 656,
+    "basketball": 272
+   },
+   "changed": false
+  },
+  "season tables": {
+   "ok": true,
+   "detail": {
+    "football": 124,
+    "basketball": 25
+   },
+   "changed": false
+  },
+  "k-pop songs": {
+   "ok": true,
+   "detail": {
+    "new_songs": 1,
+    "titles": [
+     "Ateez - Doomsday"
+    ]
+   },
+   "changed": true
+  },
+  "chess room": {
+   "ok": true,
+   "detail": {
+    "rankings": "December 2026",
+    "data_as_of": "2026-12-04",
+    "tournaments": 13,
+    "updated": false
+   },
+   "changed": false
+  },
+  "accounts database": {
+   "ok": true,
+   "detail": {
+    "accounts_database": "reachable"
+   },
+   "changed": false
+  }
+ },
+ "warnings": [
+  "Market values in the source dataset are still from 2026-06"
+ ],
+ "build": "success",
+ "publish": "success",
+ "run": "https://github.com/mosoliman517-sudo/ultimateball/actions/runs/47470910772",
+ "last_success": "2026-12-05T03:05:04+00:00",
+ "last_failure": "2026-12-03T18:06:45+00:00"
+}
