@@ -143,3 +143,11 @@ Look, sidekick (per category), outfit and text size are rows of cards to swipe, 
 "Play chess" has a two-device mode (`site/chess_online.js`): a four-letter room on the same public relays as the other
 online games, the host picks the clock, with resign, draw offers, rematch and review. Each browser checks received moves
 against the rules and calls its own flag. Tested with two tabs on one computer, not across two networks or real phones.
+
+## Shelves, Quick play, difficulty bands and data fixes (16 December)
+
+- **Shelves** (`site/shelves.js`): games with the same mechanic are versions of one card (106 games show as 51 cards). Every game keeps its id, scores and address; delete a row in `SHELF` to split a card again.
+- **Front page:** Quick play (starts a round at once, from what you play), Continue, Play a friend, then the categories. Daily challenges come after, with missions folded.
+- **Difficulty:** each level is its own band by fame, so a name sits in one level only. Trivia keeps its source's three ratings (Elite uses Hard with the Elite clock). Football clubs are ranked by their squad's market value; where the data ranks everything equally (the 30 NBA teams) a level changes clues and clock only. K-pop still has no levels.
+- **Data fixes:** players carry their club's short name (8 of 153 clubs matched a player before, 131 now; the rest are outside the five top divisions). `fix_facts.clean()` runs on every build and drops trivia that needs answer options, repeated questions and a duplicated NBA profile.
+- **Decoration** (photo wall, cards, loading screens) leaves out political and religious leaders; they stay in the quizzes.

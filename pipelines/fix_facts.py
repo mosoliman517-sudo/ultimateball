@@ -331,11 +331,44 @@ def apply(world, items):
         out.append(x)
     return out
 
+# Questions that only make sense with the answer options in front of you (answers here are typed, so several answers would be right).
+NEEDS_OPTIONS = re.compile(r"\bwhich (one )?of (these|the following)\b|\b(one|any) of these\b|\bof the following\b|\bthe following\b|\bwhich of the\b", re.I)
+
+def clean(world, items):
+    """Run by build.py on every build, so a data refresh cannot bring these back. Returns (items, what was removed)."""
+    gone = {"needs options": 0, "repeated question": 0, "duplicate profile": 0}
+    norm = lambda s: re.sub(r"[^a-z0-9]+", " ", str(s).lower()).strip()
+    if world == "general":
+        seen, out = set(), []
+        for x in items:
+            q = norm(x.get("q", ""))
+            if NEEDS_OPTIONS.search(x.get("q", "")): gone["needs options"] += 1; continue
+            if q in seen: gone["repeated question"] += 1; continue
+            seen.add(q); out.append(x)
+        return out, gone
+    if world == "basketball":
+        # the source sometimes lists one player twice: same name, birth year and height, one of them a stub with almost no points
+        by = {}
+        for x in items:
+            if x.get("kind") == "bplayer" and x.get("born") and x.get("h"): by.setdefault((norm(x["n"]), x["born"], x["h"]), []).append(x)
+        drop = set()
+        for group in by.values():
+            if len(group) < 2: continue
+            main = max(group, key=lambda x: x.get("pts") or 0)
+            for x in group:
+                if x is not main and (x.get("pts") or 0) < 20:
+                    main["hist"] = list(dict.fromkeys((main.get("hist") or []) + (x.get("hist") or []))); drop.add(x["id"]); gone["duplicate profile"] += 1
+        return [x for x in items if x.get("id") not in drop], gone
+    return items, gone
+
 def refresh_football(items):
     """Clubs and players move: take current club, value and the dated manager from ballknowledge's latest data (read only)."""
     q = json.load(open(os.path.join(BK, "02_processed_data/quiz_data.json"), encoding="utf-8"))
     players = {"p" + str(p["id"]): p for p in q["players"]}; n = {"coach": 0, "club": 0, "val": 0}
+    # the source gives players their club's long registered name ("Liverpool FC"); clubs here go by the short one ("Liverpool")
+    short = {c["tm"]: name for name, c in q["clubs"].items() if c.get("tm")}
     for x in items:
+        if x["kind"] == "player" and x.get("club") in short: x["club"] = short[x["club"]]; n["club"] += 1
         if x["kind"] == "club":
             f = q["clubs"].get(x["n"], {})
             coach, at = f.get("coach") or None, f.get("coachAt")
@@ -343,7 +376,8 @@ def refresh_football(items):
             x["coach"], x["coachAt"] = coach, at
         elif x["kind"] == "player" and x["id"] in players:
             p = players[x["id"]]
-            if p.get("club") and p["club"] != x.get("club"): x["club"] = p["club"]; n["club"] += 1
+            club = short.get(p.get("club"), p.get("club"))
+            if club and club != x.get("club"): x["club"] = club; n["club"] += 1
             if p.get("val") and int(float(p["val"])) != x.get("val"): x["val"] = int(float(p["val"])); n["val"] += 1
     return n, q.get("valAt"), q.get("asOf")
 

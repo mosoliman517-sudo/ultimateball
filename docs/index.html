@@ -1360,6 +1360,13 @@ body.ingame #tourChip,body:not(.athome) #tourChip{display:none}
 .uxlook.dark{background:#101418}.uxlook.dark i{background:#2b333d}.uxlook.light{background:#f2efe7}.uxlook.light i{background:#d8d0bd}.uxlook.device{background:linear-gradient(115deg,#101418 50%,#f2efe7 50%)}.uxlook.device i{background:#8a8f96}
 .uxtext{display:flex;align-items:center;min-height:56px;line-height:1.25}
 
+.quickrow{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:14px 0 4px}
+.quickrow .quickbtn{display:flex;flex-direction:column;align-items:center;gap:2px;min-width:190px;padding:12px 18px}
+.quickrow .quickbtn small{font-weight:500;font-size:12px;opacity:.85;text-transform:none;letter-spacing:0}
+.fold{margin:14px 0}.fold>summary{cursor:pointer;font-weight:700;padding:12px 14px;border-radius:14px;border:1px solid var(--line);list-style:none}.fold>summary::-webkit-details-marker{display:none}.fold>summary::after{content:" +"}.fold[open]>summary::after{content:" −"}
+.versions{margin:0 0 12px}
+@media (max-width:560px){.quickrow .quickbtn{width:100%}}
+
 /* chess pieces and board, copied from ballknowledge's chess page (piece set: cburnett, CC BY-SA 3.0, via Lichess) */
 .pc-bb{background-image:url(data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHN0eWxlPSJjb2xvci1zY2hlbWU6bGlnaHQgb25seSIgd2lkdGg9IjQ1IiBoZWlnaHQ9IjQ1IiB2aWV3Qm94PSIwIDAgNDUgNDUiPjxnIGZpbGw9Im5vbmUiIGZpbGwtcnVsZT0iZXZlbm9kZCIgc3Ryb2tlPSIjMDAwIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIHN0cm9rZS13aWR0aD0iMS41Ij48ZyBmaWxsPSIjMDAwIiBzdHJva2UtbGluZWNhcD0iYnV0dCI+PHBhdGggZD0iTTkgMzZjMy40LTEgMTAuMS40IDEzLjUtMiAzLjQgMi40IDEwLjEgMSAxMy41IDIgMCAwIDEuNi41IDMgMi0uNyAxLTEuNiAxLTMgLjUtMy40LTEtMTAuMS41LTEzLjUtMS0zLjQgMS41LTEwLjEgMC0xMy41IDEtMS40LjUtMi4zLjUtMy0uNSAxLjQtMiAzLTIgMy0yeiIvPjxwYXRoIGQ9Ik0xNSAzMmMyLjUgMi41IDEyLjUgMi41IDE1IDAgLjUtMS41IDAtMiAwLTIgMC0yLjUtMi41LTQtMi41LTQgNS41LTEuNSA2LTExLjUtNS0xNS41LTExIDQtMTAuNSAxNC01IDE1LjUgMCAwLTIuNSAxLjUtMi41IDQgMCAwLS41LjUgMCAyeiIvPjxwYXRoIGQ9Ik0yNSA4YTIuNSAyLjUgMCAxIDEtNSAwIDIuNSAyLjUgMCAxIDEgNSAweiIvPjwvZz48cGF0aCBzdHJva2U9IiNlY2VjZWMiIHN0cm9rZS1saW5lam9pbj0ibWl0ZXIiIGQ9Ik0xNy41IDI2aDEwTTE1IDMwaDE1bS03LjUtMTQuNXY1TTIwIDE4aDUiLz48L2c+PC9zdmc+)}
 .pc-bk{background-image:url(data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0NSA0NSI+PGcgZmlsbD0ibm9uZSIgZmlsbC1ydWxlPSJldmVub2RkIiBzdHJva2U9IiMwMDAiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgc3Ryb2tlLXdpZHRoPSIxLjUiPjxwYXRoIHN0cm9rZS1saW5lam9pbj0ibWl0ZXIiIGQ9Ik0yMi41IDExLjZWNiIvPjxwYXRoIGZpbGw9IiMwMDAiIHN0cm9rZS1saW5lY2FwPSJidXR0IiBzdHJva2UtbGluZWpvaW49Im1pdGVyIiBkPSJNMjIuNSAyNXM0LjUtNy41IDMtMTAuNWMwIDAtMS0yLjUtMy0yLjVzLTMgMi41LTMgMi41Yy0xLjUgMyAzIDEwLjUgMyAxMC41Ii8+PHBhdGggZmlsbD0iIzAwMCIgZD0iTTExLjUgMzdhMjIuMyAyMi4zIDAgMCAwIDIxIDB2LTdzOS00LjUgNi0xMC41Yy00LTYuNS0xMy41LTMuNS0xNiA0VjI3di0zLjVjLTMuNS03LjUtMTMtMTAuNS0xNi00LTMgNiA1IDEwIDUgMTB6Ii8+PHBhdGggc3Ryb2tlLWxpbmVqb2luPSJtaXRlciIgZD0iTTIwIDhoNSIvPjxwYXRoIHN0cm9rZT0iI2VjZWNlYyIgZD0iTTMyIDI5LjVzOC41LTQgNi05LjdDMzQuMSAxNCAyNSAxOCAyMi41IDI0LjZ2Mi4xLTIuMUMyMCAxOCA5LjkgMTQgNyAxOS45Yy0yLjUgNS42IDQuOCA5IDQuOCA5Ii8+PHBhdGggc3Ryb2tlPSIjZWNlY2VjIiBkPSJNMTEuNSAzMGM1LjUtMyAxNS41LTMgMjEgMG0tMjEgMy41YzUuNS0zIDE1LjUtMyAyMSAwbS0yMSAzLjVjNS41LTMgMTUuNS0zIDIxIDAiLz48L2c+PC9zdmc+)}
@@ -1470,10 +1477,10 @@ body:has(.cpwrap) #mascot{display:none}   /* nothing floats over a chess board *
         <div class="ribbon" id="ribbon"></div>
       </div>
     </div>
-    <div id="homeTop"></div>
     <h2 class="sec">Pick a category</h2>
     <p class="secsub">Tap one to see its games. Each has its own sidekick, music, loading screens and rank.</p>
     <div class="worlds" id="homeCats"></div>
+    <div id="homeTop"></div>
     <div id="homeMix" style="margin-top:28px"></div>
   </section>
 
@@ -1516,7 +1523,7 @@ const $ = (s, r = document) => r.querySelector(s);
 const REDUCED = (() => { let own = ""; try { own = localStorage.getItem("gp_motion"); } catch (e) { /* blocked */ } if (own === "reduced") document.documentElement.setAttribute("data-motion", "reduced"); return own === "reduced" || !!(window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches); })();
 
 </script>
-<script src="data.927a450669.js"></script>
+<script src="data.c678b7131a.js"></script>
 <script>
 if (!window.PACKS) document.body.innerHTML = '<p style="padding:24px;font:16px system-ui">The game data did not load. Check your connection and <a href="">reload</a>.</p>';
 </script>
@@ -3007,9 +3014,9 @@ const diffName = (k) => (k === "elite" ? `Elite ${ELITE_WORD[S.world] || ""} kno
 const DIFFX = { easy: 0.6, medium: 1, hard: 1.4, elite: 2 };
 const DIFFNOTE = {
   easy: "Only the household names. Two clues to start, slow reveals, 15 seconds to answer, higher-or-lower pairs far apart. Scores count 0.6x.",
-  medium: "Well known. Normal speed, 12 seconds to answer. Scores count 1x.",
-  hard: "Past the obvious names, faster clues, 10 seconds to answer, closer higher-or-lower pairs. Scores count 1.4x.",
-  elite: "The deep cuts, for real fans. Fast clues, 8 seconds to answer, near-identical pairs. Scores count 2x.",
+  medium: "Well known, without the household names. Normal speed, 12 seconds to answer. Scores count 1x.",
+  hard: "Less famous names, faster clues, 10 seconds to answer, closer higher-or-lower pairs. Scores count 1.4x.",
+  elite: "The least famous names, for real fans. Fast clues, 8 seconds to answer, near-identical pairs. Scores count 2x.",
 };
 try { const d = localStorage.getItem("gp_diff"); if (d && DIFFNOTE[d]) S.diff = d; } catch (e) { /* storage blocked */ }
 /* Difficulty by fame, measured against everything of the same kind in the category (all K-pop groups, all idols, all songs),
@@ -3024,22 +3031,35 @@ const kbucket = (x) => (x.kind === "idol" ? (x.groups || []).some((g) => LEGACY_
 const LEVEL_CAP = { anime: [35, 110, 280, 550], character: [60, 200, 500, 900], song: [80, 300, 900, 2000], any: [50, 170, 500, 1200] };
 function fameCuts(w, kind, bucket) {
   const k = w + ":" + kind + ":" + (bucket || ""); if (FAMECUT[k]) return FAMECUT[k];
-  const f = items(w, (x) => x.kind === kind && (!bucket || kbucket(x) === bucket)).map((x) => x.fame || 0).sort((a, b) => b - a), cap = LEVEL_CAP[kind] || LEVEL_CAP.any;
+  if (w === "football" && kind === "club") clubFame();
+  const src = kind === "theme" ? (PK.anime && PK.anime.themes) || [] : items(w, (x) => x.kind === kind && (!bucket || kbucket(x) === bucket));
+  const f = src.map((x) => x.fame || 0).sort((a, b) => b - a), cap = LEVEL_CAP[kind] || LEVEL_CAP.any;
   const at = (q, c) => f[Math.min(f.length - 1, Math.floor(f.length * q), c)] || 0;
   return (FAMECUT[k] = { easy: at(0.15, cap[0]), medium: at(0.4, cap[1]), hard: at(0.75, cap[2]), deep: at(0.55, Math.round((cap[1] + cap[2]) / 2)), floor: at(1, cap[3]) });
+}
+/* Club records carry no popularity figure, so a club is ranked by the total market value of its players in our data. */
+function clubFame() {
+  if (clubFame.done) return; clubFame.done = true; const sum = {};
+  items("football", (x) => x.kind === "player" && x.val).forEach((x) => { sum[x.club] = (sum[x.club] || 0) + x.val; });
+  items("football", (x) => x.kind === "club").forEach((c) => { c.fame = sum[c.n] || 1; });
 }
 /* whether x belongs to the chosen level. Hard leaves out the Easy names; Elite starts well below Medium. Trivia uses its source's rating. */
 function inLevel(x, w) {
   const f = x.fame || 0, d = S.diff;
-  if (x.kind === "trivia") return d === "easy" ? f >= 3 : d === "medium" ? f >= 2 : d === "hard" ? f <= 2 : f <= 1;
+  if (x.kind === "trivia") return d === "easy" ? f >= 3 : d === "medium" ? f === 2 : f <= 1;   // Open Trivia DB rates three levels; Elite uses its hardest with the Elite timer
   if (d === "elite" && x.kind === "player" && x.caps >= 40) return false;      // a long international career is not obscure, whatever the market value
   const c = fameCuts(w, x.kind, w === "kpop" ? kbucket(x) : "");
-  return d === "easy" ? f >= c.easy : d === "medium" ? f >= c.medium : d === "hard" ? f >= c.hard && f < c.easy : f < c.deep && f >= c.floor;
+  // each level is its own band, so a name belongs to one level only (ties in fame land in the easier one)
+  return d === "easy" ? f >= c.easy : d === "medium" ? f >= c.medium && f < c.easy : d === "hard" ? f >= c.hard && f < c.medium : f < c.hard && f >= c.floor;
 }
 function byFame(list) {
   if (!list.length) return list;
+  if (list[0].kind === "club") clubFame();
   if (S.world === "kpop" || (list[0] && items("kpop").includes(list[0]))) return list;   // K-pop: the whole eligible database, weighted by Pick (see social.js); difficulty metadata stays for later
   const w = S.world && items(S.world).includes(list[0]) ? S.world : WORLD_IDS.find((x) => items(x).includes(list[0])), s2 = list.slice().sort((a, b) => (b.fame || 0) - (a.fame || 0));
+  // where the data ranks everything the same (the 30 NBA teams), a level changes the clock and the clues, not the list
+  if (s2[0].kind !== "trivia") { const c = fameCuts(w, s2[0].kind, ""); if (c.easy === c.floor) return s2; }
+  if (s2[0].kind === "club") s2.sort((a, b) => (b.fame || 0) - (a.fame || 0));
   let r = s2.filter((x) => inLevel(x, w));
   if (r.length < 4) r = s2.slice(0, Math.max(4, Math.ceil(s2.length * ({ easy: 0.15, medium: 0.4, hard: 0.75, elite: 1 })[S.diff])));   // a very short list: its own best known
   return r;
@@ -3477,13 +3497,16 @@ function route(ev) {
 }
 
 /* ---------------- home: the photo wall and the doors ---------------- */
+/* Decoration never features political or religious leaders (the history list includes dictators); they stay in the quizzes. */
+const LEADERS = /president|dictator|prime minister|emperor|king or queen|revolutionary|conqueror|religious leader|political theorist/i;
+const decor = (x) => !(x.kind === "person" && (x.occ || []).some((o) => LEADERS.test(o)));
 function renderHome() {
-  const all = shuffle(WORLD_IDS.flatMap((w) => items(w, (x) => x.img).slice(0, 30))).slice(0, 60);
+  const all = shuffle(WORLD_IDS.flatMap((w) => items(w, (x) => x.img && decor(x)).slice(0, 30))).slice(0, 60);
   const tiles = all.map((x) => `<div class="wtile"><img src="${x.img}" alt="${esc(x.n)}" class="${isCut(x) ? "cutpic" : ""}" loading="lazy"><span>${esc(x.n)}</span></div>`);
   $("#photowall").innerHTML = [0, 1].map((r) => { const l = tiles.filter((_, i) => i % 2 === r); return `<div class="wrow ${r ? "rev" : ""}" style="--sp:${80 + r * 20}s">${l.concat(l).join("")}</div>`; }).join("");
   $("#doors").innerHTML = "";
   const n = WORLD_IDS.reduce((s2, w) => s2 + items(w).length, 0), ng = WORLD_IDS.reduce((s2, w) => s2 + GAMES[w].length, 0);
-  $("#ribbon").innerHTML = `<span><b class="num">${WORLD_IDS.length}</b> categories</span><span><b class="num">${ng}</b> games</span><span><b class="num">${n.toLocaleString()}</b> real people, places and things</span>`;
+  $("#ribbon").innerHTML = `<span><b class="num">${WORLD_IDS.length}</b> categories</span><span><b class="num">${ng}</b> ways to play</span><span><b class="num">${n.toLocaleString()}</b> real people, places and things</span>`;
   $("#homeCats").innerHTML = catCards(); const top = $("#homeTop"); if (top && typeof Daily !== "undefined" && Daily) top.innerHTML = homeTopHTML();
   const mixPics = WORLD_IDS.map((w) => items(w, (x) => x.img)[0]).filter(Boolean);
   $("#homeMix").innerHTML = `<h2 class="sec">Multi-genre</h2><p class="secsub">Every category in one game. Test yourself across all of them, or beat a friend who knows completely different things.</p><div class="groups">
@@ -3493,8 +3516,8 @@ function renderHome() {
 }
 function catCards() {
   const p = prof();
-  return WORLD_IDS.map((w, k) => { const W = WORLDS[w], pics = shuffle(items(w, (x) => x.img && (w !== "kpop" || x.kind === "idol")).sort((a, b) => (b.fame || 0) - (a.fame || 0)).slice(0, 24)).slice(0, 3), wx = (p.worlds[w] || {}).xp || 0, kick = (p.kick || {})[w] || W.mascot;
-    return `<button type="button" class="world ${k === 0 ? "feat" : ""}" data-go="w-${w}" style="${wvars(w)};--d:${k * 70}ms"><div class="wbody"><div class="wk">${esc(W.kicker)}</div><div class="wn">${esc(W.name)}</div><div class="wt">${esc(W.tag)}</div><div class="ws"><span>${GAMES[w].length} games</span><span>${rkIcon(wRank(wx))} ${wRank(wx)}</span></div></div>${pics.length ? `<div class="wpics">${pics.map((x) => `<img src="${x.img}" alt="" class="${isCut(x) ? "cutpic" : ""}">`).join("")}</div><div class="wmas">${MASCOT_SVG[kick]("happy")}</div>` : `<div class="wbig">${MASCOT_SVG[kick]("happy")}</div>`}</button>`; }).join("");
+  return WORLD_IDS.map((w, k) => { const W = WORLDS[w], pics = shuffle(items(w, (x) => x.img && decor(x) && (w !== "kpop" || x.kind === "idol")).sort((a, b) => (b.fame || 0) - (a.fame || 0)).slice(0, 24)).slice(0, 3), wx = (p.worlds[w] || {}).xp || 0, kick = (p.kick || {})[w] || W.mascot;
+    return `<button type="button" class="world ${k === 0 ? "feat" : ""}" data-go="w-${w}" style="${wvars(w)};--d:${k * 70}ms"><div class="wbody"><div class="wk">${esc(W.kicker)}</div><div class="wn">${esc(W.name)}</div><div class="wt">${esc(W.tag)}</div><div class="ws"><span>${typeof cardCount === "function" ? cardCount(w) : GAMES[w].length} games</span><span>${rkIcon(wRank(wx))} ${wRank(wx)}</span></div></div>${pics.length ? `<div class="wpics">${pics.map((x) => `<img src="${x.img}" alt="" class="${isCut(x) ? "cutpic" : ""}">`).join("")}</div><div class="wmas">${MASCOT_SVG[kick]("happy")}</div>` : `<div class="wbig">${MASCOT_SVG[kick]("happy")}</div>`}</button>`; }).join("");
 }
 function homeTilt() { document.querySelectorAll(".door,.world,.gcard").forEach((el) => { el.onpointermove = (e) => { const r = el.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height; el.style.setProperty("--ry", `${(x - 0.5) * 8}deg`); el.style.setProperty("--rx", `${(0.5 - y) * 8}deg`); el.style.setProperty("--mx", x * 100 + "%"); el.style.setProperty("--my", y * 100 + "%"); }; el.onpointerleave = () => { el.style.setProperty("--rx", "0deg"); el.style.setProperty("--ry", "0deg"); }; }); }
 
@@ -3536,7 +3559,7 @@ const Aud = {
   stop() { this.pause(); if (this.a) { this.a.src = ""; this.a = null; } if (this.b) { this.b.src = ""; this.b = null; } },
 };
 const gamesBar = (title) => `<div class="row" style="margin-bottom:12px"><button class="btn ghost" id="gamesBack" type="button">← Back</button><h2 style="font-size:24px">${title}</h2></div>`;
-const diffBar = () => S.world === "kpop" ? "" : `<div class="label" style="margin-top:14px">Difficulty</div><div class="diffbar" role="group" aria-label="Difficulty">${DIFFS.map(([k]) => [k, diffName(k)]).map(([k, n]) => `<button type="button" class="chip" data-diff="${k}" aria-pressed="${S.diff === k}">${n}</button>`).join("")}</div><div class="fine" id="diffNote" style="margin-top:6px">${DIFFNOTE[S.diff]}</div>`;
+const diffBar = () => S.world === "kpop" || S.game === "thard" ? "" : `<div class="label" style="margin-top:14px">Difficulty</div><div class="diffbar" role="group" aria-label="Difficulty">${DIFFS.map(([k]) => [k, diffName(k)]).map(([k, n]) => `<button type="button" class="chip" data-diff="${k}" aria-pressed="${S.diff === k}">${n}</button>`).join("")}</div><div class="fine" id="diffNote" style="margin-top:6px">${DIFFNOTE[S.diff]}</div>${S.world === "general" ? `<div class="fine">Trivia is rated in three levels by its source, so Elite uses the Hard questions with the Elite clock.</div>` : ""}`;
 const modeIntro = (title, blurb, opts, noDiff) => `<div class="card">${gamesBar(title)}<p class="sub">${blurb}</p>${noDiff ? "" : diffBar()}<div class="label" style="margin-top:16px">Players and devices</div><div class="modes">${opts.map((o) => `<button class="mode" data-mode="${o.id}" type="button"><b>${o.t}</b><span>${o.d}</span></button>`).join("")}</div><div id="roomBox"></div></div>`;
 const NAMES = () => { try { const n = JSON.parse(sessionStorage.getItem("gp_names") || "null"); return n && n.length === 2 ? n : ["Player 1", "Player 2"]; } catch (e) { return ["Player 1", "Player 2"]; } };
 function openGame(id) {
@@ -3771,9 +3794,9 @@ function mixFinished(s) { const p = prof(); p.mix.played++; award("mix_first"); 
 /* ================= loading screens: one collection per world, Common to Legendary, plus a secret ================= */
 const SPLASH_TIPS = ["Buzz early: points fall from 1,000 toward 100 as the clues arrive.", "A wrong guess costs 150, so buzz when you are sure.", "Get the same answer right three times and its card joins your Dex.", "Every world has its own loading screens. Rare ones are worth hunting.", "In a cross-category match, ban the world your rival knows best.", "Elite counts double. Easy counts 0.6x.", "Any card in your Dex can be your profile picture."];
 function splashCatalog(w) {
-  const list = byFameAll(items(w, (x) => x.img)), n = list.length, out = [];
+  const list = byFameAll(items(w, (x) => x.img && decor(x))), n = list.length, out = [];
   list.slice(0, Math.min(24, n)).forEach((x, i) => out.push({ id: `${w}:${x.id}`, w, x, name: x.n, rar: i < 6 ? "Uncommon" : "Common" }));
-  out.push({ id: `${w}:rare`, w, name: { kpop: "Concert night", geography: "Spinning globe", history: "Sands of time", food: "Open kitchen", football: "Floodlights" }[w], rar: "Rare" });
+  out.push({ id: `${w}:rare`, w, name: { general: "Quiz night", anime: "Season finale", basketball: "Under the lights", chess: "Candidates hall", kpop: "Concert night", geography: "Spinning globe", history: "Sands of time", food: "Open kitchen", football: "Floodlights" }[w], rar: "Rare" });
   out.push({ id: `${w}:leg`, w, name: { kpop: "Encore", geography: "Around the world", history: "The golden age", food: "Michelin night", football: "Cup final" }[w] || "Grand finale", rar: "Legendary" });
   if (list.length >= 6) out.push({ id: `${w}:hall`, w, name: "Hall of fame", rar: "Legendary", collage: list.slice(0, 7) });
   if (w === "kpop") {   // the debut stage: a newer group's whole line-up, gold-framed
@@ -4128,8 +4151,10 @@ function homeTopHTML() {
   const p = prof(), last = p.last && gameOf(p.last.w, p.last.g) ? p.last : null, st = Daily.streak();
   const daily = WORLD_IDS.filter((w) => Daily.game(w)).map((w, i) => { const r = Daily.rec(w), g = Daily.game(w); return `<button type="button" class="dcard ${r ? "done" : ""}" data-daily="${w}" style="${wvars(w)};--d:${i * 50}ms">${gameFace(w, g)}<span class="dk">${esc(WORLDS[w].name)}</span><b>${esc(g.name)}</b><span class="dm">${r ? `${r.marks.map((m) => (m ? "🟩" : "⬛")).join("")} ${r.score.toLocaleString()}` : "5 rounds · play now"}</span></button>`; }).join("");
   const picks = forYou().map(({ w, g, why }, i) => `<button type="button" class="fycard" data-go="w-${w}-${g.id}" style="${wvars(w)};--d:${i * 60}ms">${gameFace(w, g)}<div><span class="dk">${esc(why)}</span><b>${esc(g.name)}</b><small>${esc(WORLDS[w].name)}</small></div></button>`).join("");
-  return `${typeof Mis !== "undefined" && Mis ? Mis.html() : ""}${typeof Redo !== "undefined" && Redo ? Redo.card() : ""}${last ? `<button type="button" class="contbar" data-go="w-${last.w}-${last.g}" style="${wvars(last.w)}">${gameFace(last.w, gameOf(last.w, last.g))}<div><span class="dk">Continue playing</span><b>${esc(gameOf(last.w, last.g).name)}</b><small>${esc(WORLDS[last.w].name)}</small></div><span class="dgo">Play →</span></button>` : ""}
+  const mis = typeof Mis !== "undefined" && Mis ? Mis.html() : "";
+  return `${typeof Redo !== "undefined" && Redo ? Redo.card() : ""}
     <h2 class="sec">Daily challenges ${st ? `<span class="fine">🔥 ${st}-day streak</span>` : ""}</h2><p class="secsub">The same five rounds for everyone today, one per category. Come back tomorrow for new ones.</p><div class="dailyrow">${daily}</div>
+    ${mis ? `<details class="fold"><summary>Daily missions and rewards</summary>${mis}</details>` : ""}
     ${calDoorHTML()}
     ${picks ? `<h2 class="sec">For you</h2><p class="secsub">Picked from what you play.</p><div class="fyrow">${picks}</div>` : ""}`;
 }
@@ -6745,6 +6770,105 @@ const I18N = {
 }; }
 document.addEventListener("click", (e) => { const t = e.target.closest("button[data-lang]"); if (!t) return; try { localStorage.setItem("gp_lang", t.dataset.lang); } catch (x) { /* blocked */ } location.reload(); });
 I18N.start();
+
+/* Shelves: one card per idea. Games that share a mechanic are versions of one card, picked with chips on its start screen.
+   Nothing is removed: every game keeps its id, address, scores and leaderboard. To undo a merge, delete its line in SHELF.
+   Each row: [card name, one line, [[game id, chip label], ...]]. A game not listed here keeps its own card. */
+const SHELF = {
+  kpop: [
+    ["Name the idol", "A photo or a line-up. Who is it?", [["face", "By photo"], ["missing", "Who's missing"], ["leader", "The leader"], ["maknae", "The maknae"]]],
+    ["Name the group", "Members, facts, fandom or colours. Which group?", [["fromMembers", "By members"], ["group", "By facts"], ["fandomname", "By fandom"], ["colors", "By colours"], ["unit", "By unit"]]],
+    ["Song quiz", "Titles, albums and who sings them.", [["song", "Guess the song"], ["albumname", "Which album"], ["whose", "Whose song"], ["album", "From the cover"]]],
+    ["Listen", "Real 30-second previews.", [["hear", "One song"], ["two", "Two at once"]]],
+    ["Releases", "Albums, EPs and singles.", [["release", "By facts"], ["cover", "Blurred cover"]]],
+    ["Higher or lower", "Two picks, one question. Keep the streak.", [["newer", "Newer song"], ["relfirst", "Earlier release"], ["older", "Older idol"], ["fandom", "Bigger fandom"]]],
+    ["Name them all", "Against the clock, alone or taking turns.", [["lineup", "Every member"], ["members", "Member roulette"], ["labels", "Label roulette"]]],
+    ["Picture reveal", "A logo or a picture that slowly appears.", [["logo", "Blurred logo"], ["tiles", "Tiles"]]],
+  ],
+  football: [
+    ["Name the player", "Clues, career or face. Who is he?", [["who", "Clues"], ["career", "Career path"], ["photo", "Photo"], ["zoom", "Zoomed photo"]]],
+    ["Name the club", "Clues or a blurred crest.", [["club", "Clues"], ["blur", "Crest"]]],
+    ["Big matches", "Real finals and derbies.", [["xi", "Starting XI"], ["iconic", "Who did it"]]],
+  ],
+  basketball: [["Name the player", "Clues, career or face. Who is he?", [["who", "Clues"], ["career", "Career path"], ["photo", "Photo"], ["zoom", "Zoomed photo"]]]],
+  chess: [["Name the grandmaster", "Facts or face. Who is it?", [["who", "Clues"], ["photo", "Photo"], ["zoom", "Zoomed photo"]]]],
+  geography: [
+    ["Countries", "Flags, facts and capitals.", [["flag", "Blurred flag"], ["who", "Clues"], ["capital", "Capitals"], ["tiles", "Flag tiles"]]],
+    ["Landmarks", "Famous places.", [["landmark", "Name it"], ["where", "Where is it"], ["zoom", "Zoomed"]]],
+  ],
+  history: [
+    ["Which came first", "Two picks. Tap the earlier one.", [["evfirst", "Events"], ["invfirst", "Inventions"], ["born", "People"]]],
+    ["Name the figure", "Facts or face. Who is it?", [["who", "Clues"], ["portrait", "Portrait"], ["zoom", "Zoomed"]]],
+    ["Events and inventions", "What happened, what was made.", [["event", "Event clues"], ["tiles", "Event tiles"], ["invention", "Inventions"]]],
+  ],
+  general: [["Quick quiz", "Real questions, typed answers. Pick a topic.", [["quiz", "Everything"], ["tscience", "Science"], ["thistory", "History"], ["tfilm", "Film and TV"], ["tmusic", "Music"], ["tvg", "Video games"], ["tsport", "Sport"], ["tgeo", "Places"], ["tbooks", "Books and art"], ["thard", "Hard only"]]]],
+  anime: [
+    ["Name the series", "Facts, characters or pictures.", [["who", "Facts"], ["from", "Character names"], ["tiles", "Tiles"], ["zoom", "Zoomed"]]],
+    ["Characters", "Faces and casts.", [["charface", "Portrait"], ["faces", "Faces"], ["cast", "Cast roulette"]]],
+    ["Openings and endings", "Listen and name the series.", [["opening", "Openings"], ["ending", "Endings"]]],
+    ["Higher or lower", "Two series, one question.", [["aired", "Aired first"], ["episodes", "More episodes"]]],
+  ],
+  food: [["Name the dish", "By picture or by clues.", [["dish", "Photo"], ["who", "Clues"], ["zoom", "Zoomed"]]]],
+};
+/* the groups that exist right now: games with too little data are already filtered out of GAMES */
+function shelvesOf(w) {
+  return (SHELF[w] || []).map(([name, tag, list]) => ({ name, tag, list: list.filter(([id]) => gameOf(w, id)) })).filter((s) => s.list.length > 1);
+}
+const shelfFor = (w, id) => shelvesOf(w).find((s) => s.list.some(([g]) => g === id));
+const shelfKey = (w, s) => "gp_shelf_" + w + "_" + s.name;
+function shelfPick(w, s) { try { const v = localStorage.getItem(shelfKey(w, s)); if (s.list.some(([g]) => g === v)) return v; } catch (e) { /* storage blocked */ } return s.list[0][0]; }
+
+function cardCount(w) { const sh = shelvesOf(w); return GAMES[w].length - sh.reduce((n, x) => n + x.list.length - 1, 0); }
+
+renderHub = function () {
+  const w = S.world; let k = 0; const done = new Set(), cards = [];
+  GAMES[w].forEach((g) => {
+    if (done.has(g.id)) return;
+    const s = shelfFor(w, g.id);
+    if (!s) { done.add(g.id); cards.push({ id: g.id, g, name: g.name, tag: g.tag, ids: [g.id] }); return; }
+    s.list.forEach(([id]) => done.add(id));
+    const id = shelfPick(w, s); cards.push({ id, g: gameOf(w, id), name: s.name, tag: s.tag, ids: s.list.map(([x]) => x), s });
+  });
+  const faces = (g) => shuffle(g.pool().filter((x) => imgOf(x) && decor(x))).slice(0, 3).map((x) => `<img class="gface-img ${x.logo || x.flag ? "contain" : ""} ${isCut(x) ? "cutpic" : ""}" src="${imgOf(x)}" alt="" loading="lazy">`).join("");
+  const best = (ids) => ids.map((id) => prof().best[w + ":" + id]).filter(Boolean).sort((a, b) => b.score - a.score)[0];
+  const modes = (c) => (c.s ? `${c.ids.length} versions` : c.g.kind === "play" ? "vs computer · 2 players · online" : c.g.kind === "hol" ? "Solo streak · 2 players" : "Solo · 2 players");
+  $("#room").innerHTML = `<h2 class="sec">What do you want to play?</h2><p class="secsub">${cards.length} games and ${GAMES[w].length} ways to play in ${esc(WORLDS[w].name)}.</p>${w === "kpop" ? calDoorHTML() : ""}${w === "chess" ? Train.strip() : ""}<div class="hub">${cards.map((c) => { const b = best(c.ids); return `<button type="button" class="gcard" data-game="${c.id}" style="--d:${k++ * 45}ms"><div class="gfaces">${faces(c.g)}</div><div class="gname">${esc(c.name)}</div><div class="gmodes">${modes(c)}</div><div class="gtag">${esc(c.tag)}</div><div class="grec num">${b ? `Your best: ${b.score.toLocaleString()} pts · streak ${b.streak}` : "Not played yet"}</div></button>`; }).join("")}</div>`;
+  homeTilt();
+};
+
+const openGamePlain = openGame;
+openGame = function (id) {
+  const out = openGamePlain(id);
+  const s = shelfFor(S.world, id), card = $("#room .card");
+  if (s && card && !card.querySelector(".versions")) {
+    try { localStorage.setItem(shelfKey(S.world, s), id); } catch (e) { /* storage blocked */ }
+    const head = card.querySelector(".row"), html = `<div class="versions"><div class="label">${esc(s.name)}: version</div><div class="diffbar" role="group" aria-label="Version">${s.list.map(([g, label]) => `<button type="button" class="chip" data-game="${g}" aria-pressed="${g === id}">${esc(label)}</button>`).join("")}</div></div>`;
+    if (head) head.insertAdjacentHTML("afterend", html); else card.insertAdjacentHTML("afterbegin", html);
+  }
+  return out;
+};
+
+/* ---------------- Quick play: one tap from the front page into a round ---------------- */
+const QUICK_KINDS = ["photo", "clue", "blur", "hol", "audio"];
+const STARTERS = [["kpop", "face"], ["football", "photo"], ["geography", "flag"], ["anime", "who"], ["general", "quiz"], ["history", "portrait"], ["basketball", "photo"], ["food", "dish"]];
+function quickPick() {
+  const p = prof(), plays = Object.entries(p.gplays || {}).sort((a, b) => b[1] - a[1]).map(([k]) => k.split(":")).filter(([w, g]) => WORLDS[w] && gameOf(w, g) && QUICK_KINDS.includes(gameOf(w, g).kind));
+  if (plays.length) { const [w, g] = plays[Math.floor(Math.random() * Math.min(3, plays.length))]; return { w, g, why: "One you play" }; }
+  const s = STARTERS.filter(([w, g]) => WORLDS[w] && gameOf(w, g)), [w, g] = s[Math.floor(Math.random() * s.length)];
+  return { w, g, why: "A good place to start" };
+}
+let quickNext = null;
+function quickDoorsHTML() {
+  quickNext = quickPick(); const p = prof(), last = p.last && gameOf(p.last.w, p.last.g) ? p.last : null;
+  return `<button type="button" class="btn quickbtn" data-quick="1">▶ Quick play<small>${esc(gameOf(quickNext.w, quickNext.g).name)} · ${esc(WORLDS[quickNext.w].name)}</small></button>${last ? `<button type="button" class="btn ghost quickbtn" data-go="w-${last.w}-${last.g}">Continue<small>${esc(gameOf(last.w, last.g).name)} · ${esc(WORLDS[last.w].name)}</small></button>` : ""}<button type="button" class="btn ghost quickbtn" data-go="mix">Play a friend<small>Two players, any categories</small></button>`;
+}
+const renderHomePlain = renderHome;
+renderHome = function () { renderHomePlain(); const d = $("#doors"); if (d) { d.hidden = false; d.className = "quickrow"; d.innerHTML = quickDoorsHTML(); } };
+document.addEventListener("click", (e) => {
+  const b = e.target.closest && e.target.closest("[data-quick]"); if (!b || !quickNext) return;
+  Snd.tick(); const { w, g } = quickNext; go(`w-${w}-${g}`, e); startMode("solo");
+});
+if ($("#home") && !$("#home").hidden) renderHome();
 
 </script>
 </body>

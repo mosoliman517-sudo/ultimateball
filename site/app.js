@@ -45,9 +45,9 @@ const diffName = (k) => (k === "elite" ? `Elite ${ELITE_WORD[S.world] || ""} kno
 const DIFFX = { easy: 0.6, medium: 1, hard: 1.4, elite: 2 };
 const DIFFNOTE = {
   easy: "Only the household names. Two clues to start, slow reveals, 15 seconds to answer, higher-or-lower pairs far apart. Scores count 0.6x.",
-  medium: "Well known. Normal speed, 12 seconds to answer. Scores count 1x.",
-  hard: "Past the obvious names, faster clues, 10 seconds to answer, closer higher-or-lower pairs. Scores count 1.4x.",
-  elite: "The deep cuts, for real fans. Fast clues, 8 seconds to answer, near-identical pairs. Scores count 2x.",
+  medium: "Well known, without the household names. Normal speed, 12 seconds to answer. Scores count 1x.",
+  hard: "Less famous names, faster clues, 10 seconds to answer, closer higher-or-lower pairs. Scores count 1.4x.",
+  elite: "The least famous names, for real fans. Fast clues, 8 seconds to answer, near-identical pairs. Scores count 2x.",
 };
 try { const d = localStorage.getItem("gp_diff"); if (d && DIFFNOTE[d]) S.diff = d; } catch (e) { /* storage blocked */ }
 /* Difficulty by fame, measured against everything of the same kind in the category (all K-pop groups, all idols, all songs),
@@ -62,22 +62,35 @@ const kbucket = (x) => (x.kind === "idol" ? (x.groups || []).some((g) => LEGACY_
 const LEVEL_CAP = { anime: [35, 110, 280, 550], character: [60, 200, 500, 900], song: [80, 300, 900, 2000], any: [50, 170, 500, 1200] };
 function fameCuts(w, kind, bucket) {
   const k = w + ":" + kind + ":" + (bucket || ""); if (FAMECUT[k]) return FAMECUT[k];
-  const f = items(w, (x) => x.kind === kind && (!bucket || kbucket(x) === bucket)).map((x) => x.fame || 0).sort((a, b) => b - a), cap = LEVEL_CAP[kind] || LEVEL_CAP.any;
+  if (w === "football" && kind === "club") clubFame();
+  const src = kind === "theme" ? (PK.anime && PK.anime.themes) || [] : items(w, (x) => x.kind === kind && (!bucket || kbucket(x) === bucket));
+  const f = src.map((x) => x.fame || 0).sort((a, b) => b - a), cap = LEVEL_CAP[kind] || LEVEL_CAP.any;
   const at = (q, c) => f[Math.min(f.length - 1, Math.floor(f.length * q), c)] || 0;
   return (FAMECUT[k] = { easy: at(0.15, cap[0]), medium: at(0.4, cap[1]), hard: at(0.75, cap[2]), deep: at(0.55, Math.round((cap[1] + cap[2]) / 2)), floor: at(1, cap[3]) });
+}
+/* Club records carry no popularity figure, so a club is ranked by the total market value of its players in our data. */
+function clubFame() {
+  if (clubFame.done) return; clubFame.done = true; const sum = {};
+  items("football", (x) => x.kind === "player" && x.val).forEach((x) => { sum[x.club] = (sum[x.club] || 0) + x.val; });
+  items("football", (x) => x.kind === "club").forEach((c) => { c.fame = sum[c.n] || 1; });
 }
 /* whether x belongs to the chosen level. Hard leaves out the Easy names; Elite starts well below Medium. Trivia uses its source's rating. */
 function inLevel(x, w) {
   const f = x.fame || 0, d = S.diff;
-  if (x.kind === "trivia") return d === "easy" ? f >= 3 : d === "medium" ? f >= 2 : d === "hard" ? f <= 2 : f <= 1;
+  if (x.kind === "trivia") return d === "easy" ? f >= 3 : d === "medium" ? f === 2 : f <= 1;   // Open Trivia DB rates three levels; Elite uses its hardest with the Elite timer
   if (d === "elite" && x.kind === "player" && x.caps >= 40) return false;      // a long international career is not obscure, whatever the market value
   const c = fameCuts(w, x.kind, w === "kpop" ? kbucket(x) : "");
-  return d === "easy" ? f >= c.easy : d === "medium" ? f >= c.medium : d === "hard" ? f >= c.hard && f < c.easy : f < c.deep && f >= c.floor;
+  // each level is its own band, so a name belongs to one level only (ties in fame land in the easier one)
+  return d === "easy" ? f >= c.easy : d === "medium" ? f >= c.medium && f < c.easy : d === "hard" ? f >= c.hard && f < c.medium : f < c.hard && f >= c.floor;
 }
 function byFame(list) {
   if (!list.length) return list;
+  if (list[0].kind === "club") clubFame();
   if (S.world === "kpop" || (list[0] && items("kpop").includes(list[0]))) return list;   // K-pop: the whole eligible database, weighted by Pick (see social.js); difficulty metadata stays for later
   const w = S.world && items(S.world).includes(list[0]) ? S.world : WORLD_IDS.find((x) => items(x).includes(list[0])), s2 = list.slice().sort((a, b) => (b.fame || 0) - (a.fame || 0));
+  // where the data ranks everything the same (the 30 NBA teams), a level changes the clock and the clues, not the list
+  if (s2[0].kind !== "trivia") { const c = fameCuts(w, s2[0].kind, ""); if (c.easy === c.floor) return s2; }
+  if (s2[0].kind === "club") s2.sort((a, b) => (b.fame || 0) - (a.fame || 0));
   let r = s2.filter((x) => inLevel(x, w));
   if (r.length < 4) r = s2.slice(0, Math.max(4, Math.ceil(s2.length * ({ easy: 0.15, medium: 0.4, hard: 0.75, elite: 1 })[S.diff])));   // a very short list: its own best known
   return r;
@@ -515,13 +528,16 @@ function route(ev) {
 }
 
 /* ---------------- home: the photo wall and the doors ---------------- */
+/* Decoration never features political or religious leaders (the history list includes dictators); they stay in the quizzes. */
+const LEADERS = /president|dictator|prime minister|emperor|king or queen|revolutionary|conqueror|religious leader|political theorist/i;
+const decor = (x) => !(x.kind === "person" && (x.occ || []).some((o) => LEADERS.test(o)));
 function renderHome() {
-  const all = shuffle(WORLD_IDS.flatMap((w) => items(w, (x) => x.img).slice(0, 30))).slice(0, 60);
+  const all = shuffle(WORLD_IDS.flatMap((w) => items(w, (x) => x.img && decor(x)).slice(0, 30))).slice(0, 60);
   const tiles = all.map((x) => `<div class="wtile"><img src="${x.img}" alt="${esc(x.n)}" class="${isCut(x) ? "cutpic" : ""}" loading="lazy"><span>${esc(x.n)}</span></div>`);
   $("#photowall").innerHTML = [0, 1].map((r) => { const l = tiles.filter((_, i) => i % 2 === r); return `<div class="wrow ${r ? "rev" : ""}" style="--sp:${80 + r * 20}s">${l.concat(l).join("")}</div>`; }).join("");
   $("#doors").innerHTML = "";
   const n = WORLD_IDS.reduce((s2, w) => s2 + items(w).length, 0), ng = WORLD_IDS.reduce((s2, w) => s2 + GAMES[w].length, 0);
-  $("#ribbon").innerHTML = `<span><b class="num">${WORLD_IDS.length}</b> categories</span><span><b class="num">${ng}</b> games</span><span><b class="num">${n.toLocaleString()}</b> real people, places and things</span>`;
+  $("#ribbon").innerHTML = `<span><b class="num">${WORLD_IDS.length}</b> categories</span><span><b class="num">${ng}</b> ways to play</span><span><b class="num">${n.toLocaleString()}</b> real people, places and things</span>`;
   $("#homeCats").innerHTML = catCards(); const top = $("#homeTop"); if (top && typeof Daily !== "undefined" && Daily) top.innerHTML = homeTopHTML();
   const mixPics = WORLD_IDS.map((w) => items(w, (x) => x.img)[0]).filter(Boolean);
   $("#homeMix").innerHTML = `<h2 class="sec">Multi-genre</h2><p class="secsub">Every category in one game. Test yourself across all of them, or beat a friend who knows completely different things.</p><div class="groups">
@@ -531,8 +547,8 @@ function renderHome() {
 }
 function catCards() {
   const p = prof();
-  return WORLD_IDS.map((w, k) => { const W = WORLDS[w], pics = shuffle(items(w, (x) => x.img && (w !== "kpop" || x.kind === "idol")).sort((a, b) => (b.fame || 0) - (a.fame || 0)).slice(0, 24)).slice(0, 3), wx = (p.worlds[w] || {}).xp || 0, kick = (p.kick || {})[w] || W.mascot;
-    return `<button type="button" class="world ${k === 0 ? "feat" : ""}" data-go="w-${w}" style="${wvars(w)};--d:${k * 70}ms"><div class="wbody"><div class="wk">${esc(W.kicker)}</div><div class="wn">${esc(W.name)}</div><div class="wt">${esc(W.tag)}</div><div class="ws"><span>${GAMES[w].length} games</span><span>${rkIcon(wRank(wx))} ${wRank(wx)}</span></div></div>${pics.length ? `<div class="wpics">${pics.map((x) => `<img src="${x.img}" alt="" class="${isCut(x) ? "cutpic" : ""}">`).join("")}</div><div class="wmas">${MASCOT_SVG[kick]("happy")}</div>` : `<div class="wbig">${MASCOT_SVG[kick]("happy")}</div>`}</button>`; }).join("");
+  return WORLD_IDS.map((w, k) => { const W = WORLDS[w], pics = shuffle(items(w, (x) => x.img && decor(x) && (w !== "kpop" || x.kind === "idol")).sort((a, b) => (b.fame || 0) - (a.fame || 0)).slice(0, 24)).slice(0, 3), wx = (p.worlds[w] || {}).xp || 0, kick = (p.kick || {})[w] || W.mascot;
+    return `<button type="button" class="world ${k === 0 ? "feat" : ""}" data-go="w-${w}" style="${wvars(w)};--d:${k * 70}ms"><div class="wbody"><div class="wk">${esc(W.kicker)}</div><div class="wn">${esc(W.name)}</div><div class="wt">${esc(W.tag)}</div><div class="ws"><span>${typeof cardCount === "function" ? cardCount(w) : GAMES[w].length} games</span><span>${rkIcon(wRank(wx))} ${wRank(wx)}</span></div></div>${pics.length ? `<div class="wpics">${pics.map((x) => `<img src="${x.img}" alt="" class="${isCut(x) ? "cutpic" : ""}">`).join("")}</div><div class="wmas">${MASCOT_SVG[kick]("happy")}</div>` : `<div class="wbig">${MASCOT_SVG[kick]("happy")}</div>`}</button>`; }).join("");
 }
 function homeTilt() { document.querySelectorAll(".door,.world,.gcard").forEach((el) => { el.onpointermove = (e) => { const r = el.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height; el.style.setProperty("--ry", `${(x - 0.5) * 8}deg`); el.style.setProperty("--rx", `${(0.5 - y) * 8}deg`); el.style.setProperty("--mx", x * 100 + "%"); el.style.setProperty("--my", y * 100 + "%"); }; el.onpointerleave = () => { el.style.setProperty("--rx", "0deg"); el.style.setProperty("--ry", "0deg"); }; }); }
 
@@ -574,7 +590,7 @@ const Aud = {
   stop() { this.pause(); if (this.a) { this.a.src = ""; this.a = null; } if (this.b) { this.b.src = ""; this.b = null; } },
 };
 const gamesBar = (title) => `<div class="row" style="margin-bottom:12px"><button class="btn ghost" id="gamesBack" type="button">← Back</button><h2 style="font-size:24px">${title}</h2></div>`;
-const diffBar = () => S.world === "kpop" ? "" : `<div class="label" style="margin-top:14px">Difficulty</div><div class="diffbar" role="group" aria-label="Difficulty">${DIFFS.map(([k]) => [k, diffName(k)]).map(([k, n]) => `<button type="button" class="chip" data-diff="${k}" aria-pressed="${S.diff === k}">${n}</button>`).join("")}</div><div class="fine" id="diffNote" style="margin-top:6px">${DIFFNOTE[S.diff]}</div>`;
+const diffBar = () => S.world === "kpop" || S.game === "thard" ? "" : `<div class="label" style="margin-top:14px">Difficulty</div><div class="diffbar" role="group" aria-label="Difficulty">${DIFFS.map(([k]) => [k, diffName(k)]).map(([k, n]) => `<button type="button" class="chip" data-diff="${k}" aria-pressed="${S.diff === k}">${n}</button>`).join("")}</div><div class="fine" id="diffNote" style="margin-top:6px">${DIFFNOTE[S.diff]}</div>${S.world === "general" ? `<div class="fine">Trivia is rated in three levels by its source, so Elite uses the Hard questions with the Elite clock.</div>` : ""}`;
 const modeIntro = (title, blurb, opts, noDiff) => `<div class="card">${gamesBar(title)}<p class="sub">${blurb}</p>${noDiff ? "" : diffBar()}<div class="label" style="margin-top:16px">Players and devices</div><div class="modes">${opts.map((o) => `<button class="mode" data-mode="${o.id}" type="button"><b>${o.t}</b><span>${o.d}</span></button>`).join("")}</div><div id="roomBox"></div></div>`;
 const NAMES = () => { try { const n = JSON.parse(sessionStorage.getItem("gp_names") || "null"); return n && n.length === 2 ? n : ["Player 1", "Player 2"]; } catch (e) { return ["Player 1", "Player 2"]; } };
 function openGame(id) {
@@ -809,9 +825,9 @@ function mixFinished(s) { const p = prof(); p.mix.played++; award("mix_first"); 
 /* ================= loading screens: one collection per world, Common to Legendary, plus a secret ================= */
 const SPLASH_TIPS = ["Buzz early: points fall from 1,000 toward 100 as the clues arrive.", "A wrong guess costs 150, so buzz when you are sure.", "Get the same answer right three times and its card joins your Dex.", "Every world has its own loading screens. Rare ones are worth hunting.", "In a cross-category match, ban the world your rival knows best.", "Elite counts double. Easy counts 0.6x.", "Any card in your Dex can be your profile picture."];
 function splashCatalog(w) {
-  const list = byFameAll(items(w, (x) => x.img)), n = list.length, out = [];
+  const list = byFameAll(items(w, (x) => x.img && decor(x))), n = list.length, out = [];
   list.slice(0, Math.min(24, n)).forEach((x, i) => out.push({ id: `${w}:${x.id}`, w, x, name: x.n, rar: i < 6 ? "Uncommon" : "Common" }));
-  out.push({ id: `${w}:rare`, w, name: { kpop: "Concert night", geography: "Spinning globe", history: "Sands of time", food: "Open kitchen", football: "Floodlights" }[w], rar: "Rare" });
+  out.push({ id: `${w}:rare`, w, name: { general: "Quiz night", anime: "Season finale", basketball: "Under the lights", chess: "Candidates hall", kpop: "Concert night", geography: "Spinning globe", history: "Sands of time", food: "Open kitchen", football: "Floodlights" }[w], rar: "Rare" });
   out.push({ id: `${w}:leg`, w, name: { kpop: "Encore", geography: "Around the world", history: "The golden age", food: "Michelin night", football: "Cup final" }[w] || "Grand finale", rar: "Legendary" });
   if (list.length >= 6) out.push({ id: `${w}:hall`, w, name: "Hall of fame", rar: "Legendary", collage: list.slice(0, 7) });
   if (w === "kpop") {   // the debut stage: a newer group's whole line-up, gold-framed

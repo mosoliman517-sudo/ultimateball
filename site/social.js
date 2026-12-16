@@ -133,8 +133,10 @@ function homeTopHTML() {
   const p = prof(), last = p.last && gameOf(p.last.w, p.last.g) ? p.last : null, st = Daily.streak();
   const daily = WORLD_IDS.filter((w) => Daily.game(w)).map((w, i) => { const r = Daily.rec(w), g = Daily.game(w); return `<button type="button" class="dcard ${r ? "done" : ""}" data-daily="${w}" style="${wvars(w)};--d:${i * 50}ms">${gameFace(w, g)}<span class="dk">${esc(WORLDS[w].name)}</span><b>${esc(g.name)}</b><span class="dm">${r ? `${r.marks.map((m) => (m ? "🟩" : "⬛")).join("")} ${r.score.toLocaleString()}` : "5 rounds · play now"}</span></button>`; }).join("");
   const picks = forYou().map(({ w, g, why }, i) => `<button type="button" class="fycard" data-go="w-${w}-${g.id}" style="${wvars(w)};--d:${i * 60}ms">${gameFace(w, g)}<div><span class="dk">${esc(why)}</span><b>${esc(g.name)}</b><small>${esc(WORLDS[w].name)}</small></div></button>`).join("");
-  return `${typeof Mis !== "undefined" && Mis ? Mis.html() : ""}${typeof Redo !== "undefined" && Redo ? Redo.card() : ""}${last ? `<button type="button" class="contbar" data-go="w-${last.w}-${last.g}" style="${wvars(last.w)}">${gameFace(last.w, gameOf(last.w, last.g))}<div><span class="dk">Continue playing</span><b>${esc(gameOf(last.w, last.g).name)}</b><small>${esc(WORLDS[last.w].name)}</small></div><span class="dgo">Play →</span></button>` : ""}
+  const mis = typeof Mis !== "undefined" && Mis ? Mis.html() : "";
+  return `${typeof Redo !== "undefined" && Redo ? Redo.card() : ""}
     <h2 class="sec">Daily challenges ${st ? `<span class="fine">🔥 ${st}-day streak</span>` : ""}</h2><p class="secsub">The same five rounds for everyone today, one per category. Come back tomorrow for new ones.</p><div class="dailyrow">${daily}</div>
+    ${mis ? `<details class="fold"><summary>Daily missions and rewards</summary>${mis}</details>` : ""}
     ${calDoorHTML()}
     ${picks ? `<h2 class="sec">For you</h2><p class="secsub">Picked from what you play.</p><div class="fyrow">${picks}</div>` : ""}`;
 }
