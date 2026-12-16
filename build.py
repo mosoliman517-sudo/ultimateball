@@ -57,12 +57,34 @@ for p in packs.values():
 html = rd("site/template.html")
 for k, v in {"/*FONTS*/": rd("site/fonts.html"), "/*BASE_CSS*/": rd("site/base.css"), "/*EXTRA_CSS*/": rd("site/extra.css") + "\n" + rd("site/chess.css"), "/*SPRITE*/": rd("site/sprite.html"),
              "/*PACKS*/{}": json.dumps(packs, ensure_ascii=False, separators=(",", ":")) + ";window.PUZZLES=" + rd("site/puzzles.json") + ";window.HISTORY=" + rd("site/bk_history.json"), "/*CORE*/": core,
-             "/*MASCOTS*/": rd("site/mascot_lines.js") + "\n" + rd("site/coach_lines.js") + "\n" + rd("site/chess_coaches.js") + "\n" + rd("site/mascot_art.js") + "\n" + rd("site/mascots_worlds.js") + "\n" + rd("site/more_lines.js") + "\n" + rd("site/more_lines2.js") + "\n" + rd("site/bk_lines.js") + "\n" + rd("site/more_lines3.js") + "\n" + rd("site/group_lines.js") + "\n" + rd("site/voice.js"), "/*APP*/": rd("site/app.js") + "\n" + rd("site/social.js") + "\n" + rd("site/bk_bots.js") + "\n" + rd("site/chessplay.js") + "\n" + rd("site/chess_card.js") + "\n" + rd("site/chess_online.js") + "\n" + rd("site/history_games.js") + "\n" + rd("site/extras.js") + "\n" + rd("site/gamefx.js") + "\n" + rd("site/missions.js") + "\n" + rd("site/fits_tour.js") + "\n" + rd("site/chess_train.js") + "\n" + rd("site/online_extras.js") + "\n" + rd("site/prefs.js") + "\n" + rd("site/settings_swipe.js") + "\n" + rd("site/redo.js") + "\n" + rd("site/credits.js") + "\n" + rd("site/chatter.js") + "\n" + rd("site/modes.js") + "\n" + rd("site/party.js") + "\n" + rd("site/i18n.js") + "\n" + rd("site/shelves.js")}.items():
+             "/*MASCOTS*/": rd("site/mascot_lines.js") + "\n" + rd("site/coach_lines.js") + "\n" + rd("site/chess_coaches.js") + "\n" + rd("site/mascot_art.js") + "\n" + rd("site/mascots_worlds.js") + "\n" + rd("site/more_lines.js") + "\n" + rd("site/more_lines2.js") + "\n" + rd("site/bk_lines.js") + "\n" + rd("site/more_lines3.js") + "\n" + rd("site/group_lines.js") + "\n" + rd("site/voice.js"), "/*APP*/": rd("site/app.js") + "\n" + rd("site/social.js") + "\n" + rd("site/bk_bots.js") + "\n" + rd("site/chessplay.js") + "\n" + rd("site/chess_card.js") + "\n" + rd("site/chess_online.js") + "\n" + rd("site/history_games.js") + "\n" + rd("site/extras.js") + "\n" + rd("site/gamefx.js") + "\n" + rd("site/missions.js") + "\n" + rd("site/fits_tour.js") + "\n" + rd("site/chess_train.js") + "\n" + rd("site/online_extras.js") + "\n" + rd("site/prefs.js") + "\n" + rd("site/settings_swipe.js") + "\n" + rd("site/redo.js") + "\n" + rd("site/credits.js") + "\n" + rd("site/chatter.js") + "\n" + rd("site/modes.js") + "\n" + rd("site/party.js") + "\n" + rd("site/i18n.js") + "\n" + rd("site/shelves.js") + "\n" + rd("site/calibrate.js")}.items():
     html = html.replace(k, v, 1)
 out = os.path.join(ROOT, "docs")
 os.makedirs(out, exist_ok=True)
 # the public site: the game data goes in its own file named by its content, so an ordinary update does not re-download it
 import hashlib, glob as _glob
+# small copies of the pictures the front page shows (photo wall, category cards): the full ones are up to 100 KB each and are drawn about 90 px wide
+try:
+    import io
+    from PIL import Image
+    wanted = []
+    for p in packs.values():
+        pics = [x for x in p["items"] if str(x.get("img", "")).startswith("img/")]
+        wanted += [x["img"] for x in pics[:40]] + [x["img"] for x in sorted(pics, key=lambda x: -(x.get("fame") or 0))[:40]]
+    thumbs, thumb_files = {}, {}
+    for src in dict.fromkeys(wanted):
+        full = os.path.join(ROOT, src)
+        if src in gone_files or not os.path.isfile(full) or os.path.getsize(full) < 14000:
+            continue
+        rel = "img/thumb/" + hashlib.sha1(src.encode()).hexdigest()[:12] + ".webp"
+        buf = io.BytesIO(); im = Image.open(full); im.thumbnail((240, 240)); im.save(buf, "WEBP", quality=72)
+        thumbs[src], thumb_files[rel] = rel, buf.getvalue()
+    extra = ";window.THUMBS=" + json.dumps(thumbs, separators=(",", ":"))
+    print("thumbnails:", len(thumbs))
+except ImportError:
+    extra, thumb_files = "", {}
+    print("thumbnails skipped: Pillow is not installed")
+html = html.replace(";window.HISTORY=", extra + ";window.HISTORY=", 1)
 start = html.index("window.PACKS = "); end = html.index("\n</script>", start)
 data = html[start:end]
 dname = "data." + hashlib.sha1(data.encode()).hexdigest()[:10] + ".js"
@@ -73,6 +95,8 @@ open(os.path.join(out, "index.html"), "w", encoding="utf-8").write(page)
 if os.path.isdir(os.path.join(out, "img")):
     shutil.rmtree(os.path.join(out, "img"))
 shutil.copytree(os.path.join(ROOT, "img"), os.path.join(out, "img"))
+os.makedirs(os.path.join(out, "img", "thumb"), exist_ok=True)
+for rel, b in thumb_files.items(): open(os.path.join(out, rel), "wb").write(b)
 for f in gone_files:
     p = os.path.join(out, f)
     if os.path.isfile(p): os.remove(p)

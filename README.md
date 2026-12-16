@@ -153,3 +153,10 @@ against the rules and calls its own flag. Tested with two tabs on one computer, 
 - **Decoration** (photo wall, cards, loading screens) leaves out political and religious leaders; they stay in the quizzes.
 - **Answer check:** a typo is still forgiven, but the exact name of a different entry is now wrong ("Australia" no longer passes for Austria, "Niger" for Nigeria, "George H. W. Bush" for George W. Bush).
 - **Checked 16 December:** all 106 games start in solo mode with no errors; every version chip switches; a two-tab online room synced a round and its score; no sideways overflow at 375 px. Not checked: real phones, two networks, signed-in flows, the database.
+
+## Facts, real-result difficulty, speed and start screen (16 December, later)
+
+- **Fact check:** `python3 pipelines/verify_facts.py` compares dates and capitals with Wikidata (1,995 checked, 15 differed; a wrong K-pop debut year and a mangled cave date fixed; seven remade anime are left out of "Which aired first?"). Most data came from Wikidata, so this shows it is current, not independently proven. Trivia answers are not checked.
+- **Difficulty from real results:** `site/calibrate.js`. Needs `db/006_item_stats.sql` run once; until then levels stay fame-based.
+- **Season ranking:** `db/005_season_limits.sql` caps what one account can claim (the browser reports its own points). Run once.
+- **Speed:** the build makes small pictures for the front page (first visit: about 1.9 MB of pictures down to under 0.9 MB in a local test).

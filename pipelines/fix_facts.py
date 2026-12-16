@@ -334,10 +334,24 @@ def apply(world, items):
 # Questions that only make sense with the answer options in front of you (answers here are typed, so several answers would be right).
 NEEDS_OPTIONS = re.compile(r"\bwhich (one )?of (these|the following)\b|\b(one|any) of these\b|\bof the following\b|\bthe following\b|\bwhich of the\b", re.I)
 
+# Found by pipelines/verify_facts.py on 16 December 2026 and checked by hand.
+FIXED = {
+    # pre-released in November 2023; YG set 1 April 2024 as the official debut (the pack said 2021)
+    "Q115967938": {"debut": 2024, "debut_date": "April 1, 2024"},
+}
+UNKNOWN_YEAR = {("geography", "Cave of Altamira"): "built"}          # the source figure is a rounded prehistoric age, not a build year
+# series with more than one TV adaptation: "which aired first" has two right answers for them
+REMADE = {"Hunter × Hunter", "Shaman King", "Fruits Basket", "Captain Tsubasa", "Astro Boy", "Urusei Yatsura", "Magic Knight Rayearth"}
+
 def clean(world, items):
     """Run by build.py on every build, so a data refresh cannot bring these back. Returns (items, what was removed)."""
     gone = {"needs options": 0, "repeated question": 0, "duplicate profile": 0}
     norm = lambda s: re.sub(r"[^a-z0-9]+", " ", str(s).lower()).strip()
+    for x in items:
+        x.update(FIXED.get(x.get("id"), {}))
+        field = UNKNOWN_YEAR.get((world, x.get("n")))
+        if field: x.pop(field, None)
+        if world == "anime" and x.get("kind") == "anime" and x.get("n") in REMADE: x["remade"] = True
     if world == "general":
         seen, out = set(), []
         for x in items:

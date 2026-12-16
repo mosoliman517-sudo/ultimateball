@@ -507,3 +507,9 @@ body.ingame #tourChip,body:not(.athome) #tourChip{display:none}
 .fold{margin:14px 0}.fold>summary{cursor:pointer;font-weight:700;padding:12px 14px;border-radius:14px;border:1px solid var(--line);list-style:none}.fold>summary::-webkit-details-marker{display:none}.fold>summary::after{content:" +"}.fold[open]>summary::after{content:" −"}
 .versions{margin:0 0 12px}
 @media (max-width:560px){.quickrow .quickbtn{width:100%}}
+
+/* start screen: the first way to play stands out, and the category header steps back */
+body.gameopen .modes .mode:first-child{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 18%,transparent);box-shadow:0 0 24px -8px var(--accent)}
+body.gameopen #lTag,body.gameopen #lKicker{display:none}
+body.gameopen #lName{font-size:30px;line-height:1.1;margin:0}
+body.gameopen .versions .diffbar{flex-wrap:wrap}

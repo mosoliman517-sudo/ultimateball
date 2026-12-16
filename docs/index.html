@@ -1367,6 +1367,12 @@ body.ingame #tourChip,body:not(.athome) #tourChip{display:none}
 .versions{margin:0 0 12px}
 @media (max-width:560px){.quickrow .quickbtn{width:100%}}
 
+/* start screen: the first way to play stands out, and the category header steps back */
+body.gameopen .modes .mode:first-child{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 18%,transparent);box-shadow:0 0 24px -8px var(--accent)}
+body.gameopen #lTag,body.gameopen #lKicker{display:none}
+body.gameopen #lName{font-size:30px;line-height:1.1;margin:0}
+body.gameopen .versions .diffbar{flex-wrap:wrap}
+
 /* chess pieces and board, copied from ballknowledge's chess page (piece set: cburnett, CC BY-SA 3.0, via Lichess) */
 .pc-bb{background-image:url(data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHN0eWxlPSJjb2xvci1zY2hlbWU6bGlnaHQgb25seSIgd2lkdGg9IjQ1IiBoZWlnaHQ9IjQ1IiB2aWV3Qm94PSIwIDAgNDUgNDUiPjxnIGZpbGw9Im5vbmUiIGZpbGwtcnVsZT0iZXZlbm9kZCIgc3Ryb2tlPSIjMDAwIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIHN0cm9rZS13aWR0aD0iMS41Ij48ZyBmaWxsPSIjMDAwIiBzdHJva2UtbGluZWNhcD0iYnV0dCI+PHBhdGggZD0iTTkgMzZjMy40LTEgMTAuMS40IDEzLjUtMiAzLjQgMi40IDEwLjEgMSAxMy41IDIgMCAwIDEuNi41IDMgMi0uNyAxLTEuNiAxLTMgLjUtMy40LTEtMTAuMS41LTEzLjUtMS0zLjQgMS41LTEwLjEgMC0xMy41IDEtMS40LjUtMi4zLjUtMy0uNSAxLjQtMiAzLTIgMy0yeiIvPjxwYXRoIGQ9Ik0xNSAzMmMyLjUgMi41IDEyLjUgMi41IDE1IDAgLjUtMS41IDAtMiAwLTIgMC0yLjUtMi41LTQtMi41LTQgNS41LTEuNSA2LTExLjUtNS0xNS41LTExIDQtMTAuNSAxNC01IDE1LjUgMCAwLTIuNSAxLjUtMi41IDQgMCAwLS41LjUgMCAyeiIvPjxwYXRoIGQ9Ik0yNSA4YTIuNSAyLjUgMCAxIDEtNSAwIDIuNSAyLjUgMCAxIDEgNSAweiIvPjwvZz48cGF0aCBzdHJva2U9IiNlY2VjZWMiIHN0cm9rZS1saW5lam9pbj0ibWl0ZXIiIGQ9Ik0xNy41IDI2aDEwTTE1IDMwaDE1bS03LjUtMTQuNXY1TTIwIDE4aDUiLz48L2c+PC9zdmc+)}
 .pc-bk{background-image:url(data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0NSA0NSI+PGcgZmlsbD0ibm9uZSIgZmlsbC1ydWxlPSJldmVub2RkIiBzdHJva2U9IiMwMDAiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgc3Ryb2tlLXdpZHRoPSIxLjUiPjxwYXRoIHN0cm9rZS1saW5lam9pbj0ibWl0ZXIiIGQ9Ik0yMi41IDExLjZWNiIvPjxwYXRoIGZpbGw9IiMwMDAiIHN0cm9rZS1saW5lY2FwPSJidXR0IiBzdHJva2UtbGluZWpvaW49Im1pdGVyIiBkPSJNMjIuNSAyNXM0LjUtNy41IDMtMTAuNWMwIDAtMS0yLjUtMy0yLjVzLTMgMi41LTMgMi41Yy0xLjUgMyAzIDEwLjUgMyAxMC41Ii8+PHBhdGggZmlsbD0iIzAwMCIgZD0iTTExLjUgMzdhMjIuMyAyMi4zIDAgMCAwIDIxIDB2LTdzOS00LjUgNi0xMC41Yy00LTYuNS0xMy41LTMuNS0xNiA0VjI3di0zLjVjLTMuNS03LjUtMTMtMTAuNS0xNi00LTMgNiA1IDEwIDUgMTB6Ii8+PHBhdGggc3Ryb2tlLWxpbmVqb2luPSJtaXRlciIgZD0iTTIwIDhoNSIvPjxwYXRoIHN0cm9rZT0iI2VjZWNlYyIgZD0iTTMyIDI5LjVzOC41LTQgNi05LjdDMzQuMSAxNCAyNSAxOCAyMi41IDI0LjZ2Mi4xLTIuMUMyMCAxOCA5LjkgMTQgNyAxOS45Yy0yLjUgNS42IDQuOCA5IDQuOCA5Ii8+PHBhdGggc3Ryb2tlPSIjZWNlY2VjIiBkPSJNMTEuNSAzMGM1LjUtMyAxNS41LTMgMjEgMG0tMjEgMy41YzUuNS0zIDE1LjUtMyAyMSAwbS0yMSAzLjVjNS41LTMgMTUuNS0zIDIxIDAiLz48L2c+PC9zdmc+)}
@@ -1513,7 +1519,7 @@ body:has(.cpwrap) #mascot{display:none}   /* nothing floats over a chess board *
 
   <div class="foot">
     <span>Facts come from Wikidata (CC0), ballknowledge's football data and other credited sources. Some pictures are freely licensed; many belong to their owners and are shown with credit.</span>
-    <span><a href="#credits">Picture sources and removal requests</a>. An independent student project, not affiliated with anyone shown.</span>
+    <span><a href="#credits">Picture sources and removal requests</a>. An independent student project, not affiliated with anyone shown. Solo answers may be counted per question (nothing about you) to set difficulty.</span>
   </div>
 </div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/chess.js/0.10.3/chess.min.js" integrity="sha384-aH7F59TKSh8OEAivbclch9UUnWn/Uy8AQlYYKzpVaQkAp8W6IF2VocW/knEeRwT0" crossorigin="anonymous"></script>
@@ -1523,7 +1529,7 @@ const $ = (s, r = document) => r.querySelector(s);
 const REDUCED = (() => { let own = ""; try { own = localStorage.getItem("gp_motion"); } catch (e) { /* blocked */ } if (own === "reduced") document.documentElement.setAttribute("data-motion", "reduced"); return own === "reduced" || !!(window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches); })();
 
 </script>
-<script src="data.c678b7131a.js"></script>
+<script src="data.cc5cd094c0.js"></script>
 <script>
 if (!window.PACKS) document.body.innerHTML = '<p style="padding:24px;font:16px system-ui">The game data did not load. Check your connection and <a href="">reload</a>.</p>';
 </script>
@@ -3180,7 +3186,7 @@ const GAMES = {
     G("from", "Which anime are they from?", "clue", { tag: "A character's name, then a co-star, the year and the studio. Name the series.", pool: () => items("anime", (x) => x.kind === "character" && items("anime", (a) => a.kind === "anime" && a.n === x.anime).length), clues: (c) => { const a = items("anime", (y) => y.kind === "anime" && y.n === c.anime)[0] || {}, co = items("anime", (y) => y.kind === "character" && y.anime === c.anime && y.id !== c.id); return [["Character", c.n], ["Also in it", co.length ? rnd(co).n : null], ["First aired", a.year], ["Studio", a.studios && a.studios.join(", ")], ["Starts with", c.anime[0]]].filter((k) => k[1]); }, answer: (c) => c.anime, unit: "anime" }),
     G("cast", "Character roulette", "roulette", { tag: "A series appears. Take turns naming its characters. First to blank loses.", pool: () => items("anime", (x) => x.kind === "anime").filter((a) => rosterOf("anime", a).length >= 4), roster: (a) => rosterOf("anime", a), unit: "character" }),
     G("charface", "Who's that character?", "photo", { tag: "An anime character's portrait, right away. Name them. Hints: their series, then the first letter.", pool: () => items("anime", (x) => x.kind === "character" && x.img), hints: (c) => [["From", qnorm(c.anime).includes(qnorm(c.n)) ? null : c.anime], ["Initials", first(c.n)]].filter((h) => h[1]), unit: "character", min: 8 }),
-    G("aired", "Which aired first?", "hol", { gaps: [10, 5, 2], tag: "Two series. Which one started earlier?", pool: () => items("anime", (x) => x.year), stat: (x) => x.year, show: String, ask: "Aired first?", higher: false }),
+    G("aired", "Which aired first?", "hol", { gaps: [10, 5, 2], tag: "Two series. Which one started earlier?", pool: () => items("anime", (x) => x.year && !x.remade), stat: (x) => x.year, show: String, ask: "Aired first?", higher: false }),
     G("scramble", "Scramble", "scramble", { tag: "An anime title with the letters shuffled.", pool: () => items("anime") }),
   ],
   geography: [
@@ -3507,9 +3513,11 @@ function route(ev) {
 /* Decoration never features political or religious leaders (the history list includes dictators); they stay in the quizzes. */
 const LEADERS = /president|dictator|prime minister|emperor|king or queen|revolutionary|conqueror|religious leader|political theorist/i;
 const decor = (x) => !(x.kind === "person" && (x.occ || []).some((o) => LEADERS.test(o)));
+/* the small copy of a picture, for decoration only (quiz pictures stay full size) */
+const thumb = (u) => (window.THUMBS && THUMBS[u]) || String(u || "").replace("600x600bb", "240x240bb");
 function renderHome() {
   const all = shuffle(WORLD_IDS.flatMap((w) => items(w, (x) => x.img && decor(x)).slice(0, 30))).slice(0, 60);
-  const tiles = all.map((x) => `<div class="wtile"><img src="${x.img}" alt="${esc(x.n)}" class="${isCut(x) ? "cutpic" : ""}" loading="lazy"><span>${esc(x.n)}</span></div>`);
+  const tiles = all.map((x) => `<div class="wtile"><img src="${thumb(x.img)}" alt="${esc(x.n)}" class="${isCut(x) ? "cutpic" : ""}" loading="lazy"><span>${esc(x.n)}</span></div>`);
   $("#photowall").innerHTML = [0, 1].map((r) => { const l = tiles.filter((_, i) => i % 2 === r); return `<div class="wrow ${r ? "rev" : ""}" style="--sp:${80 + r * 20}s">${l.concat(l).join("")}</div>`; }).join("");
   $("#doors").innerHTML = "";
   const n = WORLD_IDS.reduce((s2, w) => s2 + items(w).length, 0), ng = WORLD_IDS.reduce((s2, w) => s2 + GAMES[w].length, 0);
@@ -3524,7 +3532,7 @@ function renderHome() {
 function catCards() {
   const p = prof();
   return WORLD_IDS.map((w, k) => { const W = WORLDS[w], pics = shuffle(items(w, (x) => x.img && decor(x) && (w !== "kpop" || x.kind === "idol")).sort((a, b) => (b.fame || 0) - (a.fame || 0)).slice(0, 24)).slice(0, 3), wx = (p.worlds[w] || {}).xp || 0, kick = (p.kick || {})[w] || W.mascot;
-    return `<button type="button" class="world ${k === 0 ? "feat" : ""}" data-go="w-${w}" style="${wvars(w)};--d:${k * 70}ms"><div class="wbody"><div class="wk">${esc(W.kicker)}</div><div class="wn">${esc(W.name)}</div><div class="wt">${esc(W.tag)}</div><div class="ws"><span>${typeof cardCount === "function" ? cardCount(w) : GAMES[w].length} games</span><span>${rkIcon(wRank(wx))} ${wRank(wx)}</span></div></div>${pics.length ? `<div class="wpics">${pics.map((x) => `<img src="${x.img}" alt="" class="${isCut(x) ? "cutpic" : ""}">`).join("")}</div><div class="wmas">${MASCOT_SVG[kick]("happy")}</div>` : `<div class="wbig">${MASCOT_SVG[kick]("happy")}</div>`}</button>`; }).join("");
+    return `<button type="button" class="world ${k === 0 ? "feat" : ""}" data-go="w-${w}" style="${wvars(w)};--d:${k * 70}ms"><div class="wbody"><div class="wk">${esc(W.kicker)}</div><div class="wn">${esc(W.name)}</div><div class="wt">${esc(W.tag)}</div><div class="ws"><span>${typeof cardCount === "function" ? cardCount(w) : GAMES[w].length} games</span><span>${rkIcon(wRank(wx))} ${wRank(wx)}</span></div></div>${pics.length ? `<div class="wpics">${pics.map((x) => `<img src="${thumb(x.img)}" alt="" loading="lazy" decoding="async" class="${isCut(x) ? "cutpic" : ""}">`).join("")}</div><div class="wmas">${MASCOT_SVG[kick]("happy")}</div>` : `<div class="wbig">${MASCOT_SVG[kick]("happy")}</div>`}</button>`; }).join("");
 }
 function homeTilt() { document.querySelectorAll(".door,.world,.gcard").forEach((el) => { el.onpointermove = (e) => { const r = el.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height; el.style.setProperty("--ry", `${(x - 0.5) * 8}deg`); el.style.setProperty("--rx", `${(0.5 - y) * 8}deg`); el.style.setProperty("--mx", x * 100 + "%"); el.style.setProperty("--my", y * 100 + "%"); }; el.onpointerleave = () => { el.style.setProperty("--rx", "0deg"); el.style.setProperty("--ry", "0deg"); }; }); }
 
@@ -3571,7 +3579,7 @@ const modeIntro = (title, blurb, opts, noDiff) => `<div class="card">${gamesBar(
 const NAMES = () => { try { const n = JSON.parse(sessionStorage.getItem("gp_names") || "null"); return n && n.length === 2 ? n : ["Player 1", "Player 2"]; } catch (e) { return ["Player 1", "Player 2"]; } };
 function openGame(id) {
   S.game = id; Fin.s = null; Ic.s = null; if (S.world === "kpop") S.diff = "medium"; else { try { S.diff = localStorage.getItem("gp_diff") || "medium"; } catch (e) { /* blocked */ } } const g = gameOf(S.world, id); stopQuiz(); Net.close(); if (typeof Watch !== "undefined") Watch.stop(); Q.s = null; H.s = null; document.body.classList.remove("ingame");
-  const how = { play: "Solo, you choose who sits across the board.", photo: "The picture is there from the start; hints arrive at one third and two thirds of the time.", clue: "Clues start hard and get easier.", blur: "The picture starts blurred and sharpens every few seconds.", scramble: "The letters of every word are shuffled. Hints arrive slowly.", hol: "Two picks, one question. Tap the right side.", all: "Type names in any order. Initials cost 30 points, a wrong name 20.", finish: "Fewer places of slack on the harder levels.", iconic: "", ttt: "Tap a square and name someone who fits its row and column. A wrong or repeated name loses your turn.", roulette: "Name as many as you can. In a duel, take turns: blank, repeat or run out of time and you lose the round.", audio: "A real song plays in short slices: 3 seconds, then 5 more, then the rest." }[g.kind];
+  const how = { play: "Solo, you choose who sits across the board.", photo: /third/.test(g.tag) ? "" : "Hints arrive at one third and two thirds of the time.", clue: "Clues start hard and get easier.", blur: "The picture starts blurred and sharpens every few seconds.", scramble: "The letters of every word are shuffled. Hints arrive slowly.", hol: "Two picks, one question. Tap the right side.", all: "Type names in any order. Initials cost 30 points, a wrong name 20.", finish: "Fewer places of slack on the harder levels.", iconic: "", ttt: "Tap a square and name someone who fits its row and column. A wrong or repeated name loses your turn.", roulette: "Name as many as you can. In a duel, take turns: blank, repeat or run out of time and you lose the round.", audio: "A real song plays in short slices: 3 seconds, then 5 more, then the rest." }[g.kind];
   if (g.kind === "iconic") { document.body.classList.add("ingame"); Snd.mode("game"); addPlay(S.world); return Ic.menu(); }
   if (g.kind === "finish") { $("#room").innerHTML = modeIntro(esc(g.name), `${esc(g.tag)} ${how}`, [{ id: "solo", t: "Solo streak", d: "Keep going while you stay within a few places. The first bigger miss ends the run." }, { id: "duo", t: "Two players, one device", d: "Five rounds. Each slides in turn; the closest scores most." }]); $("#room .modes").insertAdjacentHTML("afterend", duoNamesHTML()); Snd.mode("game"); return; }
   $("#room").innerHTML = modeIntro(esc(g.name), `${esc(g.tag)} ${how} ${["play", "finish", "iconic"].includes(g.kind) ? "" : g.kind === "hol" ? "Solo: keep the streak going. Two players: take turns, five each." : "Buzz in whenever you think you know it. The sooner you are right, the more you score (up to 1,000); a wrong guess costs 150."}`, [
@@ -6828,6 +6836,7 @@ function shelfPick(w, s) { try { const v = localStorage.getItem(shelfKey(w, s));
 function cardCount(w) { const sh = shelvesOf(w); return GAMES[w].length - sh.reduce((n, x) => n + x.list.length - 1, 0); }
 
 renderHub = function () {
+  document.body.classList.remove("gameopen");
   const w = S.world; let k = 0; const done = new Set(), cards = [];
   GAMES[w].forEach((g) => {
     if (done.has(g.id)) return;
@@ -6846,6 +6855,7 @@ renderHub = function () {
 const openGamePlain = openGame;
 openGame = function (id) {
   const out = openGamePlain(id);
+  playFirst();
   const s = shelfFor(S.world, id), card = $("#room .card");
   if (s && card && !card.querySelector(".versions")) {
     try { localStorage.setItem(shelfKey(S.world, s), id); } catch (e) { /* storage blocked */ }
@@ -6854,6 +6864,14 @@ openGame = function (id) {
   }
   return out;
 };
+
+/* the start screen: how to play it (the big buttons) comes right under the description; settings follow */
+function playFirst() {
+  const card = $("#room .card"); if (!card) return; document.body.classList.add("gameopen");
+  const sub = card.querySelector("p.sub"), modes = card.querySelector(".modes"); if (!sub || !modes) return;
+  const label = modes.previousElementSibling, names = modes.nextElementSibling && !modes.nextElementSibling.id ? modes.nextElementSibling : null;
+  sub.after(...[label && label.classList.contains("label") ? label : null, modes, names].filter(Boolean));
+}
 
 /* ---------------- Quick play: one tap from the front page into a round ---------------- */
 const QUICK_KINDS = ["photo", "clue", "blur", "hol", "audio"];
@@ -6876,6 +6894,32 @@ document.addEventListener("click", (e) => {
   Snd.tick(); const { w, g } = quickNext; go(`w-${w}-${g}`, e); startMode("solo");
 });
 if ($("#home") && !$("#home").hidden) renderHome();
+
+/* Difficulty from real results. After a solo round the site counts "this question was answered / missed", with nothing about the player.
+   Once 30 people have answered a question, its level comes from how often they got it: 75%+ easy, 50%+ medium, 25%+ hard, below that elite.
+   Until the database has the table (db/006_item_stats.sql or online/schema_v20.sql) every call fails quietly and levels stay fame-based. */
+(function calibrate() {
+  const cfg = typeof SB !== "undefined" ? SB : typeof DATA !== "undefined" && DATA.board ? DATA.board : null;
+  if (!cfg || !cfg.url || !cfg.key || typeof Q === "undefined") return;
+  const here = typeof SB !== "undefined" ? "uball" : typeof NBH_DIFF !== "undefined" ? "nba" : "football";
+  const schema = here === "nba" ? "nba" : "public";
+  let off = false; const got = {}; const levels = new Map();
+  const call = (fn, body) => off ? Promise.resolve(null) : fetch(`${cfg.url}/rest/v1/rpc/${fn}`, { method: "POST", headers: { apikey: cfg.key, Authorization: "Bearer " + cfg.key, "Content-Type": "application/json", "Accept-Profile": schema, "Content-Profile": schema }, body: JSON.stringify(body) })
+    .then((r) => { if (r.status === 404) off = true; return r.ok ? r.text().then((t) => (t ? JSON.parse(t) : null)) : null; }).catch(() => null);
+  const levelOf = (rate) => (rate >= 0.75 ? "easy" : rate >= 0.5 ? "medium" : rate >= 0.25 ? "hard" : "elite");
+  const world = () => (here === "uball" ? S.world : here);
+  const load = (w) => { if (!w || got[w]) return; got[w] = true; call("item_levels", { p_world: w }).then((rows) => (rows || []).forEach((x) => {
+    const lvl = levelOf(Number(x.rate)); levels.set(w + ":" + x.item, lvl);
+    if (here !== "uball" && typeof FAME !== "undefined") { const id = [...FAME.keys()].find((k) => String(k) === x.item); if (id !== undefined) FAME.set(id, { easy: 50, medium: 500, hard: 1200, elite: 2500 }[lvl]); } })); };
+  if (here === "uball" && typeof inLevel === "function") { const byFameRule = inLevel; inLevel = function (x, w) { const l = levels.get(w + ":" + x.id); return l ? l === S.diff : byFameRule(x, w); }; }
+  let seen = null;
+  setInterval(() => {
+    const w = world(); load(w);
+    const s = Q.s; if (!s || s.phase !== "reveal" || s.mode !== "solo" || !s.r || !s.result || seen === s.result) return;
+    seen = s.result; const r = s.r, id = r.id != null ? r.id : r.p && r.p.id != null ? r.p.id : null;
+    if (id != null && w) call("item_report", { p_world: w, p_item: String(id), p_right: s.result.winner === 0 });
+  }, 700);
+})();
 
 </script>
 </body>

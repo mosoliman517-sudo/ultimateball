@@ -137,3 +137,43 @@ class Deploy(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class Content(unittest.TestCase):
+    """Guards for defects found in December 2026, run on the packs as the build sees them."""
+
+    @classmethod
+    def setUpClass(cls):
+        import glob, json, os, sys
+        root = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
+        sys.path.insert(0, os.path.join(root, "pipelines"))
+        import fix_facts
+        cls.packs = {}
+        for f in glob.glob(os.path.join(root, "packs", "*.json")):
+            w = os.path.basename(f)[:-5]
+            if w.startswith("_") or w.endswith("_audio"):
+                continue
+            cls.packs[w] = fix_facts.clean(w, json.load(open(f, encoding="utf-8"))["items"])[0]
+
+    def test_trivia_can_be_answered_by_typing(self):
+        import fix_facts
+        bad = [x["q"] for x in self.packs["general"] if fix_facts.NEEDS_OPTIONS.search(x["q"])]
+        self.assertEqual(bad, [])
+
+    def test_trivia_is_not_repeated(self):
+        qs = [x["q"].strip().lower() for x in self.packs["general"]]
+        self.assertEqual(len(qs), len(set(qs)))
+
+    def test_most_clubs_have_players(self):
+        f = self.packs["football"]
+        have = {x.get("club") for x in f if x["kind"] == "player"}
+        clubs = [x["n"] for x in f if x["kind"] == "club"]
+        self.assertGreater(sum(c in have for c in clubs), 0.75 * len(clubs), "player club names no longer match the clubs")
+
+    def test_kpop_debut_year_matches_debut_date(self):
+        bad = [x["n"] for x in self.packs["kpop"] if x["kind"] == "group" and x.get("debut") and x.get("debut_date") and str(x["debut"]) not in x["debut_date"]]
+        self.assertEqual(bad, [])
+
+
+if __name__ == "__main__":
+    unittest.main()

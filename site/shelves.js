@@ -48,6 +48,7 @@ function shelfPick(w, s) { try { const v = localStorage.getItem(shelfKey(w, s));
 function cardCount(w) { const sh = shelvesOf(w); return GAMES[w].length - sh.reduce((n, x) => n + x.list.length - 1, 0); }
 
 renderHub = function () {
+  document.body.classList.remove("gameopen");
   const w = S.world; let k = 0; const done = new Set(), cards = [];
   GAMES[w].forEach((g) => {
     if (done.has(g.id)) return;
@@ -66,6 +67,7 @@ renderHub = function () {
 const openGamePlain = openGame;
 openGame = function (id) {
   const out = openGamePlain(id);
+  playFirst();
   const s = shelfFor(S.world, id), card = $("#room .card");
   if (s && card && !card.querySelector(".versions")) {
     try { localStorage.setItem(shelfKey(S.world, s), id); } catch (e) { /* storage blocked */ }
@@ -74,6 +76,14 @@ openGame = function (id) {
   }
   return out;
 };
+
+/* the start screen: how to play it (the big buttons) comes right under the description; settings follow */
+function playFirst() {
+  const card = $("#room .card"); if (!card) return; document.body.classList.add("gameopen");
+  const sub = card.querySelector("p.sub"), modes = card.querySelector(".modes"); if (!sub || !modes) return;
+  const label = modes.previousElementSibling, names = modes.nextElementSibling && !modes.nextElementSibling.id ? modes.nextElementSibling : null;
+  sub.after(...[label && label.classList.contains("label") ? label : null, modes, names].filter(Boolean));
+}
 
 /* ---------------- Quick play: one tap from the front page into a round ---------------- */
 const QUICK_KINDS = ["photo", "clue", "blur", "hol", "audio"];
