@@ -3235,12 +3235,19 @@ Object.keys(GAMES).forEach((w) => { GAMES[w] = GAMES[w].filter((g) => g.pool().l
 const gameOf = (w, id) => (GAMES[w] || []).find((g) => g.id === id);
 /* forgiving answer check: the full name, any distinctive word of it (a first name, a stage name, a surname), the legal name,
    a few typos on longer names, or most of the name typed from the start all count. Accents, spaces and hyphens are ignored. */
+const KNOWN = {};
+function otherName(t) {
+  const w = S.world; if (!w) return false;
+  return (KNOWN[w] = KNOWN[w] || new Set(items(w).map((x) => qnorm(x.n)))).has(t);
+}
 function nameOK(typed, name, alts) {
   const t = qnorm(typed); if (!t) return false;
   if (t.length < 2) return [name, ...(alts || [])].some((c) => c && qnorm(c) === t);   // L, V: a one-letter name counts, typed exactly
-  for (const c of [name, ...(alts || [])].filter(Boolean)) {
+  const names = [name, ...(alts || [])].filter(Boolean);
+  if (names.some((c) => t === qnorm(c) || rom(typed) === rom(c))) return true;
+  if (otherName(t)) return false;   // exactly another entry's name (Australia for Austria, Niger for Nigeria) is a wrong answer, not a typo
+  for (const c of names) {
     const n = qnorm(c); if (!n) continue;
-    if (t === n || rom(typed) === rom(c)) return true;
     const tol = n.length >= 10 ? 2 : n.length >= 5 ? 1 : 0; if (tol && lev(t, n) <= tol) return true;
     if (t.length >= 3 && nameMatch(typed, c, true)) return true;
     if (t.length >= 4 && n.startsWith(t) && t.length >= n.length * 0.6) return true;
