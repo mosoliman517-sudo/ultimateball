@@ -189,3 +189,6 @@ Entries in the built site, before → after 17 December: anime 2,803 → 2,802 (
 | None | Removed | |
 
 **Known limits:** difficulty is by how well known an item is until a game has 30 real answers. General trivia Hard and Elite share questions (the source rates three levels). Colour, fandom and leader games have too few entries to split into four levels. Old entries were not re-checked one by one; new ones were filtered by script and spot-checked.
+
+## Study board (17 December)
+The Opening trainer's study screen (`site/opstudy.js`): a large board you can play on and draw on (right-drag, or the Draw button on touch), every named variation of the families as a position tree (2,200 lines, searchable), clickable move history with your own branches, Stockfish's score and three best lines, arrows for book and engine moves, White's and Black's plans for all 34 openings, hand-written notes for the main early moves and a generated description of every other move.

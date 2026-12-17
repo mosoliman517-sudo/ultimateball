@@ -99,11 +99,15 @@ def main():
                 family["lines"].append({"n": full, "eco": eco, "pgn": pgn})
             else:
                 missing.append(full)
+        # every named line of the family, however deep, for the study board's variation tree
+        used = {l["n"] for l in family["lines"]}
+        prefixes = (fam + ":", fam + ",") + tuple(s for f, s in EXTRA if f == fam) + ((fam + " Accepted", fam + " Declined") if fam == "King's Gambit" else ())
+        family["tree"] = [[n, lines[n][0], lines[n][1]] for n in sorted(lines) if (n == fam or n.startswith(prefixes)) and n not in used]
         if family["lines"]:
             out.append(family)
     path = os.path.join(ROOT, "site", "openings.json")
     with open(path, "w", encoding="utf-8") as f:
-        json.dump({"source": "lichess-org/chess-openings (CC0)", "families": out}, f, ensure_ascii=False, indent=1)
+        json.dump({"source": "lichess-org/chess-openings (CC0)", "families": out}, f, ensure_ascii=False, separators=(",", ":"))
     print(len(out), "families,", sum(len(x["lines"]) for x in out), "lines")
     print("not found in the source (left out):", missing, file=sys.stderr)
 
