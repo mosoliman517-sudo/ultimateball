@@ -18,6 +18,7 @@ for i in idols:
         elif not i.get("former"): cur[g].append(i)
 for n, g in sorted(groups.items()):
     r = len(cur[n]); official = g.get("members"); lead = g.get("lead_count")
+    if r == 0 and g.get("songs_only"): continue
     if r == 0: block.append(f"{n}: no current members in the data")
     if official and r != official: block.append(f"{n}: {r} current members in the data, official count {official}")
     if lead and official and official < 0.6 * lead: block.append(f"{n}: the member table gave {official} but the source page says {lead}: parser miss")

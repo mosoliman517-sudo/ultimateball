@@ -18,7 +18,7 @@ const pic = (x, cls = "") => imgOf(x) ? `<img class="${cls} ${isCut(x) ? "cutpic
 
 /* ---------------- the worlds ---------------- */
 const WORLDS = {
-  kpop: { name: "K-pop", kicker: "Idols, groups, songs, fandoms", tag: "The current generation: 4th and 5th gen groups plus TWICE, BLACKPINK, BTS and IZ*ONE, with their idols, songs from 2022 on (every era for TWICE, BLACKPINK, BTS and IZ*ONE), album covers and song previews.", mascot: "bongi", kicks: ["bongi", "mic", "pocha"] },
+  kpop: { name: "K-pop", kicker: "Idols, groups, songs, fandoms", tag: "Groups from the 2nd generation to today, with their idols, songs from every era, album covers and song previews.", mascot: "bongi", kicks: ["bongi", "mic", "pocha"] },
   football: { name: "Football", kicker: "Five leagues, real data", tag: "Players, careers, crests and market values from ballknowledge's real data.", mascot: "bench", kicks: ["bench", "boot", "rita"] },
   basketball: { name: "Basketball", kicker: "25 seasons of the NBA", tag: "Players, careers, team logos and career points from ballknowledge's basketball data.", mascot: "rim", kicks: ["rim", "clock", "sneak"] },
   chess: { name: "Chess", kicker: "Grandmasters and openings", tag: "Elite players with their peak ratings, and the real openings from Lichess.", mascot: "pip", kicks: ["pip", "vera", "bea"] },
@@ -54,8 +54,8 @@ try { const d = localStorage.getItem("gp_diff"); if (d && DIFFNOTE[d]) S.diff = 
    not just the ones a game can use: so Easy is only ever the genuinely famous, even in a game with a short list. */
 const FAMECUT = {};
 /* K-pop: the four legacy groups (TWICE, BLACKPINK, BTS, IZ*ONE) are a separate bucket, so each bucket gets its own fame cuts and
-   Easy holds the famous of BOTH (a modern idol is not hidden behind BTS's page views), and questions draw 18% legacy, 82% modern */
-const LEGACY_K = new Set(["twice", "blackpink", "bts", "izone"]);
+   Easy holds the famous of BOTH (a modern idol is not hidden behind BTS's page views), and questions draw 30% from these and the older groups, 70% from the newer */
+const LEGACY_K = new Set(["twice", "blackpink", "bts", "izone", "Girls' Generation", "EXO", "Red Velvet", "BIGBANG", "SHINee", "2NE1", "GOT7", "Super Junior", "Monsta X", "Mamamoo", "GFriend", "NCT 127", "NCT Dream", "Winner", "iKON", "Apink", "Kara", "Wonder Girls", "BTOB", "Dreamcatcher", "Loona", "Oh My Girl", "Astro", "Day6"].map((n) => n.toLowerCase().replace(/[^a-z0-9]/g, "")));
 const kbucket = (x) => (x.kind === "idol" ? (x.groups || []).some((g) => LEGACY_K.has(qnorm(g))) : x.kind === "song" || x.kind === "release" || x.kind === "unit" || x.kind === "album" ? LEGACY_K.has(qnorm(x.by || "")) : x.kind === "group" ? LEGACY_K.has(qnorm(x.n)) : false) ? "L" : "M";
 /* Each level is a share of the category AND a hard cap on how many names it can hold, so Easy stays the household names even in a
    list of thousands, and Elite stops before the tail nobody has heard of. */
@@ -95,14 +95,22 @@ function kRank() {
   Object.values(kinds).forEach((l) => l.sort((a, b) => score(b) - score(a) || a.n.localeCompare(b.n)).forEach((x, i) => kRanked.set(x.id, i / l.length)));
   return kRanked;
 }
-function kBand(list, k) { const [a, b] = KBANDS[k] || [0, 1], r = kRank(); return list.filter((x) => { const q = r.get(x.id); return q === undefined ? true : q >= a && q < b; }); }
+function kBand(list, k) {
+  const [a, b] = KBANDS[k] || [0, 1], r = kRank();
+  if (list.every((x) => r.has(x.id))) return list.filter((x) => { const q = r.get(x.id); return q >= a && q < b; });
+  /* albums, releases and other made-up entries have no rank of their own: split this list by its group's popularity */
+  const gf = {}; items("kpop", (x) => x.kind === "group").forEach((g) => { gf[g.n] = g.views || g.fame || 0; });
+  const score = (x) => Math.max(gf[x.by] || 0, gf[x.n] || 0, ...(x.groups || []).map((n) => gf[n] || 0));
+  const sorted = list.slice().sort((x, y) => score(y) - score(x) || String(x.id).localeCompare(String(y.id)));
+  return sorted.slice(Math.floor(a * sorted.length), Math.floor(b * sorted.length));
+}
 function byFame(list) {
   if (!list.length) return list;
   if (list[0].kind === "club") clubFame();
   if (S.world === "kpop" || (list[0] && items("kpop").includes(list[0]))) {   // K-pop: Mixed is the whole database (weighted by Pick, social.js); a chosen level keeps only that band
     /* survival climbs the levels by itself */
     const k = Q.s && Q.s.surv ? S.diff : kLevel(); if (k === "all") return list;
-    const r = kBand(list, k); return r.length >= 8 ? r : list;
+    const r = kBand(list, k); return r.length >= 4 ? r : list;
   }
   const w = S.world && items(S.world).includes(list[0]) ? S.world : WORLD_IDS.find((x) => items(x).includes(list[0])), s2 = list.slice().sort((a, b) => (b.fame || 0) - (a.fame || 0));
   // where the data ranks everything the same (the 30 NBA teams), a level changes the clock and the clues, not the list

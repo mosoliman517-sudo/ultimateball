@@ -38,3 +38,4 @@
 .orc.on{border-color:#ffd60a}.orc.ok{border-color:#2bb673;background:rgba(43,182,115,.18)}.orc.no{border-color:#e5484d;background:rgba(229,72,77,.16)}.orc:disabled{cursor:default;color:inherit;opacity:1}
 
 .opquiz{width:min(340px,82vw);margin:6px auto 10px}.opquiz .opb{width:100%;max-width:none}
+@media (max-width:600px){.lineupgrid{grid-template-columns:repeat(auto-fit,minmax(68px,1fr))!important;width:100%!important;max-width:100%;min-width:0;box-sizing:border-box}.lineupgrid .lu{min-width:0;grid-template-columns:minmax(0,1fr)!important}.lineupgrid img{width:100%!important;height:auto;aspect-ratio:1;object-fit:cover}}

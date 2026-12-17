@@ -72,6 +72,8 @@ FAMILIES = {
     "Réti Opening": ("White", "Advanced", "Knight first and pawns later: White watches the centre before committing.", []),
     "Bird Opening": ("White", "Advanced", "1.f4: a Dutch Defence with an extra move.", []),
 }
+PER_FAMILY = 14
+
 # openings the source files under another family name
 EXTRA = [("London System", "Queen's Pawn Game: London System"), ("London System", "Queen's Pawn Game: Accelerated London System")]
 
@@ -88,7 +90,10 @@ def main():
     out, missing = [], []
     for fam, (side, level, idea, variations) in FAMILIES.items():
         family = {"name": fam, "side": side, "level": level, "idea": idea, "lines": []}
-        for full in [fam] + [f"{fam}: {v}" for v in variations] + [s for f, s in EXTRA if f == fam]:
+        named = [fam] + [f"{fam}: {v}" for v in variations] + [s for f, s in EXTRA if f == fam]
+        # then top the family up with its other named variations (no sub-sub-lines), shortest move order first
+        more = sorted((n for n in lines if n.startswith(fam + ": ") and "," not in n and n not in named), key=lambda n: (len(lines[n][1]), n))
+        for full in named + more[:max(0, PER_FAMILY - len(named))]:
             if full in lines:
                 eco, pgn = lines[full]
                 family["lines"].append({"n": full, "eco": eco, "pgn": pgn})

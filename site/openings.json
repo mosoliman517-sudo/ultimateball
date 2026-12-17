@@ -46,6 +46,36 @@
      "n": "Italian Game: Two Knights Defense, Traxler Counterattack",
      "eco": "C57",
      "pgn": "1. e4 e5 2. Nf3 Nc6 3. Bc4 Nf6 4. Ng5 Bc5"
+    },
+    {
+     "n": "Italian Game: Anti-Fried Liver Defense",
+     "eco": "C50",
+     "pgn": "1. e4 e5 2. Nf3 Nc6 3. Bc4 h6"
+    },
+    {
+     "n": "Italian Game: Paris Defense",
+     "eco": "C50",
+     "pgn": "1. e4 e5 2. Nf3 Nc6 3. Bc4 d6"
+    },
+    {
+     "n": "Italian Game: Rousseau Gambit",
+     "eco": "C50",
+     "pgn": "1. e4 e5 2. Nf3 Nc6 3. Bc4 f5"
+    },
+    {
+     "n": "Italian Game: Blackburne-Kostić Gambit",
+     "eco": "C50",
+     "pgn": "1. e4 e5 2. Nf3 Nc6 3. Bc4 Nd4"
+    },
+    {
+     "n": "Italian Game: Classical Variation",
+     "eco": "C53",
+     "pgn": "1. e4 e5 2. Nf3 Nc6 3. Bc4 Bc5 4. c3"
+    },
+    {
+     "n": "Italian Game: Rosentreter Gambit",
+     "eco": "C50",
+     "pgn": "1. e4 e5 2. Nf3 Nc6 3. Bc4 Bc5 4. d4"
     }
    ]
   },
@@ -99,6 +129,31 @@
      "n": "Ruy Lopez: Steinitz Defense",
      "eco": "C62",
      "pgn": "1. e4 e5 2. Nf3 Nc6 3. Bb5 d6"
+    },
+    {
+     "n": "Ruy Lopez: Brentano Gambit",
+     "eco": "C60",
+     "pgn": "1. e4 e5 2. Nf3 Nc6 3. Bb5 g5"
+    },
+    {
+     "n": "Ruy Lopez: Bulgarian Variation",
+     "eco": "C60",
+     "pgn": "1. e4 e5 2. Nf3 Nc6 3. Bb5 a5"
+    },
+    {
+     "n": "Ruy Lopez: Fianchetto Defense",
+     "eco": "C60",
+     "pgn": "1. e4 e5 2. Nf3 Nc6 3. Bb5 g6"
+    },
+    {
+     "n": "Ruy Lopez: Nürnberg Variation",
+     "eco": "C60",
+     "pgn": "1. e4 e5 2. Nf3 Nc6 3. Bb5 f6"
+    },
+    {
+     "n": "Ruy Lopez: Rotary-Albany Gambit",
+     "eco": "C60",
+     "pgn": "1. e4 e5 2. Nf3 Nc6 3. Bb5 b6"
     }
    ]
   },
@@ -172,6 +227,11 @@
      "n": "Sicilian Defense: Classical Variation",
      "eco": "B56",
      "pgn": "1. e4 c5 2. Nf3 d6 3. d4 cxd4 4. Nxd4 Nf6 5. Nc3 Nc6"
+    },
+    {
+     "n": "Sicilian Defense: Czerniak Attack",
+     "eco": "B20",
+     "pgn": "1. e4 c5 2. b3"
     }
    ]
   },
@@ -215,6 +275,36 @@
      "n": "French Defense: Rubinstein Variation",
      "eco": "C10",
      "pgn": "1. e4 e6 2. d4 d5 3. Nc3 dxe4"
+    },
+    {
+     "n": "French Defense: Banzai-Leong Gambit",
+     "eco": "C00",
+     "pgn": "1. e4 e6 2. b4"
+    },
+    {
+     "n": "French Defense: Horwitz Attack",
+     "eco": "C00",
+     "pgn": "1. e4 e6 2. b3"
+    },
+    {
+     "n": "French Defense: King's Indian Attack",
+     "eco": "C00",
+     "pgn": "1. e4 e6 2. d3"
+    },
+    {
+     "n": "French Defense: La Bourdonnais Variation",
+     "eco": "C00",
+     "pgn": "1. e4 e6 2. f4"
+    },
+    {
+     "n": "French Defense: Normal Variation",
+     "eco": "C00",
+     "pgn": "1. e4 e6 2. d4"
+    },
+    {
+     "n": "French Defense: Réti-Spielmann Attack",
+     "eco": "C00",
+     "pgn": "1. e4 e6 2. g3"
     }
    ]
   },
@@ -258,6 +348,41 @@
      "n": "Caro-Kann Defense: Karpov Variation",
      "eco": "B17",
      "pgn": "1. e4 c6 2. d4 d5 3. Nd2 dxe4 4. Nxe4 Nd7"
+    },
+    {
+     "n": "Caro-Kann Defense: Accelerated Panov Attack",
+     "eco": "B10",
+     "pgn": "1. e4 c6 2. c4"
+    },
+    {
+     "n": "Caro-Kann Defense: Breyer Variation",
+     "eco": "B10",
+     "pgn": "1. e4 c6 2. d3"
+    },
+    {
+     "n": "Caro-Kann Defense: Euwe Attack",
+     "eco": "B10",
+     "pgn": "1. e4 c6 2. b3"
+    },
+    {
+     "n": "Caro-Kann Defense: Labahn Attack",
+     "eco": "B10",
+     "pgn": "1. e4 c6 2. b4"
+    },
+    {
+     "n": "Caro-Kann Defense: Spike Variation",
+     "eco": "B10",
+     "pgn": "1. e4 c6 2. g4"
+    },
+    {
+     "n": "Caro-Kann Defense: Hillbilly Attack",
+     "eco": "B10",
+     "pgn": "1. e4 c6 2. Bc4"
+    },
+    {
+     "n": "Caro-Kann Defense: Massachusetts Defense",
+     "eco": "B12",
+     "pgn": "1. e4 c6 2. d4 f5"
     }
    ]
   },
@@ -276,6 +401,61 @@
      "n": "Scandinavian Defense: Modern Variation",
      "eco": "B01",
      "pgn": "1. e4 d5 2. exd5 Nf6"
+    },
+    {
+     "n": "Scandinavian Defense: Zilbermints Gambit",
+     "eco": "B01",
+     "pgn": "1. e4 d5 2. b4"
+    },
+    {
+     "n": "Scandinavian Defense: Blackburne-Kloosterboer Gambit",
+     "eco": "B01",
+     "pgn": "1. e4 d5 2. exd5 c6"
+    },
+    {
+     "n": "Scandinavian Defense: Mieses-Kotrč Variation",
+     "eco": "B01",
+     "pgn": "1. e4 d5 2. exd5 Qxd5"
+    },
+    {
+     "n": "Scandinavian Defense: Icelandic-Palme Gambit",
+     "eco": "B01",
+     "pgn": "1. e4 d5 2. exd5 Nf6 3. c4 e6"
+    },
+    {
+     "n": "Scandinavian Defense: Panov Transfer",
+     "eco": "B01",
+     "pgn": "1. e4 d5 2. exd5 Nf6 3. c4 c6"
+    },
+    {
+     "n": "Scandinavian Defense: Richter Variation",
+     "eco": "B01",
+     "pgn": "1. e4 d5 2. exd5 Nf6 3. d4 g6"
+    },
+    {
+     "n": "Scandinavian Defense: Kloosterboer Gambit",
+     "eco": "B01",
+     "pgn": "1. e4 d5 2. exd5 c6 3. dxc6 e5"
+    },
+    {
+     "n": "Scandinavian Defense: Portuguese Gambit",
+     "eco": "B01",
+     "pgn": "1. e4 d5 2. exd5 Nf6 3. d4 Bg4"
+    },
+    {
+     "n": "Scandinavian Defense: Marshall Variation",
+     "eco": "B01",
+     "pgn": "1. e4 d5 2. exd5 Nf6 3. d4 Nxd5"
+    },
+    {
+     "n": "Scandinavian Defense: Blackburne Gambit",
+     "eco": "B01",
+     "pgn": "1. e4 d5 2. exd5 c6 3. dxc6 Nxc6"
+    },
+    {
+     "n": "Scandinavian Defense: Boehnke Gambit",
+     "eco": "B01",
+     "pgn": "1. e4 d5 2. exd5 e5 3. dxe6 Bxe6"
     }
    ]
   },
@@ -299,6 +479,41 @@
      "n": "Pirc Defense: Classical Variation",
      "eco": "B08",
      "pgn": "1. e4 d6 2. d4 Nf6 3. Nc3 g6 4. Nf3"
+    },
+    {
+     "n": "Pirc Defense: Roscher Gambit",
+     "eco": "B00",
+     "pgn": "1. e4 d6 2. d4 Nf6 3. Nf3"
+    },
+    {
+     "n": "Pirc Defense: Sveshnikov System",
+     "eco": "B07",
+     "pgn": "1. e4 d6 2. d4 Nf6 3. Nc3 g6 4. g3"
+    },
+    {
+     "n": "Pirc Defense: Byrne Variation",
+     "eco": "B07",
+     "pgn": "1. e4 d6 2. d4 Nf6 3. Nc3 g6 4. Bg5"
+    },
+    {
+     "n": "Pirc Defense: Kholmov System",
+     "eco": "B07",
+     "pgn": "1. e4 d6 2. d4 Nf6 3. Nc3 g6 4. Bc4"
+    },
+    {
+     "n": "Pirc Defense: 150 Attack",
+     "eco": "B07",
+     "pgn": "1. e4 d6 2. d4 Nf6 3. Nc3 g6 4. Be3 c6 5. Qd2"
+    },
+    {
+     "n": "Pirc Defense: Bayonet Attack",
+     "eco": "B07",
+     "pgn": "1. e4 d6 2. d4 Nf6 3. Nc3 g6 4. Be2 Bg7 5. h4"
+    },
+    {
+     "n": "Pirc Defense: Chinese Variation",
+     "eco": "B07",
+     "pgn": "1. e4 d6 2. d4 Nf6 3. Nc3 g6 4. Be2 Bg7 5. g4"
     }
    ]
   },
@@ -312,6 +527,71 @@
      "n": "Modern Defense",
      "eco": "B06",
      "pgn": "1. e4 g6"
+    },
+    {
+     "n": "Modern Defense: Fianchetto Gambit",
+     "eco": "B06",
+     "pgn": "1. e4 g6 2. d4 f5"
+    },
+    {
+     "n": "Modern Defense: Norwegian Defense",
+     "eco": "B06",
+     "pgn": "1. e4 g6 2. d4 Nf6"
+    },
+    {
+     "n": "Modern Defense: Three Pawns Attack",
+     "eco": "B06",
+     "pgn": "1. e4 g6 2. d4 Bg7 3. f4"
+    },
+    {
+     "n": "Modern Defense: Bishop Attack",
+     "eco": "B06",
+     "pgn": "1. e4 g6 2. d4 Bg7 3. Bc4"
+    },
+    {
+     "n": "Modern Defense: Standard Line",
+     "eco": "B06",
+     "pgn": "1. e4 g6 2. d4 Bg7 3. Nc3"
+    },
+    {
+     "n": "Modern Defense: Westermann Gambit",
+     "eco": "B06",
+     "pgn": "1. e4 g6 2. d4 Bg7 3. Bd2"
+    },
+    {
+     "n": "Modern Defense: Wind Gambit",
+     "eco": "B06",
+     "pgn": "1. e4 g6 2. d4 Bg7 3. Bd3"
+    },
+    {
+     "n": "Modern Defense: Neo-Modern Defense",
+     "eco": "A41",
+     "pgn": "1. d4 g6 2. c4 Bg7 3. e4 e5"
+    },
+    {
+     "n": "Modern Defense: Modern Pterodactyl",
+     "eco": "B06",
+     "pgn": "1. e4 g6 2. d4 Bg7 3. Nc3 c5"
+    },
+    {
+     "n": "Modern Defense: Standard Defense",
+     "eco": "B06",
+     "pgn": "1. e4 g6 2. d4 Bg7 3. Nc3 d6"
+    },
+    {
+     "n": "Modern Defense: Averbakh System",
+     "eco": "A42",
+     "pgn": "1. d4 g6 2. c4 Bg7 3. Nc3 d6 4. e4"
+    },
+    {
+     "n": "Modern Defense: Geller's System",
+     "eco": "B07",
+     "pgn": "1. e4 g6 2. d4 Bg7 3. Nf3 d6 4. c3"
+    },
+    {
+     "n": "Modern Defense: Pseudo-Austrian Attack",
+     "eco": "B06",
+     "pgn": "1. e4 g6 2. d4 Bg7 3. Nc3 d6 4. f4"
     }
    ]
   },
@@ -340,6 +620,56 @@
      "n": "Alekhine Defense: Modern Variation",
      "eco": "B04",
      "pgn": "1. e4 Nf6 2. e5 Nd5 3. d4 d6 4. Nf3"
+    },
+    {
+     "n": "Alekhine Defense: Maróczy Variation",
+     "eco": "B02",
+     "pgn": "1. e4 Nf6 2. d3"
+    },
+    {
+     "n": "Alekhine Defense: Krejcik Variation",
+     "eco": "B02",
+     "pgn": "1. e4 Nf6 2. Bc4"
+    },
+    {
+     "n": "Alekhine Defense: Brooklyn Variation",
+     "eco": "B02",
+     "pgn": "1. e4 Nf6 2. e5 Ng8"
+    },
+    {
+     "n": "Alekhine Defense: Mokele Mbembe",
+     "eco": "B02",
+     "pgn": "1. e4 Nf6 2. e5 Ne4"
+    },
+    {
+     "n": "Alekhine Defense: Normal Variation",
+     "eco": "B02",
+     "pgn": "1. e4 Nf6 2. e5 Nd5"
+    },
+    {
+     "n": "Alekhine Defense: Scandinavian Variation",
+     "eco": "B02",
+     "pgn": "1. e4 Nf6 2. Nc3 d5"
+    },
+    {
+     "n": "Alekhine Defense: Two Pawns Attack",
+     "eco": "B02",
+     "pgn": "1. e4 Nf6 2. e5 Nd5 3. c4"
+    },
+    {
+     "n": "Alekhine Defense: Welling Variation",
+     "eco": "B02",
+     "pgn": "1. e4 Nf6 2. e5 Nd5 3. b3"
+    },
+    {
+     "n": "Alekhine Defense: Buckley Attack",
+     "eco": "B02",
+     "pgn": "1. e4 Nf6 2. e5 Nd5 3. Na3"
+    },
+    {
+     "n": "Alekhine Defense: Sämisch Attack",
+     "eco": "B02",
+     "pgn": "1. e4 Nf6 2. e5 Nd5 3. Nc3"
     }
    ]
   },
@@ -363,6 +693,61 @@
      "n": "Petrov's Defense: Modern Attack",
      "eco": "C43",
      "pgn": "1. e4 e5 2. Nf3 Nf6 3. d4"
+    },
+    {
+     "n": "Petrov's Defense: Italian Variation",
+     "eco": "C42",
+     "pgn": "1. e4 e5 2. Nf3 Nf6 3. Bc4"
+    },
+    {
+     "n": "Petrov's Defense: Three Knights Game",
+     "eco": "C42",
+     "pgn": "1. e4 e5 2. Nf3 Nf6 3. Nc3"
+    },
+    {
+     "n": "Petrov's Defense: Stafford Gambit",
+     "eco": "C42",
+     "pgn": "1. e4 e5 2. Nf3 Nf6 3. Nxe5 Nc6"
+    },
+    {
+     "n": "Petrov's Defense: Damiano Variation",
+     "eco": "C42",
+     "pgn": "1. e4 e5 2. Nf3 Nf6 3. Nxe5 Nxe4"
+    },
+    {
+     "n": "Petrov's Defense: Moody Gambit",
+     "eco": "C42",
+     "pgn": "1. e4 e5 2. Nf3 Nf6 3. Qe2 Nc6 4. d4"
+    },
+    {
+     "n": "Petrov's Defense: Karklins-Martinovsky Variation",
+     "eco": "C42",
+     "pgn": "1. e4 e5 2. Nf3 Nf6 3. Nxe5 d6 4. Nd3"
+    },
+    {
+     "n": "Petrov's Defense: Paulsen Attack",
+     "eco": "C42",
+     "pgn": "1. e4 e5 2. Nf3 Nf6 3. Nxe5 d6 4. Nc4"
+    },
+    {
+     "n": "Petrov's Defense: Cochrane Gambit",
+     "eco": "C42",
+     "pgn": "1. e4 e5 2. Nf3 Nf6 3. Nxe5 d6 4. Nxf7"
+    },
+    {
+     "n": "Petrov's Defense: Stafford Gambit Accepted",
+     "eco": "C42",
+     "pgn": "1. e4 e5 2. Nf3 Nf6 3. Nxe5 Nc6 4. Nxc6 dxc6"
+    },
+    {
+     "n": "Petrov's Defense: French Attack",
+     "eco": "C42",
+     "pgn": "1. e4 e5 2. Nf3 Nf6 3. Nxe5 d6 4. Nf3 Nxe4 5. d3"
+    },
+    {
+     "n": "Petrov's Defense: Kaufmann Attack",
+     "eco": "C42",
+     "pgn": "1. e4 e5 2. Nf3 Nf6 3. Nxe5 d6 4. Nf3 Nxe4 5. c4"
     }
    ]
   },
@@ -376,6 +761,71 @@
      "n": "Philidor Defense",
      "eco": "C41",
      "pgn": "1. e4 e5 2. Nf3 d6"
+    },
+    {
+     "n": "Philidor Defense: Philidor Countergambit",
+     "eco": "C41",
+     "pgn": "1. e4 e5 2. Nf3 d6 3. d4 f5"
+    },
+    {
+     "n": "Philidor Defense: Hanham Variation",
+     "eco": "C41",
+     "pgn": "1. e4 e5 2. Nf3 d6 3. d4 Nd7"
+    },
+    {
+     "n": "Philidor Defense: Lopez Countergambit",
+     "eco": "C41",
+     "pgn": "1. e4 e5 2. Nf3 d6 3. Bc4 f5"
+    },
+    {
+     "n": "Philidor Defense: Nimzowitsch Variation",
+     "eco": "C41",
+     "pgn": "1. e4 e5 2. Nf3 d6 3. d4 Nf6"
+    },
+    {
+     "n": "Philidor Defense: Philidor Gambit",
+     "eco": "C41",
+     "pgn": "1. e4 e5 2. Nf3 d6 3. d4 Bd7"
+    },
+    {
+     "n": "Philidor Defense: Exchange Variation",
+     "eco": "C41",
+     "pgn": "1. e4 e5 2. Nf3 d6 3. d4 exd4"
+    },
+    {
+     "n": "Philidor Defense: Bird Gambit",
+     "eco": "C41",
+     "pgn": "1. e4 e5 2. Nf3 d6 3. d4 exd4 4. c3"
+    },
+    {
+     "n": "Philidor Defense: Steinitz Variation",
+     "eco": "C41",
+     "pgn": "1. e4 e5 2. Nf3 d6 3. Bc4 Be7 4. c3"
+    },
+    {
+     "n": "Philidor Defense: Morphy Gambit",
+     "eco": "C41",
+     "pgn": "1. e4 e5 2. Nf3 d6 3. d4 exd4 4. Bc4"
+    },
+    {
+     "n": "Philidor Defense: Albin-Blackburne Gambit",
+     "eco": "C41",
+     "pgn": "1. e4 e5 2. Nf3 d6 3. d4 Bg4 4. dxe5 Nd7"
+    },
+    {
+     "n": "Philidor Defense: Larsen Variation",
+     "eco": "C41",
+     "pgn": "1. e4 e5 2. Nf3 d6 3. d4 exd4 4. Nxd4 g6"
+    },
+    {
+     "n": "Philidor Defense: Lion Variation",
+     "eco": "C41",
+     "pgn": "1. e4 e5 2. Nf3 d6 3. d4 Nf6 4. Nc3 Nbd7"
+    },
+    {
+     "n": "Philidor Defense: Boden Variation",
+     "eco": "C41",
+     "pgn": "1. e4 e5 2. Nf3 d6 3. d4 exd4 4. Qxd4 Bd7"
     }
    ]
   },
@@ -399,6 +849,61 @@
      "n": "Scotch Game: Mieses Variation",
      "eco": "C45",
      "pgn": "1. e4 e5 2. Nf3 Nc6 3. d4 exd4 4. Nxd4 Nf6 5. Nxc6 bxc6 6. e5"
+    },
+    {
+     "n": "Scotch Game: Lolli Variation",
+     "eco": "C44",
+     "pgn": "1. e4 e5 2. Nf3 Nc6 3. d4 Nxd4"
+    },
+    {
+     "n": "Scotch Game: Göring Gambit",
+     "eco": "C44",
+     "pgn": "1. e4 e5 2. Nf3 Nc6 3. d4 exd4 4. c3"
+    },
+    {
+     "n": "Scotch Game: Relfsson Gambit",
+     "eco": "C44",
+     "pgn": "1. e4 e5 2. Nf3 Nc6 3. d4 exd4 4. Bb5"
+    },
+    {
+     "n": "Scotch Game: Scotch Gambit",
+     "eco": "C44",
+     "pgn": "1. e4 e5 2. Nf3 Nc6 3. d4 exd4 4. Bc4"
+    },
+    {
+     "n": "Scotch Game: Benima Defense",
+     "eco": "C44",
+     "pgn": "1. e4 e5 2. Nf3 Nc6 3. Bc4 Be7 4. d4 exd4"
+    },
+    {
+     "n": "Scotch Game: Haxo Gambit",
+     "eco": "C44",
+     "pgn": "1. e4 e5 2. Nf3 Nc6 3. d4 exd4 4. Bc4 Bc5"
+    },
+    {
+     "n": "Scotch Game: Schmidt Variation",
+     "eco": "C45",
+     "pgn": "1. e4 e5 2. Nf3 Nc6 3. d4 exd4 4. Nxd4 Nf6"
+    },
+    {
+     "n": "Scotch Game: Steinitz Variation",
+     "eco": "C45",
+     "pgn": "1. e4 e5 2. Nf3 Nc6 3. d4 exd4 4. Nxd4 Qh4"
+    },
+    {
+     "n": "Scotch Game: Malaniuk Variation",
+     "eco": "C45",
+     "pgn": "1. e4 e5 2. Nf3 Nc6 3. d4 exd4 4. Nxd4 Bb4+"
+    },
+    {
+     "n": "Scotch Game: Alekhine Gambit",
+     "eco": "C45",
+     "pgn": "1. e4 e5 2. Nf3 Nc6 3. d4 exd4 4. Nxd4 Nf6 5. e5"
+    },
+    {
+     "n": "Scotch Game: Braune Variation",
+     "eco": "C45",
+     "pgn": "1. e4 e5 2. Nf3 Nc6 3. d4 exd4 4. Nxd4 Qh4 5. Be3"
     }
    ]
   },
@@ -417,6 +922,66 @@
      "n": "Vienna Game: Vienna Gambit",
      "eco": "C29",
      "pgn": "1. e4 e5 2. Nc3 Nf6 3. f4"
+    },
+    {
+     "n": "Vienna Game: Anderssen Defense",
+     "eco": "C25",
+     "pgn": "1. e4 e5 2. Nc3 Bc5"
+    },
+    {
+     "n": "Vienna Game: Falkbeer Variation",
+     "eco": "C26",
+     "pgn": "1. e4 e5 2. Nc3 Nf6"
+    },
+    {
+     "n": "Vienna Game: Max Lange Defense",
+     "eco": "C25",
+     "pgn": "1. e4 e5 2. Nc3 Nc6"
+    },
+    {
+     "n": "Vienna Game: Omaha Gambit",
+     "eco": "C25",
+     "pgn": "1. e4 e5 2. Nc3 d6 3. f4"
+    },
+    {
+     "n": "Vienna Game: Fyfe Gambit",
+     "eco": "C25",
+     "pgn": "1. e4 e5 2. Nc3 Nc6 3. d4"
+    },
+    {
+     "n": "Vienna Game: Mengarini Variation",
+     "eco": "C26",
+     "pgn": "1. e4 e5 2. Nc3 Nf6 3. a3"
+    },
+    {
+     "n": "Vienna Game: Mieses Variation",
+     "eco": "C26",
+     "pgn": "1. e4 e5 2. Nc3 Nf6 3. g3"
+    },
+    {
+     "n": "Vienna Game: Paulsen Variation",
+     "eco": "C25",
+     "pgn": "1. e4 e5 2. Nc3 Nc6 3. g3"
+    },
+    {
+     "n": "Vienna Game: Giraffe Attack",
+     "eco": "C25",
+     "pgn": "1. e4 e5 2. Nc3 Bc5 3. Qg4"
+    },
+    {
+     "n": "Vienna Game: Hamppe-Meitner Variation",
+     "eco": "C25",
+     "pgn": "1. e4 e5 2. Nc3 Bc5 3. Na4"
+    },
+    {
+     "n": "Vienna Game: Stanley Variation",
+     "eco": "C26",
+     "pgn": "1. e4 e5 2. Nc3 Nf6 3. Bc4"
+    },
+    {
+     "n": "Vienna Game: Philidor Countergambit",
+     "eco": "C25",
+     "pgn": "1. e4 e5 2. Nc3 Nc6 3. d4 f5"
     }
    ]
   },
@@ -453,6 +1018,36 @@
      "n": "Four Knights Game: Scotch Variation",
      "eco": "C47",
      "pgn": "1. e4 e5 2. Nf3 Nc6 3. Nc3 Nf6 4. d4"
+    },
+    {
+     "n": "Four Knights Game: Glek System",
+     "eco": "C47",
+     "pgn": "1. e4 e5 2. Nf3 Nc6 3. Nc3 Nf6 4. g3"
+    },
+    {
+     "n": "Four Knights Game: Gunsberg Variation",
+     "eco": "C47",
+     "pgn": "1. e4 e5 2. Nf3 Nc6 3. Nc3 Nf6 4. a3"
+    },
+    {
+     "n": "Four Knights Game: Italian Variation",
+     "eco": "C47",
+     "pgn": "1. e4 e5 2. Nf3 Nc6 3. Bc4 Nf6 4. Nc3"
+    },
+    {
+     "n": "Four Knights Game: Naroditsky Variation",
+     "eco": "C47",
+     "pgn": "1. e4 e5 2. Nf3 Nc6 3. Nc3 Nf6 4. Nd5"
+    },
+    {
+     "n": "Four Knights Game: Halloween Gambit",
+     "eco": "C47",
+     "pgn": "1. e4 e5 2. Nf3 Nc6 3. Nc3 Nf6 4. Nxe5"
+    },
+    {
+     "n": "Four Knights Game: Scotch Variation Accepted",
+     "eco": "C47",
+     "pgn": "1. e4 e5 2. Nf3 Nc6 3. Nc3 Nf6 4. d4 exd4"
     }
    ]
   },
@@ -489,6 +1084,56 @@
      "n": "Queen's Gambit Declined: Ragozin Defense",
      "eco": "D38",
      "pgn": "1. d4 Nf6 2. c4 e6 3. Nf3 d5 4. Nc3 Bb4"
+    },
+    {
+     "n": "Queen's Gambit Declined: Albin Countergambit",
+     "eco": "D08",
+     "pgn": "1. d4 d5 2. c4 e5"
+    },
+    {
+     "n": "Queen's Gambit Declined: Austrian Defense",
+     "eco": "D06",
+     "pgn": "1. d4 d5 2. c4 c5"
+    },
+    {
+     "n": "Queen's Gambit Declined: Zilbermints Gambit",
+     "eco": "D06",
+     "pgn": "1. d4 d5 2. c4 b5"
+    },
+    {
+     "n": "Queen's Gambit Declined: Baltic Defense",
+     "eco": "D06",
+     "pgn": "1. d4 d5 2. c4 Bf5"
+    },
+    {
+     "n": "Queen's Gambit Declined: Chigorin Defense",
+     "eco": "D07",
+     "pgn": "1. d4 d5 2. c4 Nc6"
+    },
+    {
+     "n": "Queen's Gambit Declined: Marshall Defense",
+     "eco": "D06",
+     "pgn": "1. d4 d5 2. c4 Nf6"
+    },
+    {
+     "n": "Queen's Gambit Declined: Queen's Knight Variation",
+     "eco": "D31",
+     "pgn": "1. d4 d5 2. c4 e6 3. Nc3"
+    },
+    {
+     "n": "Queen's Gambit Declined: Alapin Variation",
+     "eco": "D31",
+     "pgn": "1. d4 e6 2. c4 b6 3. Nc3 d5"
+    },
+    {
+     "n": "Queen's Gambit Declined: Janowski Variation",
+     "eco": "D31",
+     "pgn": "1. d4 d5 2. c4 e6 3. Nc3 a6"
+    },
+    {
+     "n": "Queen's Gambit Declined: Charousek Variation",
+     "eco": "D31",
+     "pgn": "1. d4 d5 2. c4 e6 3. Nc3 Be7"
     }
    ]
   },
@@ -502,6 +1147,71 @@
      "n": "Queen's Gambit Accepted",
      "eco": "D20",
      "pgn": "1. d4 d5 2. c4 dxc4"
+    },
+    {
+     "n": "Queen's Gambit Accepted: Old Variation",
+     "eco": "D20",
+     "pgn": "1. d4 d5 2. c4 dxc4 3. e3"
+    },
+    {
+     "n": "Queen's Gambit Accepted: Saduleto Variation",
+     "eco": "D20",
+     "pgn": "1. d4 d5 2. c4 dxc4 3. e4"
+    },
+    {
+     "n": "Queen's Gambit Accepted: Normal Variation",
+     "eco": "D21",
+     "pgn": "1. d4 d5 2. c4 dxc4 3. Nf3"
+    },
+    {
+     "n": "Queen's Gambit Accepted: Accelerated Mannheim Variation",
+     "eco": "D20",
+     "pgn": "1. d4 d5 2. c4 dxc4 3. Qa4+"
+    },
+    {
+     "n": "Queen's Gambit Accepted: Schwartz Defense",
+     "eco": "D20",
+     "pgn": "1. d4 d5 2. c4 dxc4 3. e4 f5"
+    },
+    {
+     "n": "Queen's Gambit Accepted: Alekhine Defense",
+     "eco": "D22",
+     "pgn": "1. d4 d5 2. c4 dxc4 3. Nf3 a6"
+    },
+    {
+     "n": "Queen's Gambit Accepted: Gunsberg Defense",
+     "eco": "D21",
+     "pgn": "1. d4 d5 2. c4 dxc4 3. Nf3 c5"
+    },
+    {
+     "n": "Queen's Gambit Accepted: Rosenthal Variation",
+     "eco": "D21",
+     "pgn": "1. d4 d5 2. c4 dxc4 3. Nf3 e6"
+    },
+    {
+     "n": "Queen's Gambit Accepted: Slav Gambit",
+     "eco": "D21",
+     "pgn": "1. d4 d5 2. c4 dxc4 3. Nf3 b5"
+    },
+    {
+     "n": "Queen's Gambit Accepted: Godes Variation",
+     "eco": "D21",
+     "pgn": "1. d4 d5 2. c4 dxc4 3. Nf3 Nd7"
+    },
+    {
+     "n": "Queen's Gambit Accepted: Showalter Variation",
+     "eco": "D24",
+     "pgn": "1. d4 d5 2. c4 dxc4 3. Nf3 Nf6 4. Nc3"
+    },
+    {
+     "n": "Queen's Gambit Accepted: Mannheim Variation",
+     "eco": "D23",
+     "pgn": "1. d4 d5 2. c4 dxc4 3. Nf3 Nf6 4. Qa4+"
+    },
+    {
+     "n": "Queen's Gambit Accepted: Smyslov Variation",
+     "eco": "D25",
+     "pgn": "1. d4 d5 2. c4 dxc4 3. Nf3 Nf6 4. e3 g6"
     }
    ]
   },
@@ -525,6 +1235,61 @@
      "n": "Slav Defense: Czech Variation",
      "eco": "D17",
      "pgn": "1. d4 d5 2. c4 c6 3. Nf3 Nf6 4. Nc3 dxc4 5. a4 Bf5"
+    },
+    {
+     "n": "Slav Defense: Diemer Gambit",
+     "eco": "D10",
+     "pgn": "1. d4 d5 2. c4 c6 3. e4"
+    },
+    {
+     "n": "Slav Defense: Modern Line",
+     "eco": "D11",
+     "pgn": "1. d4 d5 2. c4 c6 3. Nf3"
+    },
+    {
+     "n": "Slav Defense: Winawer Countergambit",
+     "eco": "D10",
+     "pgn": "1. d4 d5 2. c4 c6 3. Nc3 e5"
+    },
+    {
+     "n": "Slav Defense: Quiet Variation",
+     "eco": "D11",
+     "pgn": "1. d4 d5 2. c4 c6 3. Nf3 Nf6 4. e3"
+    },
+    {
+     "n": "Slav Defense: Bonet Gambit",
+     "eco": "D11",
+     "pgn": "1. d4 d5 2. c4 c6 3. Nf3 Nf6 4. Bg5"
+    },
+    {
+     "n": "Slav Defense: Three Knights Variation",
+     "eco": "D15",
+     "pgn": "1. d4 d5 2. c4 c6 3. Nf3 Nf6 4. Nc3"
+    },
+    {
+     "n": "Slav Defense: Breyer Variation",
+     "eco": "D11",
+     "pgn": "1. d4 d5 2. c4 c6 3. Nf3 Nf6 4. Nbd2"
+    },
+    {
+     "n": "Slav Defense: Chebanenko Variation",
+     "eco": "D15",
+     "pgn": "1. d4 d5 2. c4 c6 3. Nf3 Nf6 4. Nc3 a6"
+    },
+    {
+     "n": "Slav Defense: Schlechter Variation",
+     "eco": "D15",
+     "pgn": "1. d4 d5 2. c4 c6 3. Nf3 Nf6 4. Nc3 g6"
+    },
+    {
+     "n": "Slav Defense: Süchting Variation",
+     "eco": "D15",
+     "pgn": "1. d4 d5 2. c4 c6 3. Nf3 Nf6 4. Nc3 Qb6"
+    },
+    {
+     "n": "Slav Defense: Two Knights Attack",
+     "eco": "D15",
+     "pgn": "1. d4 d5 2. c4 c6 3. Nf3 Nf6 4. Nc3 dxc4"
     }
    ]
   },
@@ -543,6 +1308,61 @@
      "n": "Semi-Slav Defense: Meran Variation",
      "eco": "D47",
      "pgn": "1. d4 d5 2. c4 c6 3. Nc3 Nf6 4. e3 e6 5. Nf3 Nbd7 6. Bd3 dxc4 7. Bxc4 b5"
+    },
+    {
+     "n": "Semi-Slav Defense: Accelerated Move Order",
+     "eco": "D31",
+     "pgn": "1. d4 d5 2. c4 e6 3. Nc3 c6"
+    },
+    {
+     "n": "Semi-Slav Defense: Marshall Gambit",
+     "eco": "D31",
+     "pgn": "1. d4 d5 2. c4 e6 3. Nc3 c6 4. e4"
+    },
+    {
+     "n": "Semi-Slav Defense: Noteboom Variation",
+     "eco": "D31",
+     "pgn": "1. d4 d5 2. c4 e6 3. Nc3 c6 4. Nf3 dxc4"
+    },
+    {
+     "n": "Semi-Slav Defense: Gunderam Gambit",
+     "eco": "D31",
+     "pgn": "1. d4 d5 2. c4 e6 3. Nc3 c6 4. e4 dxe4 5. f3"
+    },
+    {
+     "n": "Semi-Slav Defense: Main Line",
+     "eco": "D45",
+     "pgn": "1. d4 d5 2. c4 c6 3. Nc3 Nf6 4. e3 e6 5. Nf3"
+    },
+    {
+     "n": "Semi-Slav Defense: Quiet Variation",
+     "eco": "D30",
+     "pgn": "1. d4 d5 2. c4 c6 3. Nf3 Nf6 4. e3 e6 5. Nbd2"
+    },
+    {
+     "n": "Semi-Slav Defense: Accelerated Meran Variation",
+     "eco": "D45",
+     "pgn": "1. d4 d5 2. c4 c6 3. Nc3 Nf6 4. e3 e6 5. Nf3 a6"
+    },
+    {
+     "n": "Semi-Slav Defense: Normal Variation",
+     "eco": "D45",
+     "pgn": "1. d4 d5 2. c4 c6 3. Nc3 Nf6 4. e3 e6 5. Nf3 Nbd7"
+    },
+    {
+     "n": "Semi-Slav Defense: Anti-Moscow Gambit",
+     "eco": "D43",
+     "pgn": "1. d4 d5 2. c4 c6 3. Nf3 Nf6 4. Nc3 e6 5. Bg5 h6 6. Bh4"
+    },
+    {
+     "n": "Semi-Slav Defense: Botvinnik Variation",
+     "eco": "D44",
+     "pgn": "1. d4 d5 2. c4 c6 3. Nf3 Nf6 4. Nc3 e6 5. Bg5 dxc4 6. e4"
+    },
+    {
+     "n": "Semi-Slav Defense: Rubinstein System",
+     "eco": "D45",
+     "pgn": "1. d4 d5 2. c4 e6 3. Nc3 c6 4. Nf3 Nf6 5. e3 Nbd7 6. Ne5"
     }
    ]
   },
@@ -571,6 +1391,56 @@
      "n": "Nimzo-Indian Defense: Leningrad Variation",
      "eco": "E30",
      "pgn": "1. d4 Nf6 2. c4 e6 3. Nc3 Bb4 4. Bg5"
+    },
+    {
+     "n": "Nimzo-Indian Defense: Dilworth Gambit",
+     "eco": "E20",
+     "pgn": "1. d4 Nf6 2. c4 e6 3. Nc3 Bb4 4. e4"
+    },
+    {
+     "n": "Nimzo-Indian Defense: Kmoch Variation",
+     "eco": "E20",
+     "pgn": "1. d4 Nf6 2. c4 e6 3. Nc3 Bb4 4. f3"
+    },
+    {
+     "n": "Nimzo-Indian Defense: Romanishin Variation",
+     "eco": "E20",
+     "pgn": "1. d4 Nf6 2. c4 e6 3. Nc3 Bb4 4. g3"
+    },
+    {
+     "n": "Nimzo-Indian Defense: Rubinstein System",
+     "eco": "E40",
+     "pgn": "1. d4 Nf6 2. c4 e6 3. Nc3 Bb4 4. e3"
+    },
+    {
+     "n": "Nimzo-Indian Defense: Mikenas Attack",
+     "eco": "E20",
+     "pgn": "1. d4 Nf6 2. c4 e6 3. Nc3 Bb4 4. Qd3"
+    },
+    {
+     "n": "Nimzo-Indian Defense: Spielmann Variation",
+     "eco": "E22",
+     "pgn": "1. d4 Nf6 2. c4 e6 3. Nc3 Bb4 4. Qb3"
+    },
+    {
+     "n": "Nimzo-Indian Defense: Three Knights Variation",
+     "eco": "E21",
+     "pgn": "1. d4 Nf6 2. c4 e6 3. Nc3 Bb4 4. Nf3"
+    },
+    {
+     "n": "Nimzo-Indian Defense: St. Petersburg Variation",
+     "eco": "E43",
+     "pgn": "1. d4 Nf6 2. c4 e6 3. Nc3 Bb4 4. e3 b6"
+    },
+    {
+     "n": "Nimzo-Indian Defense: Normal Variation",
+     "eco": "E46",
+     "pgn": "1. d4 Nf6 2. c4 e6 3. Nc3 Bb4 4. e3 O-O"
+    },
+    {
+     "n": "Nimzo-Indian Defense: Reshevsky Variation",
+     "eco": "E46",
+     "pgn": "1. d4 Nf6 2. c4 e6 3. Nc3 Bb4 4. e3 O-O 5. Ne2"
     }
    ]
   },
@@ -584,6 +1454,71 @@
      "n": "Queen's Indian Defense",
      "eco": "E12",
      "pgn": "1. d4 Nf6 2. c4 e6 3. Nf3 b6"
+    },
+    {
+     "n": "Queen's Indian Defense: Fianchetto Variation",
+     "eco": "E15",
+     "pgn": "1. d4 Nf6 2. c4 e6 3. Nf3 b6 4. g3"
+    },
+    {
+     "n": "Queen's Indian Defense: Petrosian Variation",
+     "eco": "E12",
+     "pgn": "1. d4 Nf6 2. c4 e6 3. Nf3 b6 4. a3"
+    },
+    {
+     "n": "Queen's Indian Defense: Spassky System",
+     "eco": "E14",
+     "pgn": "1. d4 Nf6 2. c4 e6 3. Nf3 b6 4. e3"
+    },
+    {
+     "n": "Queen's Indian Defense: Kasparov Variation",
+     "eco": "E12",
+     "pgn": "1. d4 Nf6 2. c4 e6 3. Nf3 b6 4. Nc3"
+    },
+    {
+     "n": "Queen's Indian Defense: Miles Variation",
+     "eco": "E12",
+     "pgn": "1. d4 Nf6 2. c4 e6 3. Nf3 b6 4. Bf4"
+    },
+    {
+     "n": "Queen's Indian Defense: Kasparov-Petrosian Variation",
+     "eco": "E12",
+     "pgn": "1. d4 Nf6 2. c4 e6 3. Nf3 b6 4. a3 Bb7 5. Nc3"
+    },
+    {
+     "n": "Queen's Indian Defense: Spassky System3",
+     "eco": "E14",
+     "pgn": "1. d4 Nf6 2. c4 e6 3. Nf3 b6 4. e3 Bb7 5. Bd3 c5"
+    },
+    {
+     "n": "Queen's Indian Defense: Traditional Variation",
+     "eco": "E17",
+     "pgn": "1. d4 Nf6 2. c4 e6 3. Nf3 b6 4. g3 Bb7 5. Bg2 Be7"
+    },
+    {
+     "n": "Queen's Indian Defense: Capablanca Variation",
+     "eco": "E16",
+     "pgn": "1. d4 Nf6 2. c4 e6 3. Nf3 b6 4. g3 Bb7 5. Bg2 Bb4+"
+    },
+    {
+     "n": "Queen's Indian Defense: Anti-Queen's Indian System",
+     "eco": "E17",
+     "pgn": "1. d4 Nf6 2. c4 e6 3. Nf3 b6 4. g3 Bb7 5. Bg2 Be7 6. Nc3"
+    },
+    {
+     "n": "Queen's Indian Defense: Classical Variation",
+     "eco": "E17",
+     "pgn": "1. d4 Nf6 2. c4 e6 3. Nf3 b6 4. g3 Bb7 5. Bg2 Be7 6. O-O"
+    },
+    {
+     "n": "Queen's Indian Defense: Yates Variation",
+     "eco": "E16",
+     "pgn": "1. d4 Nf6 2. c4 e6 3. Nf3 Bb4+ 4. Bd2 a5 5. g3 b6 6. Bg2 Bb7"
+    },
+    {
+     "n": "Queen's Indian Defense: Riumin Variation",
+     "eco": "E16",
+     "pgn": "1. d4 Nf6 2. c4 e6 3. Nf3 b6 4. g3 Bb7 5. Bg2 Bb4+ 6. Bd2 Be7"
     }
    ]
   },
@@ -597,6 +1532,51 @@
      "n": "Bogo-Indian Defense",
      "eco": "E11",
      "pgn": "1. d4 Nf6 2. c4 e6 3. Nf3 Bb4+"
+    },
+    {
+     "n": "Bogo-Indian Defense: Grünfeld Variation",
+     "eco": "E11",
+     "pgn": "1. d4 Nf6 2. c4 e6 3. Nf3 Bb4+ 4. Nbd2"
+    },
+    {
+     "n": "Bogo-Indian Defense: New England Variation",
+     "eco": "E11",
+     "pgn": "1. d4 Nf6 2. c4 e6 3. Nf3 Bb4+ 4. Nfd2"
+    },
+    {
+     "n": "Bogo-Indian Defense: Vitolins Variation",
+     "eco": "E11",
+     "pgn": "1. d4 Nf6 2. c4 e6 3. Nf3 Bb4+ 4. Bd2 c5"
+    },
+    {
+     "n": "Bogo-Indian Defense: Wade-Smyslov Variation",
+     "eco": "E11",
+     "pgn": "1. d4 Nf6 2. c4 e6 3. Nf3 Bb4+ 4. Bd2 a5"
+    },
+    {
+     "n": "Bogo-Indian Defense: Haiti Variation",
+     "eco": "E11",
+     "pgn": "1. d4 Nf6 2. c4 e6 3. Nf3 Bb4+ 4. Bd2 Nc6"
+    },
+    {
+     "n": "Bogo-Indian Defense: Nimzowitsch Variation",
+     "eco": "E11",
+     "pgn": "1. d4 Nf6 2. c4 e6 3. Nf3 Bb4+ 4. Bd2 Qe7"
+    },
+    {
+     "n": "Bogo-Indian Defense: Retreat Variation",
+     "eco": "E11",
+     "pgn": "1. d4 Nf6 2. c4 e6 3. Nf3 Bb4+ 4. Bd2 Be7"
+    },
+    {
+     "n": "Bogo-Indian Defense: Exchange Variation",
+     "eco": "E11",
+     "pgn": "1. d4 Nf6 2. c4 e6 3. Nf3 Bb4+ 4. Bd2 Bxd2+"
+    },
+    {
+     "n": "Bogo-Indian Defense: Monticelli Trap",
+     "eco": "E11",
+     "pgn": "1. d4 Nf6 2. c4 e6 3. Nf3 b6 4. g3 Bb7 5. Bg2 Bb4+ 6. Bd2 Bxd2+ 7. Qxd2 O-O 8. Nc3 Ne4 9. Qc2 Nxc3 10. Ng5"
     }
    ]
   },
@@ -635,6 +1615,46 @@
      "n": "King's Indian Defense: Petrosian Variation",
      "eco": "E92",
      "pgn": "1. d4 Nf6 2. c4 g6 3. Nc3 Bg7 4. e4 d6 5. Nf3 O-O 6. Be2 e5 7. d5"
+    },
+    {
+     "n": "King's Indian Defense: Normal Variation",
+     "eco": "E70",
+     "pgn": "1. d4 Nf6 2. c4 g6 3. Nc3 Bg7 4. e4"
+    },
+    {
+     "n": "King's Indian Defense: Santasiere Variation",
+     "eco": "E60",
+     "pgn": "1. d4 Nf6 2. c4 g6 3. Nf3 Bg7 4. b4"
+    },
+    {
+     "n": "King's Indian Defense: Makogonov Variation",
+     "eco": "E71",
+     "pgn": "1. d4 Nf6 2. c4 g6 3. Nc3 Bg7 4. e4 d6 5. h3"
+    },
+    {
+     "n": "King's Indian Defense: Accelerated Averbakh Variation",
+     "eco": "E70",
+     "pgn": "1. d4 Nf6 2. c4 g6 3. Nc3 Bg7 4. e4 d6 5. Bg5"
+    },
+    {
+     "n": "King's Indian Defense: Kramer Variation",
+     "eco": "E70",
+     "pgn": "1. d4 Nf6 2. c4 g6 3. Nc3 Bg7 4. e4 d6 5. Nge2"
+    },
+    {
+     "n": "King's Indian Defense: Smyslov Variation",
+     "eco": "E61",
+     "pgn": "1. d4 Nf6 2. c4 g6 3. Nc3 Bg7 4. Nf3 d6 5. Bg5"
+    },
+    {
+     "n": "King's Indian Defense: Karpov System",
+     "eco": "E71",
+     "pgn": "1. d4 Nf6 2. c4 g6 3. Nc3 Bg7 4. e4 d6 5. h3 O-O 6. Be3"
+    },
+    {
+     "n": "King's Indian Defense: Steiner Attack",
+     "eco": "E81",
+     "pgn": "1. d4 Nf6 2. c4 g6 3. Nc3 Bg7 4. e4 d6 5. f3 O-O 6. Bg5"
     }
    ]
   },
@@ -658,6 +1678,61 @@
      "n": "Grünfeld Defense: Russian Variation",
      "eco": "D96",
      "pgn": "1. d4 Nf6 2. c4 g6 3. Nc3 d5 4. Nf3 Bg7 5. Qb3"
+    },
+    {
+     "n": "Grünfeld Defense: Gibbon Gambit",
+     "eco": "D80",
+     "pgn": "1. d4 Nf6 2. c4 g6 3. Nc3 d5 4. g4"
+    },
+    {
+     "n": "Grünfeld Defense: Lutikov Variation",
+     "eco": "D80",
+     "pgn": "1. d4 Nf6 2. c4 g6 3. Nc3 d5 4. f3"
+    },
+    {
+     "n": "Grünfeld Defense: Zaitsev Gambit",
+     "eco": "D80",
+     "pgn": "1. d4 Nf6 2. c4 g6 3. Nc3 d5 4. h4"
+    },
+    {
+     "n": "Grünfeld Defense: Brinckmann Attack",
+     "eco": "D82",
+     "pgn": "1. d4 Nf6 2. c4 g6 3. Nc3 d5 4. Bf4"
+    },
+    {
+     "n": "Grünfeld Defense: Stockholm Variation",
+     "eco": "D80",
+     "pgn": "1. d4 Nf6 2. c4 g6 3. Nc3 d5 4. Bg5"
+    },
+    {
+     "n": "Grünfeld Defense: Three Knights Variation",
+     "eco": "D90",
+     "pgn": "1. d4 Nf6 2. c4 g6 3. Nc3 d5 4. Nf3"
+    },
+    {
+     "n": "Grünfeld Defense: Counterthrust Variation",
+     "eco": "E60",
+     "pgn": "1. d4 Nf6 2. c4 g6 3. g3 Bg7 4. Bg2 d5"
+    },
+    {
+     "n": "Grünfeld Defense: Flohr Variation",
+     "eco": "D90",
+     "pgn": "1. d4 Nf6 2. c4 g6 3. Nc3 d5 4. Nf3 Bg7 5. Qa4+"
+    },
+    {
+     "n": "Grünfeld Defense: Makogonov Variation",
+     "eco": "D94",
+     "pgn": "1. d4 Nf6 2. c4 g6 3. Nc3 d5 4. Nf3 Bg7 5. e3 O-O 6. b4"
+    },
+    {
+     "n": "Grünfeld Defense: Opocensky Variation",
+     "eco": "D94",
+     "pgn": "1. d4 Nf6 2. c4 g6 3. Nc3 d5 4. Nf3 Bg7 5. e3 O-O 6. Bd2"
+    },
+    {
+     "n": "Grünfeld Defense: Botvinnik Variation",
+     "eco": "D95",
+     "pgn": "1. d4 Nf6 2. c4 g6 3. Nc3 d5 4. Nf3 Bg7 5. e3 O-O 6. Qb3 e6"
     }
    ]
   },
@@ -676,6 +1751,66 @@
      "n": "Benoni Defense: Modern Variation",
      "eco": "A60",
      "pgn": "1. d4 Nf6 2. c4 c5 3. d5 e6"
+    },
+    {
+     "n": "Benoni Defense: Old Benoni",
+     "eco": "A43",
+     "pgn": "1. d4 c5"
+    },
+    {
+     "n": "Benoni Defense: Zilbermints-Benoni Gambit",
+     "eco": "A43",
+     "pgn": "1. d4 c5 2. b4"
+    },
+    {
+     "n": "Benoni Defense: Benoni Gambit Accepted",
+     "eco": "A43",
+     "pgn": "1. d4 c5 2. dxc5"
+    },
+    {
+     "n": "Benoni Defense: Benoni-Indian Defense",
+     "eco": "A43",
+     "pgn": "1. d4 c5 2. d5 Nf6"
+    },
+    {
+     "n": "Benoni Defense: Snail Variation",
+     "eco": "A43",
+     "pgn": "1. d4 c5 2. d5 Na6"
+    },
+    {
+     "n": "Benoni Defense: Cormorant Gambit",
+     "eco": "A43",
+     "pgn": "1. d4 c5 2. dxc5 b6"
+    },
+    {
+     "n": "Benoni Defense: Benoni-Staunton Gambit",
+     "eco": "A43",
+     "pgn": "1. d4 c5 2. d5 f5 3. e4"
+    },
+    {
+     "n": "Benoni Defense: French Benoni",
+     "eco": "A43",
+     "pgn": "1. e4 e6 2. d4 c5 3. d5"
+    },
+    {
+     "n": "Benoni Defense: Semi-Benoni",
+     "eco": "A44",
+     "pgn": "1. d4 c5 2. d5 e5 3. e4 d6"
+    },
+    {
+     "n": "Benoni Defense: Czech Benoni Defense",
+     "eco": "A56",
+     "pgn": "1. d4 Nf6 2. c4 c5 3. d5 e5"
+    },
+    {
+     "n": "Benoni Defense: Hromádka System",
+     "eco": "A56",
+     "pgn": "1. d4 Nf6 2. c4 c5 3. d5 d6"
+    },
+    {
+     "n": "Benoni Defense: Hawk Variation",
+     "eco": "A43",
+     "pgn": "1. d4 Nf6 2. Nf3 c5 3. d5 c4"
     }
    ]
   },
@@ -689,6 +1824,31 @@
      "n": "Benko Gambit",
      "eco": "A57",
      "pgn": "1. d4 Nf6 2. c4 c5 3. d5 b5"
+    },
+    {
+     "n": "Benko Gambit: Mutkin Countergambit",
+     "eco": "A57",
+     "pgn": "1. d4 Nf6 2. c4 c5 3. d5 b5 4. g4"
+    },
+    {
+     "n": "Benko Gambit: Zaitsev System",
+     "eco": "A57",
+     "pgn": "1. d4 Nf6 2. c4 c5 3. d5 b5 4. cxb5 a6 5. Nc3"
+    },
+    {
+     "n": "Benko Gambit: Nescafe Frappe Attack",
+     "eco": "A57",
+     "pgn": "1. d4 Nf6 2. c4 c5 3. d5 b5 4. cxb5 a6 5. Nc3 axb5 6. e4 b4 7. Nb5 d6 8. Bc4"
+    },
+    {
+     "n": "Benko Gambit: Fianchetto Variation",
+     "eco": "A58",
+     "pgn": "1. d4 Nf6 2. c4 c5 3. d5 b5 4. cxb5 a6 5. bxa6 Bxa6 6. Nc3 d6 7. Nf3 g6 8. g3"
+    },
+    {
+     "n": "Benko Gambit: Nd2 Variation",
+     "eco": "A58",
+     "pgn": "1. d4 Nf6 2. c4 c5 3. d5 b5 4. cxb5 a6 5. bxa6 Bxa6 6. Nc3 d6 7. Nf3 g6 8. Nd2"
     }
    ]
   },
@@ -717,6 +1877,56 @@
      "n": "Dutch Defense: Stonewall Variation",
      "eco": "A92",
      "pgn": "1. d4 f5 2. c4 Nf6 3. g3 e6 4. Bg2 Be7 5. Nf3 O-O 6. O-O d5"
+    },
+    {
+     "n": "Dutch Defense: Fianchetto Attack",
+     "eco": "A81",
+     "pgn": "1. d4 f5 2. g3"
+    },
+    {
+     "n": "Dutch Defense: Korchnoi Attack",
+     "eco": "A80",
+     "pgn": "1. d4 f5 2. h3"
+    },
+    {
+     "n": "Dutch Defense: Krejcik Gambit",
+     "eco": "A80",
+     "pgn": "1. d4 f5 2. g4"
+    },
+    {
+     "n": "Dutch Defense: Staunton Gambit",
+     "eco": "A82",
+     "pgn": "1. d4 f5 2. e4"
+    },
+    {
+     "n": "Dutch Defense: Alapin Variation",
+     "eco": "A80",
+     "pgn": "1. d4 f5 2. Qd3"
+    },
+    {
+     "n": "Dutch Defense: Hopton Attack",
+     "eco": "A80",
+     "pgn": "1. d4 f5 2. Bg5"
+    },
+    {
+     "n": "Dutch Defense: Raphael Variation",
+     "eco": "A80",
+     "pgn": "1. d4 f5 2. Nc3"
+    },
+    {
+     "n": "Dutch Defense: Hevendehl Gambit",
+     "eco": "A80",
+     "pgn": "1. d4 f5 2. g4 e5"
+    },
+    {
+     "n": "Dutch Defense: Normal Variation",
+     "eco": "A84",
+     "pgn": "1. d4 f5 2. c4 Nf6"
+    },
+    {
+     "n": "Dutch Defense: Omega-Isis Gambit",
+     "eco": "A80",
+     "pgn": "1. d4 f5 2. Nf3 e5"
     }
    ]
   },
@@ -740,6 +1950,11 @@
      "n": "Queen's Pawn Game: Accelerated London System",
      "eco": "D00",
      "pgn": "1. d4 d5 2. Bf4"
+    },
+    {
+     "n": "London System: Poisoned Pawn Variation",
+     "eco": "D02",
+     "pgn": "1. d4 Nf6 2. Nf3 d5 3. Bf4 c5 4. e3 Qb6 5. Nc3"
     }
    ]
   },
@@ -753,6 +1968,26 @@
      "n": "Catalan Opening",
      "eco": "E00",
      "pgn": "1. d4 Nf6 2. c4 e6 3. g3"
+    },
+    {
+     "n": "Catalan Opening: Hungarian Gambit",
+     "eco": "E00",
+     "pgn": "1. d4 Nf6 2. c4 e6 3. g3 e5"
+    },
+    {
+     "n": "Catalan Opening: Open Defense",
+     "eco": "E01",
+     "pgn": "1. d4 Nf6 2. c4 e6 3. g3 d5 4. Bg2"
+    },
+    {
+     "n": "Catalan Opening: Closed",
+     "eco": "E06",
+     "pgn": "1. d4 Nf6 2. c4 e6 3. g3 d5 4. Bg2 Be7 5. Nf3"
+    },
+    {
+     "n": "Catalan Opening: Tarrasch Defense",
+     "eco": "E01",
+     "pgn": "1. d4 Nf6 2. c4 e6 3. g3 d5 4. Bg2 c5 5. Nf3 Nc6"
     }
    ]
   },
@@ -766,6 +2001,31 @@
      "n": "Trompowsky Attack",
      "eco": "A45",
      "pgn": "1. d4 Nf6 2. Bg5"
+    },
+    {
+     "n": "Trompowsky Attack: Classical Defense",
+     "eco": "A45",
+     "pgn": "1. d4 Nf6 2. Bg5 e6"
+    },
+    {
+     "n": "Trompowsky Attack: Raptor Variation",
+     "eco": "A45",
+     "pgn": "1. d4 Nf6 2. Bg5 Ne4 3. h4"
+    },
+    {
+     "n": "Trompowsky Attack: Edge Variation",
+     "eco": "A45",
+     "pgn": "1. d4 Nf6 2. Bg5 Ne4 3. Bh4"
+    },
+    {
+     "n": "Trompowsky Attack: Borg Variation",
+     "eco": "A45",
+     "pgn": "1. d4 Nf6 2. Bg5 Ne4 3. Bf4 g5"
+    },
+    {
+     "n": "Trompowsky Attack: Poisoned Pawn Variation",
+     "eco": "A45",
+     "pgn": "1. d4 Nf6 2. Bg5 c5 3. d5 Qb6 4. Nc3"
     }
    ]
   },
@@ -794,6 +2054,56 @@
      "n": "English Opening: Anglo-Indian Defense",
      "eco": "A15",
      "pgn": "1. c4 Nf6"
+    },
+    {
+     "n": "English Opening: Agincourt Defense",
+     "eco": "A13",
+     "pgn": "1. c4 e6"
+    },
+    {
+     "n": "English Opening: Anglo-Dutch Defense",
+     "eco": "A10",
+     "pgn": "1. c4 f5"
+    },
+    {
+     "n": "English Opening: Anglo-Scandinavian Defense",
+     "eco": "A10",
+     "pgn": "1. c4 d5"
+    },
+    {
+     "n": "English Opening: Caro-Kann Defensive System",
+     "eco": "A11",
+     "pgn": "1. c4 c6"
+    },
+    {
+     "n": "English Opening: Great Snake Variation",
+     "eco": "A10",
+     "pgn": "1. c4 g6"
+    },
+    {
+     "n": "English Opening: Jaenisch Gambit",
+     "eco": "A10",
+     "pgn": "1. c4 b5"
+    },
+    {
+     "n": "English Opening: Myers Defense",
+     "eco": "A10",
+     "pgn": "1. c4 g5"
+    },
+    {
+     "n": "English Opening: Anglo-Lithuanian Variation",
+     "eco": "A10",
+     "pgn": "1. c4 Nc6"
+    },
+    {
+     "n": "English Opening: The Whale",
+     "eco": "C20",
+     "pgn": "1. e4 e5 2. c4"
+    },
+    {
+     "n": "English Opening: Wade Gambit",
+     "eco": "A10",
+     "pgn": "1. c4 f5 2. g4"
     }
    ]
   },
@@ -807,6 +2117,36 @@
      "n": "Réti Opening",
      "eco": "A09",
      "pgn": "1. Nf3 d5 2. c4"
+    },
+    {
+     "n": "Réti Opening: Advance Variation",
+     "eco": "A09",
+     "pgn": "1. Nf3 d5 2. c4 d4"
+    },
+    {
+     "n": "Réti Opening: Zilbermints Gambit",
+     "eco": "A09",
+     "pgn": "1. Nf3 d5 2. c4 b5"
+    },
+    {
+     "n": "Réti Opening: Réti Accepted",
+     "eco": "A09",
+     "pgn": "1. Nf3 d5 2. c4 dxc4"
+    },
+    {
+     "n": "Réti Opening: Penguin Variation",
+     "eco": "A09",
+     "pgn": "1. Nf3 d5 2. c4 d4 3. Rg1"
+    },
+    {
+     "n": "Réti Opening: Reversed Blumenfeld Gambit",
+     "eco": "A09",
+     "pgn": "1. Nf3 d5 2. c4 d4 3. e3 c5 4. b4"
+    },
+    {
+     "n": "Réti Opening: Anglo-Slav Variation",
+     "eco": "A12",
+     "pgn": "1. c4 Nf6 2. g3 c6 3. Nf3 d5 4. b3"
     }
    ]
   },
@@ -820,6 +2160,71 @@
      "n": "Bird Opening",
      "eco": "A02",
      "pgn": "1. f4"
+    },
+    {
+     "n": "Bird Opening: Dutch Variation",
+     "eco": "A03",
+     "pgn": "1. f4 d5"
+    },
+    {
+     "n": "Bird Opening: From's Gambit",
+     "eco": "A02",
+     "pgn": "1. f4 e5"
+    },
+    {
+     "n": "Bird Opening: Hobbs Gambit",
+     "eco": "A02",
+     "pgn": "1. f4 g5"
+    },
+    {
+     "n": "Bird Opening: Myers Defense",
+     "eco": "A02",
+     "pgn": "1. f4 b5"
+    },
+    {
+     "n": "Bird Opening: Horsefly Defense",
+     "eco": "A02",
+     "pgn": "1. f4 Nh6"
+    },
+    {
+     "n": "Bird Opening: Sturm Gambit",
+     "eco": "A03",
+     "pgn": "1. f4 d5 2. c4"
+    },
+    {
+     "n": "Bird Opening: Wagner-Zwitersch Gambit",
+     "eco": "A02",
+     "pgn": "1. f4 f5 2. e4"
+    },
+    {
+     "n": "Bird Opening: Williams Gambit",
+     "eco": "A03",
+     "pgn": "1. f4 d5 2. e4"
+    },
+    {
+     "n": "Bird Opening: Mujannah",
+     "eco": "A02",
+     "pgn": "1. f4 Nf6 2. c4"
+    },
+    {
+     "n": "Bird Opening: Double Duck Formation",
+     "eco": "A02",
+     "pgn": "1. f4 f5 2. d4 d5"
+    },
+    {
+     "n": "Bird Opening: Hobbs-Zilbermints Gambit",
+     "eco": "A02",
+     "pgn": "1. f4 h6 2. Nf3 g5"
+    },
+    {
+     "n": "Bird Opening: Lasker Gambit",
+     "eco": "A02",
+     "pgn": "1. f4 e5 2. fxe5 f6"
+    },
+    {
+     "n": "Bird Opening: Platz Gambit",
+     "eco": "A02",
+     "pgn": "1. f4 e5 2. fxe5 Ne7"
     }
    ]
   }

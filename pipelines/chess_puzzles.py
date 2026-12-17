@@ -9,7 +9,7 @@ from compression import zstd
 
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
 SRC = os.path.expanduser("~/Desktop/football-prediction-model/01_data_chess/puzzles_first60MB.csv.zst")
-PER_BAND = 45
+PER_BAND = 90
 THEMES = {"mateIn1": "Mate in 1", "mateIn2": "Mate in 2", "mateIn3": "Mate in 3", "backRankMate": "Back rank mate", "fork": "Fork", "pin": "Pin", "skewer": "Skewer",
           "discoveredAttack": "Discovered attack", "sacrifice": "Sacrifice", "hangingPiece": "Hanging piece", "deflection": "Deflection", "promotion": "Promotion", "endgame": "Endgame"}
 

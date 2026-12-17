@@ -171,3 +171,21 @@ against the rules and calls its own flag. Tested with two tabs on one computer, 
 - More dishes, historical figures, landmarks and events (`pipelines/more_content.py`, then `more_content.py tidy`). Difficulty still comes from how well known an item is until a game has 30 real answers.
 
 Entries in the built site, before → after 17 December: anime 2,803 → 2,802 (one duplicate), basketball 2,873, chess 414, football 3,481 and K-pop 2,454 unchanged, food 199 → 552, general 3,605 → 3,613, geography 296 → 476, history 842 → 1,272. Total 16,967 → 17,937.
+
+## Overhaul, second stage (17 December)
+**Entries in the packs, morning of 17 December → now:** anime 2,803 → 3,177 (94 series, 280 characters; theme songs 73 → 110), basketball 2,874 (unchanged), chess 414 (unchanged; opening lines 110 → 391, puzzles 810 → 1,620), food 199 → 552, football 3,481 (unchanged), general 3,668 → 3,676, geography 296 → 476, history 842 → 1,290, K-pop 2,454 → 3,300 (24 groups, 717 songs, 105 members). No existing id was removed, so saved progress keeps working.
+
+**K-pop** now runs from the 2nd generation to today (`pipelines/kpop_older.py`). Super Junior, NCT 127, Wonder Girls, Loona and Astro have songs but no members (`songs_only`) because the sources disagree on the line-up. BTS, BLACKPINK, TWICE, IZ*ONE and the older groups get a 30% share of draws. Difficulty now also applies to covers, releases and line-up games.
+
+**Games (122 entries), verdict per group**
+| Games | Verdict | Why |
+|---|---|---|
+| Name the opening | Redesigned | Moves play on a board inside the normal buzz game |
+| Opening trainer, Connections, Put in order | New | Learning, deduction, sequencing |
+| All timed picture, clue, audio and scramble games | Improved | Points fall at a speed that fits the task |
+| Food, history, geography, anime, K-pop games; chess puzzles | Expanded | More content behind them |
+| Who am I, career, photo, zoom, tiles, higher/lower, roulette, tic-tac-toe, line-ups, Play chess, endgames | Keep | Distinct mechanics that work |
+| Merged cards | Keep merged | Decided earlier |
+| None | Removed | |
+
+**Known limits:** difficulty is by how well known an item is until a game has 30 real answers. General trivia Hard and Elite share questions (the source rates three levels). Colour, fandom and leader games have too few entries to split into four levels. Old entries were not re-checked one by one; new ones were filtered by script and spot-checked.

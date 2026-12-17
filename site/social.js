@@ -348,7 +348,7 @@ const BadgeUI = {
      cooldown     seen in the last 12 picks (across sessions) x0.05, last 40 x0.3, last 120 x0.7
      group spread each time this session already used the group, weight / (1 + 1.5 x uses); the same group as the last pick x0.1
      headcount    an idol's weight is divided by sqrt(group size), so a 13-member group does not get 13 shares
-   The four legacy groups (TWICE, BLACKPINK, BTS, IZ*ONE) get a fixed 18% share of the draws, the rest go to the modern groups. */
+   The established groups (BTS, BLACKPINK, TWICE, IZ*ONE and the 2nd and 3rd generation ones) get a fixed 30% share of the draws. */
 var Pick = {
   ctx() { return { gc: {}, last: null }; },
   gkey(x) { return x.kind === "group" ? x.n : x.by || (x.groups || [])[0] || x.n; },
@@ -368,7 +368,7 @@ var Pick = {
   choose(pool, c) {
     if (!pool.length) return null; c = c || Pick.ctx();
     const L = pool.filter((x) => kbucket(x) === "L"), M = pool.filter((x) => kbucket(x) !== "L");
-    const from = L.length && M.length ? (Math.random() < 0.18 ? L : M) : pool;
+    const from = L.length && M.length ? (Math.random() < 0.3 ? L : M) : pool;
     const ws = from.map((x) => Pick.weight(x, c)), tot = ws.reduce((a, b) => a + b, 0); let r = Math.random() * tot;
     for (let i = 0; i < from.length; i++) { r -= ws[i]; if (r <= 0) return from[i]; }
     return from[from.length - 1];

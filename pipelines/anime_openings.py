@@ -67,6 +67,39 @@ Akame ga Kill!|Skyreach|Sora Amamiya
 No Game No Life|This game|Konomi Suzuki
 Hell's Paradise|WORK|millennium parade
 Gintama|Pray|Tommy heavenly6
+Naruto|GO!!!|FLOW
+Naruto: Shippūden;Naruto Shippuden|Silhouette|KANA-BOON
+Naruto: Shippūden;Naruto Shippuden|Sign|FLOW
+One Piece|Share the World|TVXQ
+Fullmetal Alchemist: Brotherhood|Hologram|NICO Touches the Walls
+Fullmetal Alchemist: Brotherhood|Golden Time Lover|Sukima Switch
+Fullmetal Alchemist: Brotherhood|Period|CHEMISTRY
+Attack on Titan|Shinzou wo Sasageyo!|Linked Horizon
+Attack on Titan|Red Swan|YOSHIKI
+Attack on Titan|The Rumbling|SiM
+Demon Slayer: Kimetsu no Yaiba;Demon Slayer|Zankyosanka|Aimer
+Jujutsu Kaisen;JUJUTSU KAISEN|SPECIALZ|King Gnu
+Jujutsu Kaisen;JUJUTSU KAISEN|VIVID VICE|Who-ya Extended
+My Hero Academia|THE DAY|Porno Graffitti
+My Hero Academia|Odd Future|UVERworld
+Tokyo Revengers|Cry Baby|Official HIGE DANdism
+Mob Psycho 100|99.9|MOB CHOIR
+Fire Force|SPARK-AGAIN|Aimer
+Bleach|Rolling Star|YUI
+Bleach|Ranbu no Melody|SID
+Gintama|Cherry Blossoms|SPYAIR
+Black Clover|Black Rover|Vickeblanka
+Sword Art Online|INNOCENCE|Eir Aoi
+Code Geass;Code Geass: Lelouch of the Rebellion|O2|ORANGE RANGE
+Haikyu!!;HAIKYU!!;Haikyū!!|I'm a Believer|SPYAIR
+Haikyu!!;HAIKYU!!;Haikyū!!|FLY HIGH!!|BURNOUT SYNDROMES
+Psycho-Pass|abnormalize|Ling tosite sigure
+Fate/Zero|oath sign|LiSA
+Angel Beats!|My Soul, Your Beats!|Lia
+Assassination Classroom|Seishun Satsubatsuron|3-nen E-gumi Utatan
+The Seven Deadly Sins|Netsujou no Spectrum|Ikimonogakari
+Dr. Stone|Sangenshoku|PELICAN FANCLUB
+Kill la Kill|Sirius|Eir Aoi
 """
 
 ENDINGS = """
@@ -100,6 +133,19 @@ Blue Exorcist|Take off|2PM
 Haikyu!!|Tenchi Gaeshi|NICO Touches the Walls
 Bocchi the Rock!;BOCCHI THE ROCK!|Distortion|kessoku band
 Solo Leveling|request|krage
+Naruto: Shippūden;Naruto Shippuden|Nagareboshi|HOME MADE Kazoku
+Fullmetal Alchemist: Brotherhood|LET IT OUT|Miho Fukuhara
+Fullmetal Alchemist: Brotherhood|Rain|SID
+Attack on Titan|Akatsuki no Requiem|Linked Horizon
+My Hero Academia|HEROES|Brian the Sun
+Code Geass;Code Geass: Lelouch of the Rebellion|Yuukyou Seishunka|ALI PROJECT
+Angel Beats!|Brave Song|Aoi Tada
+Steins;Gate|Toki Tsukasadoru Juuni no Meiyaku|Yui Sakakibara
+Fairy Tail|Kanpeki gu~no ne|Watarirouka Hashiritai
+Demon Slayer: Kimetsu no Yaiba;Demon Slayer|Asa ga Kuru|Aimer
+Jujutsu Kaisen;JUJUTSU KAISEN|give it back|Cö shu Nie
+Bleach|Houki Boshi|Younha
+One-Punch Man|Hoshi Yori Saki ni Mitsuketeageru|Hiroko Moriguchi
 """
 
 norm = lambda s: re.sub(r"[^a-z0-9]", "", unicodedata.normalize("NFKD", s or "").encode("ascii", "ignore").decode().lower())
