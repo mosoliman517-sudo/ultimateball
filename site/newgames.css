@@ -37,11 +37,4 @@
 .orc em{position:absolute;top:-8px;left:-8px;width:30px;height:30px;border-radius:50%;background:#ffd60a;color:#141414;font:800 17px/30px var(--display);font-style:normal}
 .orc.on{border-color:#ffd60a}.orc.ok{border-color:#2bb673;background:rgba(43,182,115,.18)}.orc.no{border-color:#e5484d;background:rgba(229,72,77,.16)}.orc:disabled{cursor:default;color:inherit;opacity:1}
 
-.opchoices{display:grid;gap:10px;margin:12px 0}
-.opans{font:inherit;font-weight:600;text-align:left;padding:14px 16px;border-radius:12px;border:2px solid rgba(128,128,128,.35);background:transparent;color:inherit;cursor:pointer}
-.opans:hover:not(:disabled){border-color:currentColor}
-.opans:disabled{cursor:default}
-.opans.right{border-color:#2fa862;background:rgba(47,168,98,.22)}
-.opans.wrong{border-color:#d9534f;background:rgba(217,83,79,.18);opacity:.65}
-.opbuzz{display:block;width:100%;margin:14px 0;padding:30px;border:0;border-radius:18px;background:#e5484d;color:#fff;font:inherit;font-size:34px;font-weight:800;letter-spacing:.08em;cursor:pointer;box-shadow:0 7px 0 #9e2a2e}
-.opbuzz:active{transform:translateY(5px);box-shadow:0 2px 0 #9e2a2e}
+.opquiz{width:min(340px,82vw);margin:6px auto 10px}.opquiz .opb{width:100%;max-width:none}
