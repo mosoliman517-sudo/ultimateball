@@ -52,6 +52,33 @@ const OP_NOTES = {
   "d4 d5 c4": "The Queen's Gambit: offers a wing pawn to remove Black's central one.", "d4 d5 c4 e6": "Declines: holds d5 with a pawn.", "d4 d5 c4 c6": "The Slav: holds d5 and keeps the c8 bishop free.", "d4 d5 c4 dxc4": "Accepts. Black will usually give the pawn back.", "d4 d5 c4 e6 Nc3 Nf6 Bg5": "Pins the knight that defends d5.",
   "d4 Nf6": "Stops e4 and keeps the central pawns flexible.", "d4 Nf6 c4 e6": "Allows the Nimzo or Queen's Indian, or a return to the Queen's Gambit.", "d4 Nf6 c4 e6 Nc3 Bb4": "The Nimzo-Indian: pin the knight that wants to play e4.", "d4 Nf6 c4 e6 Nf3 b6": "The Queen's Indian: control e4 from b7.", "d4 Nf6 c4 g6": "Heads for the King's Indian or Grünfeld.", "d4 Nf6 c4 g6 Nc3 Bg7 e4 d6": "The King's Indian: let White have the centre, then attack it.", "d4 Nf6 c4 g6 Nc3 d5": "The Grünfeld: challenge the centre at once.", "d4 Nf6 c4 c5 d5": "Gains space; Black gets the Benoni structure.", "d4 Nf6 c4 c5 d5 b5": "The Benko: give a pawn for open lines on the queenside.", "d4 Nf6 Bg5": "The Trompowsky: threaten to double the pawns before Black has chosen a setup.", "d4 Nf6 Bf4": "The London bishop gets out before e3 closes it in.", "d4 d5 Bf4": "The London: develop the bishop first, then e3.", "d4 f5": "The Dutch: fight for e4 with a wing pawn.",
 };
+Object.assign(OP_NOTES, {
+  "e4 e5 Nf3 Nc6 Bb5 a6 Ba4 Nf6 O-O": "White castles and allows ...Nxe4. The pawn is only borrowed: d4 and Re1 win the time back.",
+  "e4 e5 Nf3 Nc6 Bb5 a6 Ba4 Nf6 O-O Be7": "The Closed Ruy Lopez: Black defends e5 and prepares ...b5 and ...O-O.",
+  "e4 e5 Nf3 Nc6 Bb5 a6 Ba4 Nf6 O-O Be7 Re1": "Guards e4 so that ...b5 and ...d6 can come without worry.",
+  "e4 e5 Nf3 Nc6 Bb5 a6 Ba4 Nf6 O-O Be7 Re1 b5 Bb3 d6 c3": "Prepares d4 and gives the bishop a retreat on c2.",
+  "e4 e5 Nf3 Nc6 d4 exd4 Nxd4": "White gave up a flank pawn for Black's centre pawn and has the more active pieces.",
+  "e4 e5 f4": "The King's Gambit: White offers the f-pawn to pull Black's e-pawn away and take the whole centre.",
+  "e4 e5 f4 exf4": "Black accepts. White gets the centre and the open f-file, Black gets a pawn and a weaker white king.",
+  "e4 e5 Nf3 Nf6": "The Petrov: Black counter-attacks e4 instead of defending e5.",
+  "e4 e5 Nf3 Nf6 Nxe5 d6 Nf3 Nxe4": "Black first kicks the knight away, then takes e4. The pawn is regained, so material is level.",
+  "e4 c5 Nf3 Nc6 Bb5": "The Rossolimo: trade the bishop for the knight, double Black's pawns and avoid the main Open Sicilian theory.",
+  "e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 a6 Bg5": "Pins the knight that guards e4 and prepares Qd2 and O-O-O.",
+  "e4 e6 d4 d5 e5 c5 c3": "Backs up d4, the base of the pawn chain.",
+  "e4 e6 d4 d5 exd5 exd5": "The Exchange French: a symmetrical, calm position. Black's c8 bishop is no longer shut in.",
+  "e4 c6 d4 d5 exd5 cxd5 c4": "The Panov Attack: hit d5 at once and play for an open, active game.",
+  "e4 d6 d4 Nf6 Nc3 g6": "The Pirc: White has the centre. Black plans ...Bg7 and ...O-O, then strikes at it.",
+  "d4 d5 c4 e6 Nc3 Nf6 Bg5 Be7": "Black unpins the knight and keeps the solid structure.",
+  "d4 d5 c4 c6 Nf3 Nf6 Nc3 dxc4": "The main Slav: Black takes c4 and will hold it with ...b5 or give it back.",
+  "d4 d5 c4 dxc4 Nf3 Nf6 e3 e6 Bxc4": "White regains the pawn and is ahead in development.",
+  "d4 d5 Bf4 Nf6 e3": "The bishop is already outside the pawn chain, so e3 does not lock it in.",
+  "d4 Nf6 c4 g6 Nc3 Bg7 e4 d6 Nf3 O-O": "Black castles first and lets White build, then hits the centre with ...e5 or ...c5.",
+  "d4 Nf6 c4 g6 Nc3 d5 cxd5 Nxd5 e4 Nxc3 bxc3 Bg7": "The Grünfeld exchange: White gets a big centre and Black attacks it straight away.",
+  "d4 Nf6 c4 e6 Nc3 Bb4 e3": "The Rubinstein: solid. White finishes developing before deciding about the bishop pair.",
+  "d4 Nf6 c4 e6 Nc3 Bb4 Qc2": "The Classical: the queen protects c3, so White can recapture there with the queen and keep the pawns intact.",
+  "Nf3 d5 g3": "The Réti: fianchetto and aim at d5 from a distance.",
+  "c4 e5": "The English: Black takes the centre. It is like a Sicilian with colours reversed.",
+});
 const OPS_CENTRE = ["d4", "e4", "d5", "e5"];
 const OPS_NAME = { p: "pawn", n: "knight", b: "bishop", r: "rook", q: "queen", k: "king" };
 const opsAt = (n) => opAt(OPS.moves, n);
