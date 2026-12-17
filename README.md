@@ -160,3 +160,14 @@ against the rules and calls its own flag. Tested with two tabs on one computer, 
 - **Difficulty from real results:** `site/calibrate.js`. `db/006_item_stats.sql` was run on 16 December.
 - **Season ranking:** `db/005_season_limits.sql` caps what one account can claim (the browser reports its own points). Run on 16 December.
 - **Speed:** the build makes small pictures for the front page (first visit: about 1.9 MB of pictures down to under 0.9 MB in a local test).
+
+## Opening quiz, new games, pace of scoring and more content (17 December)
+- **Name the opening** (chess) is now a buzzer game on a board: the moves play, you buzz (button or space bar), the board freezes and you have 8 seconds to pick one of four names. Earlier buzz = more points; a wrong or late answer halves what is left and the third miss ends the round.
+- **Opening trainer**: 34 openings, 110 lines (lichess-org/chess-openings, CC0; `pipelines/openings_trainer.py`), step through them or play the moves yourself.
+- **Connections** and **Put in order**: new game types (`site/puzzles_x.js`).
+- **Pace**: points now fall at a speed that fits the game (`pace()` in `site/app.js`): quick picture games 19 s, reading clues about 51 s, full quiz questions about 64 s. Party mode follows it. The values are judgement calls, not measured from players. Best scores set before this date were earned at the old speed.
+- **K-pop difficulty**: Easy / Medium / Hard / Elite are bands by rank, so none is empty; Mixed is the default.
+- Other quizzes skip questions seen recently on this device.
+- More dishes, historical figures, landmarks and events (`pipelines/more_content.py`, then `more_content.py tidy`). Difficulty still comes from how well known an item is until a game has 30 real answers.
+
+Entries in the built site, before → after 17 December: anime 2,803 → 2,802 (one duplicate), basketball 2,873, chess 414, football 3,481 and K-pop 2,454 unchanged, food 199 → 552, general 3,605 → 3,613, geography 296 → 476, history 842 → 1,272. Total 16,967 → 17,937.

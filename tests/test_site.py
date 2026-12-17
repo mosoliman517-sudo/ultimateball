@@ -135,6 +135,20 @@ class Deploy(unittest.TestCase):
         self.assertIn("headers", json.loads(rd("vercel.json")))
 
 
+class Openings(unittest.TestCase):
+    def test_openings_have_unique_named_lines(self):
+        d = json.loads(rd("site", "openings.json"))
+        names = [l["n"] for f in d["families"] for l in f["lines"]]
+        self.assertGreaterEqual(len(names), 100)
+        self.assertEqual(len(names), len(set(names)))
+        for f in d["families"]:
+            self.assertIn(f["level"], ("Beginner", "Intermediate", "Advanced", "Expert"))
+            self.assertIn(f["side"], ("White", "Black"))
+            for l in f["lines"]:
+                self.assertRegex(l["pgn"], r"^1\. ")
+                self.assertRegex(l["eco"], r"^[A-E]\d\d$")
+
+
 if __name__ == "__main__":
     unittest.main()
 

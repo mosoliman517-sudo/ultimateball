@@ -83,10 +83,27 @@ function inLevel(x, w) {
   // each level is its own band, so a name belongs to one level only (ties in fame land in the easier one)
   return d === "easy" ? f >= c.easy : d === "medium" ? f >= c.medium && f < c.easy : d === "hard" ? f >= c.hard && f < c.medium : f < c.hard && f >= c.floor;
 }
+/* K-pop levels are rank bands inside each kind (idols, groups, songs): many idols tie on the same popularity figure, so fixed cut-offs
+   would leave levels empty. Ties are broken by how well known the idol's group is. Each name belongs to exactly one band. */
+const KBANDS = { easy: [0, 0.2], medium: [0.2, 0.45], hard: [0.45, 0.72], elite: [0.72, 1] };
+let kRanked = null;
+function kRank() {
+  if (kRanked) return kRanked; kRanked = new Map();
+  const gf = {}; items("kpop", (x) => x.kind === "group").forEach((g) => { gf[g.n] = g.fame || 0; });
+  const score = (x) => (x.fame || 0) * 1000 + Math.max(0, ...(x.groups || (x.by ? [x.by] : [])).map((n) => gf[n] || 0));
+  const kinds = {}; items("kpop").forEach((x) => (kinds[x.kind] = kinds[x.kind] || []).push(x));
+  Object.values(kinds).forEach((l) => l.sort((a, b) => score(b) - score(a) || a.n.localeCompare(b.n)).forEach((x, i) => kRanked.set(x.id, i / l.length)));
+  return kRanked;
+}
+function kBand(list, k) { const [a, b] = KBANDS[k] || [0, 1], r = kRank(); return list.filter((x) => { const q = r.get(x.id); return q === undefined ? true : q >= a && q < b; }); }
 function byFame(list) {
   if (!list.length) return list;
   if (list[0].kind === "club") clubFame();
-  if (S.world === "kpop" || (list[0] && items("kpop").includes(list[0]))) return list;   // K-pop: the whole eligible database, weighted by Pick (see social.js); difficulty metadata stays for later
+  if (S.world === "kpop" || (list[0] && items("kpop").includes(list[0]))) {   // K-pop: Mixed is the whole database (weighted by Pick, social.js); a chosen level keeps only that band
+    /* survival climbs the levels by itself */
+    const k = Q.s && Q.s.surv ? S.diff : kLevel(); if (k === "all") return list;
+    const r = kBand(list, k); return r.length >= 8 ? r : list;
+  }
   const w = S.world && items(S.world).includes(list[0]) ? S.world : WORLD_IDS.find((x) => items(x).includes(list[0])), s2 = list.slice().sort((a, b) => (b.fame || 0) - (a.fame || 0));
   // where the data ranks everything the same (the 30 NBA teams), a level changes the clock and the clues, not the list
   if (s2[0].kind !== "trivia") { const c = fameCuts(w, s2[0].kind, ""); if (c.easy === c.floor) return s2; }
@@ -95,6 +112,8 @@ function byFame(list) {
   if (r.length < 4) r = s2.slice(0, Math.max(4, Math.ceil(s2.length * ({ easy: 0.15, medium: 0.4, hard: 0.75, elite: 1 })[S.diff])));   // a very short list: its own best known
   return r;
 }
+/* K-pop's own level choice; "all" (Mixed) is the default */
+function kLevel() { try { const v = localStorage.getItem("gp_kdiff"); return v && DIFFNOTE[v] ? v : "all"; } catch (e) { return "all"; } }
 const startClues = () => (S.diff === "easy" ? 2 : 1);
 const answerTime = () => ({ easy: 15, medium: 12, hard: 10, elite: 8 })[S.diff];
 const rouTurn = (solo) => (solo ? { easy: 75, medium: 60, hard: 50, elite: 40 } : { easy: 16, medium: 12, hard: 9, elite: 7 })[S.diff];
@@ -599,11 +618,12 @@ const Aud = {
   stop() { this.pause(); if (this.a) { this.a.src = ""; this.a = null; } if (this.b) { this.b.src = ""; this.b = null; } },
 };
 const gamesBar = (title) => `<div class="row" style="margin-bottom:12px"><button class="btn ghost" id="gamesBack" type="button">← Back</button><h2 style="font-size:24px">${title}</h2></div>`;
-const diffBar = () => S.world === "kpop" || S.game === "thard" ? "" : `<div class="label" style="margin-top:14px">Difficulty</div><div class="diffbar" role="group" aria-label="Difficulty">${DIFFS.map(([k]) => [k, diffName(k)]).map(([k, n]) => `<button type="button" class="chip" data-diff="${k}" aria-pressed="${S.diff === k}">${n}</button>`).join("")}</div><div class="fine" id="diffNote" style="margin-top:6px">${DIFFNOTE[S.diff]}</div>${S.world === "general" ? `<div class="fine">Trivia is rated in three levels by its source, so Elite uses the Hard questions with the Elite clock.</div>` : ""}`;
+const kDiffBar = () => `<div class="label" style="margin-top:14px">Difficulty</div><div class="diffbar" role="group" aria-label="Difficulty">${[["all", "Mixed"], ...DIFFS.map(([k]) => [k, diffName(k)])].map(([k, n]) => `<button type="button" class="chip" data-kdiff="${k}" aria-pressed="${kLevel() === k}">${n}</button>`).join("")}</div><div class="fine" style="margin-top:6px">Mixed draws from everything. A level keeps that band of popularity, measured separately for groups, idols and songs, with its own clock and score multiplier.</div>`;
+const diffBar = () => S.world === "kpop" ? kDiffBar() : S.game === "thard" ? "" : `<div class="label" style="margin-top:14px">Difficulty</div><div class="diffbar" role="group" aria-label="Difficulty">${DIFFS.map(([k]) => [k, diffName(k)]).map(([k, n]) => `<button type="button" class="chip" data-diff="${k}" aria-pressed="${S.diff === k}">${n}</button>`).join("")}</div><div class="fine" id="diffNote" style="margin-top:6px">${DIFFNOTE[S.diff]}</div>${S.world === "general" ? `<div class="fine">Trivia is rated in three levels by its source, so Elite uses the Hard questions with the Elite clock.</div>` : ""}`;
 const modeIntro = (title, blurb, opts, noDiff) => `<div class="card">${gamesBar(title)}<p class="sub">${blurb}</p>${noDiff ? "" : diffBar()}<div class="label" style="margin-top:16px">Players and devices</div><div class="modes">${opts.map((o) => `<button class="mode" data-mode="${o.id}" type="button"><b>${o.t}</b><span>${o.d}</span></button>`).join("")}</div><div id="roomBox"></div></div>`;
 const NAMES = () => { try { const n = JSON.parse(sessionStorage.getItem("gp_names") || "null"); return n && n.length === 2 ? n : ["Player 1", "Player 2"]; } catch (e) { return ["Player 1", "Player 2"]; } };
 function openGame(id) {
-  S.game = id; Fin.s = null; Ic.s = null; if (S.world === "kpop") S.diff = "medium"; else { try { S.diff = localStorage.getItem("gp_diff") || "medium"; } catch (e) { /* blocked */ } } const g = gameOf(S.world, id); stopQuiz(); Net.close(); if (typeof Watch !== "undefined") Watch.stop(); Q.s = null; H.s = null; document.body.classList.remove("ingame");
+  S.game = id; Fin.s = null; Ic.s = null; if (S.world === "kpop") S.diff = kLevel() === "all" ? "medium" : kLevel(); else { try { S.diff = localStorage.getItem("gp_diff") || "medium"; } catch (e) { /* blocked */ } } const g = gameOf(S.world, id); stopQuiz(); Net.close(); if (typeof Watch !== "undefined") Watch.stop(); Q.s = null; H.s = null; document.body.classList.remove("ingame");
   const how = { play: "Solo, you choose who sits across the board.", photo: /third/.test(g.tag) ? "" : "Hints arrive at one third and two thirds of the time.", clue: "Clues start hard and get easier.", blur: "The picture starts blurred and sharpens every few seconds.", scramble: "The letters of every word are shuffled. Hints arrive slowly.", hol: "Two picks, one question. Tap the right side.", all: "Type names in any order. Initials cost 30 points, a wrong name 20.", finish: "Fewer places of slack on the harder levels.", iconic: "", ttt: "Tap a square and name someone who fits its row and column. A wrong or repeated name loses your turn.", roulette: "Name as many as you can. In a duel, take turns: blank, repeat or run out of time and you lose the round.", audio: "A real song plays in short slices: 3 seconds, then 5 more, then the rest." }[g.kind];
   if (g.kind === "iconic") { document.body.classList.add("ingame"); Snd.mode("game"); addPlay(S.world); return Ic.menu(); }
   if (g.kind === "finish") { $("#room").innerHTML = modeIntro(esc(g.name), `${esc(g.tag)} ${how}`, [{ id: "solo", t: "Solo streak", d: "Keep going while you stay within a few places. The first bigger miss ends the run." }, { id: "duo", t: "Two players, one device", d: "Five rounds. Each slides in turn; the closest scores most." }]); $("#room .modes").insertAdjacentHTML("afterend", duoNamesHTML()); Snd.mode("game"); return; }
@@ -660,13 +680,30 @@ function addPlay(w) { const p = prof(); const W = p.worlds[w] || (p.worlds[w] = 
 function newQuiz(w, game, mode, mix) { Q.hold = false; clearTimeout(Q.auto); Q.s = { w, game, mode, round: 0, rounds: mix ? mix.length : mode === "solo" ? 10 : 5, scores: mode === "solo" ? [0] : [0, 0], streak: 0, phase: "run", mix: mix || null, wins: [0, 0], used: new Set() }; if (Q.next) { Object.assign(Q.s, Q.next); Q.next = null; } nextRound(); }
 function curDef() { const s = Q.s; return s.mix ? gameOf(s.mix[s.round - 1].w, s.mix[s.round - 1].g) : gameOf(s.w, s.game); }
 function curWorld() { const s = Q.s; return s.mix ? s.mix[s.round - 1].w : s.w; }
+/* what this browser was asked recently, per category, so new games bring new questions (K-pop has its own cooldown in social.js) */
+const seenGet = (w) => { try { const a = JSON.parse(localStorage.getItem("gp_seen_" + w) || "[]"); return Array.isArray(a) ? a : []; } catch (e) { return []; } };
+function seenAdd(w, id) { try { const a = seenGet(w).filter((x) => x !== id); a.push(id); localStorage.setItem("gp_seen_" + w, JSON.stringify(a.slice(-500))); } catch (e) { /* storage blocked */ } }
+/* How fast points fall depends on what the game asks of you.
+   [seconds at full points, how much slower than normal the clues arrive and the points fall] */
+function pace(d) {
+  const id = d.id, k = d.kind;
+  if (["quiz", "thard"].includes(id)) return [6, 1.6];                                    // a whole question to read first
+  if (k === "scramble") return [5, 1.5];                                                   // letters have to be worked out
+  if (["capital", "origin", "whose", "from", "albumname"].includes(id)) return [2, 0.85]; // one short prompt: you know it or you don't
+  if (k === "clue") return [4, 1.3];                                                       // clues take reading
+  if (["missing", "odd", "album", "where", "faces", "unit", "leader", "maknae"].includes(id)) return [3, 1.15]; // a picture you have to reason about
+  if (k === "audio") return [3, 1];                                                        // listen before the fall starts
+  if (k === "blur") return [2, 1];                                                         // nothing to see in the first moment
+  if (k === "photo") return [1, 0.75];                                                     // a face, place or badge: recognised at a glance
+  return [0, 1];
+}
 function nextRound() {
   const s = Q.s; s.round++; if (s.surv) S.diff = DIFFS[Math.min(3, Math.floor((s.round - 1) / 3))][0]; const d = curDef(), pool = byFame(d.pool()); let r;
   const kp = curWorld() === "kpop" && !s.daily && !s.redo; s.pk = s.pk || Pick.ctx();
   const fresh = (x) => !s.used.has(x.id) && (d.kind !== "scramble" || qnorm(x.n).length >= 4);
   const pickR = s.daily ? (k) => pool[Math.floor(seeded(`${s.daily}:${s.round}:${k}`) * pool.length)] : () => rnd(pool);
-  if (kp) { const cand = pool.filter(fresh); r = Pick.choose(cand.length ? cand : pool, s.pk); } else for (let k = 0; k < 60; k++) { r = pickR(k); if (fresh(r)) break; }
-  if (kp) Pick.record(r, s.pk);
+  if (kp) { const cand = pool.filter(fresh); r = Pick.choose(cand.length ? cand : pool, s.pk); } else { const seen = s.daily ? null : new Set(seenGet(curWorld())), unseen = seen ? pool.filter((x) => fresh(x) && !seen.has(x.id)) : []; if (unseen.length >= 8) r = rnd(unseen); else for (let k = 0; k < 60; k++) { r = pickR(k); if (fresh(r)) break; } }
+  if (kp) Pick.record(r, s.pk); else if (r && !s.daily) seenAdd(curWorld(), r.id);
   if (s.fixed) r = items(s.w).find((x) => x.id === s.fixed[s.round - 1]) || r;   // a challenge replays the challenger's exact rounds
   if (s.redo) r = d.pool().find((x) => x.id === s.redo[s.round - 1]) || r;
   if (Q.first && s.round === 1) { r = d.pool().find((x) => x.id === Q.first) || r; Q.first = null; }   // "play this one" from search
@@ -675,11 +712,11 @@ function nextRound() {
   /* a hint must never contain the answer (Tottenham Hotspur Stadium for Tottenham, "Albanian lek" for Albania): drop it, unless the clue IS the prompt */
   if (!["capital", "whose", "albumname", "where", "from", "quiz"].includes(d.id) && d.kind !== "scramble" && d.kind !== "audio") { const an = qnorm(nameOfAnswer(d, r)); if (an.length >= 5) { const stem = an.slice(0, Math.max(5, an.length - 2)), keep = s.clues.filter((c, i) => i === 0 || !qnorm(String(c[1])).includes(stem) || /^(Initials|Starts with)$/.test(c[0])); if (keep.length >= 2) s.clues = keep; } }
   s.elapsed = 0; s.paused = false; s.buzzed = null; s.locked = [false, false]; s.phase = "run"; s.result = null; s.hn = 0;
-  Aud.load(d.kind === "audio" ? r.pv : null, r.pv2); s.cs = (d.kind === "audio" ? 7 : d.kind === "blur" ? 3.2 : d.kind === "scramble" ? 7 : d.kind === "photo" ? 8 : 6) * clueSpeed(); s.total = d.kind === "photo" ? 3 * s.cs : s.clues.length * s.cs + 6;
+  Aud.load(d.kind === "audio" ? r.pv : null, r.pv2); s.cs = (d.kind === "audio" ? 7 : d.kind === "blur" ? 3.2 : d.kind === "scramble" ? 7 : d.kind === "photo" ? 8 : 6) * clueSpeed(); const [grace, slow] = pace(d); s.grace = grace; s.cs *= slow; s.total = grace + (d.kind === "photo" ? 3 * s.cs : s.clues.length * s.cs + 6 * slow);
   if (s.mix) { setTheme(curWorld()); }
   renderQuiz(); if (Q.timer) clearInterval(Q.timer); Q.timer = setInterval(tickQuiz, 250); Net.sync();   /* not stopQuiz(): that would also stop this round's song */
 }
-const worth = () => { const s = Q.s; return Math.max(100, Math.round(1000 * (1 - s.elapsed / s.total) * (curDef().kind === "scramble" ? Math.max(0.4, 1 - 0.15 * s.hn) : 1))); };
+const worth = () => { const s = Q.s, g = s.grace || 0; return Math.max(100, Math.round(1000 * (1 - Math.max(0, s.elapsed - g) / (s.total - g)) * (curDef().kind === "scramble" ? Math.max(0.4, 1 - 0.15 * s.hn) : 1))); };
 const shownCount = () => { const s = Q.s, k = curDef().kind; return k === "photo" ? Math.min(s.clues.length, (S.diff === "easy" ? 1 : 0) + Math.floor(s.elapsed / s.cs)) : k === "scramble" ? Math.min(s.clues.length, startClues() + s.hn) : Math.min(s.clues.length, (k === "audio" ? 1 : startClues()) + Math.floor(s.elapsed / s.cs)); };
 function tickQuiz() {
   const s = Q.s; if (!s || s.phase !== "run") return; if (!$("#qMeter")) { stopQuiz(); return; }
@@ -1003,6 +1040,7 @@ document.addEventListener("click", (e) => {
   if (t.dataset.wplay) { if (WikiAud.a) WikiAud.a.pause(); WikiAud.a = new Audio(t.dataset.wplay); WikiAud.a.play().catch(() => {}); return; }
   if (t.dataset.go) { Snd.tick(); const to = t.dataset.go; if (to.startsWith("w-") && to.split("-").length === 2) { loadingScreen(to.slice(2), () => go(to, e)); return; } go(to, e); return; }
   if (t.dataset.game) { Snd.tick(); go(`w-${S.world}-${t.dataset.game}`, e); return; }
+  if (t.dataset.kdiff) { try { localStorage.setItem("gp_kdiff", t.dataset.kdiff); } catch (x) { /* blocked */ } S.diff = t.dataset.kdiff === "all" ? "medium" : t.dataset.kdiff; Snd.tick(); document.querySelectorAll("[data-kdiff]").forEach((b) => b.setAttribute("aria-pressed", b.dataset.kdiff === t.dataset.kdiff)); return; }
   if (t.dataset.diff) { S.diff = t.dataset.diff; try { localStorage.setItem("gp_diff", S.diff); } catch (x) { /* blocked */ } Snd.tick(); document.querySelectorAll("[data-diff]").forEach((b) => b.setAttribute("aria-pressed", b.dataset.diff === S.diff)); $("#diffNote").textContent = DIFFNOTE[S.diff]; return; }
   if (t.dataset.mode) { startMode(t.dataset.mode); return; }
   if (t.id === "gamesBack") { if (Q.s && Q.s.redo) { Q.s = null; go("home"); return; } if (Q.s && Q.s.mix) { const back = Q.s.marathon ? "w-" + Q.s.marathon : "mix"; Q.s = null; go(back); return; } go("w-" + S.world); return; }

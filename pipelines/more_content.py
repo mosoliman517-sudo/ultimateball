@@ -170,6 +170,119 @@ def events(extra=200):
     d["items"] = items + new; store("history", d)
     print(f"events done: +{len(new)}", flush=True)
 
+# ---------------- dishes, figures, landmarks (Wikidata, pictures from Commons): append only ----------------
+def _append(world, items_d, new, keys=("img",), width=500, size=420):
+    print(len(new), "candidates for", world, "- fetching pictures", flush=True)
+    done = []
+    for i in range(0, len(new), 60):
+        chunk = new[i:i + 60]
+        try:
+            B.attach_images(world, chunk, keys=keys, width=width, size=size)
+        except Exception as e:
+            print("  stopped early:", e, flush=True); break
+        done += [x for x in chunk if x.get("img")]
+        d = load(world); have = {x["id"] for x in d["items"]}; d["items"] += [x for x in done if x["id"] not in have]; store(world, d)
+        print(world, "added so far", len(done), flush=True)
+    print(f"{world} done: +{len(done)}", flush=True)
+
+def food(extra=450):
+    d = load("food"); have = {x["id"] for x in d["items"]}; names = {key(x["n"]) for x in d["items"]}
+    rows = B.sparql("""SELECT ?d ?dLabel ?oLabel ?mLabel ?img ?sl WHERE { ?d wdt:P31 wd:Q746549; wdt:P495 ?o; wdt:P18 ?img; wikibase:sitelinks ?sl. FILTER(?sl > 5)
+      OPTIONAL { ?d wdt:P186 ?m } OPTIONAL { ?d wdt:P527 ?m } SERVICE wikibase:label { bd:serviceParam wikibase:language "en". } }""")
+    ds = {}
+    for b in rows:
+        i = B.qid(B.v(b, "d"))
+        if i in have: continue
+        x = ds.setdefault(i, {"id": i, "n": B.v(b, "dLabel"), "kind": "dish", "fame": int(B.v(b, "sl")), "origin": set(), "made": set()})
+        for f, k in (("oLabel", "origin"), ("mLabel", "made")):
+            if B.v(b, f) and not re.match(r"^Q\d+$", B.v(b, f)): x[k].add(B.v(b, f))
+        x["_img"] = B.fname(B.v(b, "img"))
+    new = []
+    for x in sorted(ds.values(), key=lambda x: -x["fame"]):
+        n = x["n"] or ""
+        if len(x["origin"]) != 1 or re.match(r"^Q\d+$", n) or len(n) > 34 or "(" in n or "," in n or key(n) in names: continue
+        x["origin"] = next(iter(x["origin"])); x["made"] = sorted(x["made"])[:5]; x["n"] = n[0].upper() + n[1:]; names.add(key(n)); new.append(x)
+        if len(new) >= extra: break
+    _append("food", d, new)
+
+def people(extra=300):
+    d = load("history"); have = {x["id"] for x in d["items"]}; names = {key(x["n"]) for x in d["items"]}
+    occ = "wd:Q116 wd:Q189290 wd:Q4964182 wd:Q11900058 wd:Q901 wd:Q1028181 wd:Q36834 wd:Q36180 wd:Q47064 wd:Q205375 wd:Q169470 wd:Q170790 wd:Q11063 wd:Q42973"
+    rows = B.sparql(f"""SELECT ?p ?pLabel ?dob ?dod ?cLabel ?occLabel ?img ?sl WHERE {{ VALUES ?occ {{ {occ} }}
+      ?p wdt:P106 ?occ; wikibase:sitelinks ?sl. FILTER(?sl > 95) ?p wdt:P31 wd:Q5; wdt:P569 ?dob; wdt:P18 ?img. FILTER(YEAR(?dob) < 1940)
+      OPTIONAL {{ ?p wdt:P570 ?dod }} OPTIONAL {{ ?p wdt:P27 ?c }} SERVICE wikibase:label {{ bd:serviceParam wikibase:language "en". }} }}""")
+    ps = {}
+    for b in rows:
+        i = B.qid(B.v(b, "p"))
+        if i in have: continue
+        x = ps.setdefault(i, {"id": i, "n": B.v(b, "pLabel"), "kind": "person", "fame": int(B.v(b, "sl")), "occ": set(), "ctry": set()})
+        x["born"] = B.year(B.v(b, "dob")); x["died"] = B.year(B.v(b, "dod")) if B.v(b, "dod") else None
+        if B.v(b, "occLabel"): x["occ"].add(B.v(b, "occLabel"))
+        if B.v(b, "cLabel") and not re.match(r"^Q\d+$", B.v(b, "cLabel")): x["ctry"].add(B.v(b, "cLabel"))
+        x["_img"] = B.fname(B.v(b, "img"))
+    new = [x for x in sorted(ps.values(), key=lambda x: -x["fame"]) if not re.match(r"^Q\d+$", x["n"]) and key(x["n"]) not in names and x.get("born") is not None][:extra]
+    for x in new: x["occ"] = sorted(x["occ"])[:2]; x["ctry"] = sorted(x["ctry"])[:1]
+    _append("history", d, new, width=960, size=640)
+
+def landmarks(extra=200):
+    d = load("geography"); have = {x["id"] for x in d["items"]}; names = {key(x["n"]) for x in d["items"]}
+    types = "Q570116 Q4989906 Q12518 Q12280 Q23413 Q16560 Q44539 Q16970 Q32815 Q11303 Q179700 Q839954 Q2977 Q12570 Q57821 Q1081138 Q15243209 Q33506 Q483453 Q1497364 Q2065736 Q41176 Q811979"
+    bad = re.compile(r"concentration|extermination|massacre|prison|bombing|ground zero|genocide|World Trade Center|Bastille|Bamiyan", re.I)
+    # one type at a time: a single query over every type times out on Wikidata
+    rows = []
+    for t in types.split():
+        try:
+            rows += B.sparql(f"""SELECT ?l ?lLabel ?cLabel ?cityLabel ?inc ?img ?sl WHERE {{ ?l wdt:P31 wd:{t}; wdt:P18 ?img; wdt:P17 ?c; wikibase:sitelinks ?sl. FILTER(?sl > 40) FILTER NOT EXISTS {{ ?l wdt:P576 ?gone }}
+              OPTIONAL {{ ?l wdt:P131 ?city }} OPTIONAL {{ ?l wdt:P571 ?inc }} SERVICE wikibase:label {{ bd:serviceParam wikibase:language "en". }} }}""")
+        except Exception as e:
+            print("  type", t, "skipped:", e, flush=True)
+        time.sleep(1.5)
+    L, countries = {}, {}
+    for b in rows:
+        i = B.qid(B.v(b, "l")); n = B.v(b, "lLabel")
+        if i in have or re.match(r"^Q\d+$", n) or bad.search(n) or key(n) in names: continue
+        countries.setdefault(i, set()).add(B.v(b, "cLabel"))
+        x = L.setdefault(i, {"id": i, "n": n, "kind": "landmark", "fame": int(B.v(b, "sl")), "country": B.v(b, "cLabel"), "_img": B.fname(B.v(b, "img"))})
+        c = B.v(b, "cityLabel")
+        if c and not re.match(r"^Q\d+$", c) and c != x["country"] and "city" not in x: x["city"] = c
+        if B.v(b, "inc") and B.year(B.v(b, "inc")) is not None: x["built"] = min(x.get("built", 99999), B.year(B.v(b, "inc")))
+    new = [x for x in sorted(L.values(), key=lambda x: -x["fame"]) if len(countries[x["id"]]) == 1][:extra]   # one country only: a clear answer
+    _append("geography", d, new, width=960, size=720)
+
+# ---------------- tidy what people() and food() added ----------------
+VAGUE = {"Manis", "Cookbook:Awug", "Turkish style semolina dessert", "Boiled noodles", "Meatball noodles", "Spicy porridge", "Beans and corn porridge", "Kale noodles", "Quince dessert", "Stuffed onions", "Albanian stew"}
+SAME = {"People's Republic of China": "China", "South Korea": "Korea", "British Raj": "India", "Indian subcontinent": "India", "Hawaii": "United States"}
+UNCLEAR = {"Silesia", "Hesse", "Basque Country", "Bohemia", "Austria–Hungary", "Central Asia"}
+
+# entries removed by hand after review on 17 December
+NOT_LANDMARKS = {"Aysén Region", "Poggiomarino", "Suwayda", "Manbij", "Maaloula", "Smithsonian Institution", "Royal Swedish Academy of Sciences", "Imperial College London", "University of Tehran", "Camelot", "Cavern of the Patriarchs", "Qumran", "Chersonesus"}
+
+def tidy():
+    import subprocess
+    old = lambda w: {x["id"] for x in json.loads(subprocess.check_output(["git", "show", f"backup-2026-12-17-pre-content:packs/{w}.json"], cwd=B.ROOT))["items"]}
+    f = load("food"); was = old("food"); keep = []
+    for x in f["items"]:
+        if x["id"] not in was:
+            if x["n"] in VAGUE or x.get("origin") in UNCLEAR: continue
+            x["origin"] = SAME.get(x.get("origin"), x.get("origin"))
+        keep.append(x)
+    print("food dropped", len(f["items"]) - len(keep)); f["items"] = keep; store("food", f)
+    h = load("history"); was = old("history")
+    new = [x for x in h["items"] if x["kind"] == "person" and x["id"] not in was]
+    desc = {}
+    for i in range(0, len(new), 50):
+        r = B.get("https://www.wikidata.org/w/api.php", params={"action": "wbgetentities", "ids": "|".join(x["id"] for x in new[i:i + 50]), "props": "descriptions", "languages": "en", "format": "json"}).json()
+        for q, e in r["entities"].items(): desc[q] = e.get("descriptions", {}).get("en", {}).get("value", "")
+        time.sleep(1)
+    bad = set()
+    for x in new:
+        t = re.sub(r"\s*\([^)]*\)", "", desc.get(x["id"], "")).strip(" ,;")
+        # a hint must exist and must not give the name away
+        if not t or any(len(p) > 3 and re.search(rf"\b{re.escape(p)}\b", t, re.I) for p in x["n"].split()): bad.add(x["id"]); continue
+        x["occ"] = [t]; x.pop("ctry", None)
+    h["items"] = [x for x in h["items"] if x["id"] not in bad]; store("history", h)
+    print("people relabelled", len(new) - len(bad), "dropped", len(bad))
+
 if __name__ == "__main__":
     for what in sys.argv[1:]:
-        {"anime": anime, "trivia": trivia, "events": events}[what]()
+        {"anime": anime, "trivia": trivia, "events": events, "food": food, "people": people, "landmarks": landmarks, "tidy": tidy}[what]()

@@ -47,12 +47,12 @@ const Party = {
   next() {
     const h = this.h; if (h.round >= PARTY_ROUNDS) { h.phase = "done"; this.publish(); return; }
     const q = this.question(); if (!q) { h.phase = "done"; this.publish(); return; }
-    h.q = q; h.round++; h.phase = "ask"; h.elapsed = 0; h.players.forEach((p) => { p.got = false; p.fb = ""; p.tries = 0; }); this.publish();
+    h.q = q; h.round++; h.phase = "ask"; h.elapsed = 0; [h.grace, h.slow] = pace(q.d); h.secs = Math.round(h.grace + PARTY_SECS * h.slow); h.players.forEach((p) => { p.got = false; p.fb = ""; p.tries = 0; }); this.publish();
   },
   here() { const t = Date.now(); return this.h.players.filter((p) => p.pid === "host" || t - p.seen < 20000); },
   tick() {
     const h = this.h; if (!h) return;
-    if (h.phase === "ask") { h.elapsed += 0.5; if (h.elapsed >= PARTY_SECS || this.here().every((p) => p.got)) { h.phase = "reveal"; h.wait = 6; } }
+    if (h.phase === "ask") { h.elapsed += 0.5; if (h.elapsed >= h.secs || this.here().every((p) => p.got)) { h.phase = "reveal"; h.wait = 6; } }
     else if (h.phase === "reveal") { h.wait -= 0.5; if (h.wait <= 0) return this.next(); }
     if (Math.round(h.elapsed * 2) % 2 === 0) this.publish();
   },
@@ -63,15 +63,15 @@ const Party = {
     let ok = nameOK(t, ans, altsFor(d, x, ans));
     if (!ok) { const m = resolveGuess(t, suggestPool(d, w), (y) => y.n); ok = !!m && qnorm(m.n) === qnorm(ans); }
     p.tries++;
-    if (ok) { const pts = Math.max(100, Math.round(1000 * (1 - h.elapsed / PARTY_SECS))); p.score += pts; p.got = true; p.fb = `Right! +${pts}`; }
+    if (ok) { const pts = Math.max(100, Math.round(1000 * (1 - Math.max(0, h.elapsed - h.grace) / (h.secs - h.grace)))); p.score += pts; p.got = true; p.fb = `Right! +${pts}`; }
     else { p.score = Math.max(0, p.score - 50); p.fb = "Not that. Try again."; }
     this.publish();
   },
   view() {
-    const h = this.h, q = h.q, s = { phase: h.phase, round: h.round, rounds: PARTY_ROUNDS, world: this.world, left: Math.max(0, Math.ceil(PARTY_SECS - h.elapsed)),
+    const h = this.h, q = h.q, s = { phase: h.phase, round: h.round, rounds: PARTY_ROUNDS, world: this.world, left: Math.max(0, Math.ceil((h.secs || PARTY_SECS) - h.elapsed)),
       players: h.players.map((p) => ({ pid: p.pid, n: p.n, score: p.score, got: p.got, fb: p.fb, tries: p.tries, here: p.pid === "host" || Date.now() - p.seen < 20000 })) };
     if (q && (h.phase === "ask" || h.phase === "reveal")) {
-      const kind = q.d.kind, n = kind === "photo" ? Math.floor(h.elapsed / (PARTY_SECS / 3)) : 1 + Math.floor(h.elapsed / (PARTY_SECS / (q.clues.length + 1)));
+      const kind = q.d.kind, n = kind === "photo" ? Math.floor(h.elapsed / (h.secs / 3)) : 1 + Math.floor(h.elapsed / (h.secs / (q.clues.length + 1)));
       s.game = q.d.name; s.img = q.img; s.blur = kind === "blur" && h.phase === "ask" ? BLUR[Math.min(BLUR.length - 1, Math.floor(h.elapsed / 4))] : 0;
       s.clues = h.phase === "reveal" ? q.clues : q.clues.slice(0, n);
       if (h.phase === "reveal") s.answer = q.ans;

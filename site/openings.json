@@ -1,0 +1,827 @@
+{
+ "source": "lichess-org/chess-openings (CC0)",
+ "families": [
+  {
+   "name": "Italian Game",
+   "side": "White",
+   "level": "Beginner",
+   "idea": "Develop fast, aim the bishop at f7 and castle early. White builds the centre with c3 and d4 or keeps it quiet with d3.",
+   "lines": [
+    {
+     "n": "Italian Game",
+     "eco": "C50",
+     "pgn": "1. e4 e5 2. Nf3 Nc6 3. Bc4"
+    },
+    {
+     "n": "Italian Game: Giuoco Piano",
+     "eco": "C50",
+     "pgn": "1. e4 e5 2. Nf3 Nc6 3. Bc4 Bc5"
+    },
+    {
+     "n": "Italian Game: Giuoco Pianissimo",
+     "eco": "C50",
+     "pgn": "1. e4 e5 2. Nf3 Nc6 3. Bc4 Bc5 4. d3"
+    },
+    {
+     "n": "Italian Game: Two Knights Defense",
+     "eco": "C55",
+     "pgn": "1. e4 e5 2. Nf3 Nc6 3. Bc4 Nf6"
+    },
+    {
+     "n": "Italian Game: Evans Gambit",
+     "eco": "C51",
+     "pgn": "1. e4 e5 2. Nf3 Nc6 3. Bc4 Bc5 4. b4"
+    },
+    {
+     "n": "Italian Game: Hungarian Defense",
+     "eco": "C50",
+     "pgn": "1. e4 e5 2. Nf3 Nc6 3. Bc4 Be7"
+    },
+    {
+     "n": "Italian Game: Two Knights Defense, Fried Liver Attack",
+     "eco": "C57",
+     "pgn": "1. e4 e5 2. Nf3 Nc6 3. Bc4 Nf6 4. Ng5 d5 5. exd5 Nxd5 6. Nxf7"
+    },
+    {
+     "n": "Italian Game: Two Knights Defense, Traxler Counterattack",
+     "eco": "C57",
+     "pgn": "1. e4 e5 2. Nf3 Nc6 3. Bc4 Nf6 4. Ng5 Bc5"
+    }
+   ]
+  },
+  {
+   "name": "Ruy Lopez",
+   "side": "White",
+   "level": "Intermediate",
+   "idea": "The bishop on b5 presses the knight that guards e5. White keeps long-term pressure; Black has to untangle without giving up the centre.",
+   "lines": [
+    {
+     "n": "Ruy Lopez",
+     "eco": "C60",
+     "pgn": "1. e4 e5 2. Nf3 Nc6 3. Bb5"
+    },
+    {
+     "n": "Ruy Lopez: Morphy Defense",
+     "eco": "C70",
+     "pgn": "1. e4 e5 2. Nf3 Nc6 3. Bb5 a6"
+    },
+    {
+     "n": "Ruy Lopez: Berlin Defense",
+     "eco": "C65",
+     "pgn": "1. e4 e5 2. Nf3 Nc6 3. Bb5 Nf6"
+    },
+    {
+     "n": "Ruy Lopez: Exchange Variation",
+     "eco": "C68",
+     "pgn": "1. e4 e5 2. Nf3 Nc6 3. Bb5 a6 4. Bxc6"
+    },
+    {
+     "n": "Ruy Lopez: Closed",
+     "eco": "C84",
+     "pgn": "1. e4 e5 2. Nf3 Nc6 3. Bb5 a6 4. Ba4 Nf6 5. O-O Be7"
+    },
+    {
+     "n": "Ruy Lopez: Marshall Attack",
+     "eco": "C89",
+     "pgn": "1. e4 e5 2. Nf3 Nc6 3. Bb5 a6 4. Ba4 Nf6 5. O-O Be7 6. Re1 b5 7. Bb3 O-O 8. c3 d5"
+    },
+    {
+     "n": "Ruy Lopez: Open",
+     "eco": "C80",
+     "pgn": "1. e4 e5 2. Nf3 Nc6 3. Bb5 a6 4. Ba4 Nf6 5. O-O Nxe4"
+    },
+    {
+     "n": "Ruy Lopez: Schliemann Defense",
+     "eco": "C63",
+     "pgn": "1. e4 e5 2. Nf3 Nc6 3. Bb5 f5"
+    },
+    {
+     "n": "Ruy Lopez: Steinitz Defense",
+     "eco": "C62",
+     "pgn": "1. e4 e5 2. Nf3 Nc6 3. Bb5 d6"
+    }
+   ]
+  },
+  {
+   "name": "Sicilian Defense",
+   "side": "Black",
+   "level": "Intermediate",
+   "idea": "Black fights for the centre from the side with ...c5, trading a wing pawn for a central one. Play is unbalanced: White usually attacks on the kingside, Black on the c-file and queenside.",
+   "lines": [
+    {
+     "n": "Sicilian Defense",
+     "eco": "B20",
+     "pgn": "1. e4 c5"
+    },
+    {
+     "n": "Sicilian Defense: Najdorf Variation",
+     "eco": "B90",
+     "pgn": "1. e4 c5 2. Nf3 d6 3. d4 cxd4 4. Nxd4 Nf6 5. Nc3 a6"
+    },
+    {
+     "n": "Sicilian Defense: Dragon Variation",
+     "eco": "B70",
+     "pgn": "1. e4 c5 2. Nf3 d6 3. d4 cxd4 4. Nxd4 Nf6 5. Nc3 g6"
+    },
+    {
+     "n": "Sicilian Defense: Accelerated Dragon",
+     "eco": "B32",
+     "pgn": "1. e4 c5 2. Nf3 Nc6 3. d4 cxd4 4. Nxd4 g6"
+    },
+    {
+     "n": "Sicilian Defense: Scheveningen Variation",
+     "eco": "B80",
+     "pgn": "1. e4 c5 2. Nf3 e6 3. d4 cxd4 4. Nxd4 Nf6 5. Nc3 d6"
+    },
+    {
+     "n": "Sicilian Defense: Lasker-Pelikan Variation, Sveshnikov Variation",
+     "eco": "B33",
+     "pgn": "1. e4 c5 2. Nf3 Nc6 3. d4 cxd4 4. Nxd4 Nf6 5. Nc3 e5 6. Ndb5 d6 7. Bg5 a6 8. Na3 b5"
+    },
+    {
+     "n": "Sicilian Defense: Taimanov Variation",
+     "eco": "B44",
+     "pgn": "1. e4 c5 2. Nf3 e6 3. d4 cxd4 4. Nxd4 Nc6"
+    },
+    {
+     "n": "Sicilian Defense: Kan Variation",
+     "eco": "B41",
+     "pgn": "1. e4 c5 2. Nf3 e6 3. d4 cxd4 4. Nxd4 a6"
+    },
+    {
+     "n": "Sicilian Defense: Alapin Variation",
+     "eco": "B22",
+     "pgn": "1. e4 c5 2. c3"
+    },
+    {
+     "n": "Sicilian Defense: Closed",
+     "eco": "B23",
+     "pgn": "1. e4 c5 2. Nc3"
+    },
+    {
+     "n": "Sicilian Defense: Smith-Morra Gambit",
+     "eco": "B21",
+     "pgn": "1. e4 c5 2. d4"
+    },
+    {
+     "n": "Sicilian Defense: Grand Prix Attack",
+     "eco": "B23",
+     "pgn": "1. e4 c5 2. Nc3 Nc6 3. f4"
+    },
+    {
+     "n": "Sicilian Defense: Classical Variation",
+     "eco": "B56",
+     "pgn": "1. e4 c5 2. Nf3 d6 3. d4 cxd4 4. Nxd4 Nf6 5. Nc3 Nc6"
+    }
+   ]
+  },
+  {
+   "name": "French Defense",
+   "side": "Black",
+   "level": "Intermediate",
+   "idea": "Black lets White take space, then strikes at the pawn chain with ...c5 and ...f6. The light-squared bishop is the problem piece to solve.",
+   "lines": [
+    {
+     "n": "French Defense",
+     "eco": "C00",
+     "pgn": "1. e4 e6"
+    },
+    {
+     "n": "French Defense: Advance Variation",
+     "eco": "C02",
+     "pgn": "1. e4 e6 2. d4 d5 3. e5"
+    },
+    {
+     "n": "French Defense: Winawer Variation",
+     "eco": "C15",
+     "pgn": "1. e4 e6 2. d4 d5 3. Nc3 Bb4"
+    },
+    {
+     "n": "French Defense: Classical Variation",
+     "eco": "C11",
+     "pgn": "1. e4 e6 2. d4 d5 3. Nc3 Nf6"
+    },
+    {
+     "n": "French Defense: Tarrasch Variation",
+     "eco": "C03",
+     "pgn": "1. e4 e6 2. d4 d5 3. Nd2"
+    },
+    {
+     "n": "French Defense: Exchange Variation",
+     "eco": "C01",
+     "pgn": "1. e4 e6 2. d4 d5 3. exd5"
+    },
+    {
+     "n": "French Defense: Rubinstein Variation",
+     "eco": "C10",
+     "pgn": "1. e4 e6 2. d4 d5 3. Nc3 dxe4"
+    }
+   ]
+  },
+  {
+   "name": "Caro-Kann Defense",
+   "side": "Black",
+   "level": "Beginner",
+   "idea": "Black supports ...d5 with the c-pawn, so the light-squared bishop can get out before the pawns close it in. Solid and hard to attack.",
+   "lines": [
+    {
+     "n": "Caro-Kann Defense",
+     "eco": "B10",
+     "pgn": "1. e4 c6"
+    },
+    {
+     "n": "Caro-Kann Defense: Classical Variation",
+     "eco": "B18",
+     "pgn": "1. e4 c6 2. d4 d5 3. Nd2 dxe4 4. Nxe4 Bf5"
+    },
+    {
+     "n": "Caro-Kann Defense: Advance Variation",
+     "eco": "B12",
+     "pgn": "1. e4 c6 2. d4 d5 3. e5"
+    },
+    {
+     "n": "Caro-Kann Defense: Exchange Variation",
+     "eco": "B13",
+     "pgn": "1. e4 c6 2. d4 d5 3. exd5"
+    },
+    {
+     "n": "Caro-Kann Defense: Panov Attack",
+     "eco": "B13",
+     "pgn": "1. e4 c6 2. d4 d5 3. exd5 cxd5 4. c4"
+    },
+    {
+     "n": "Caro-Kann Defense: Two Knights Attack",
+     "eco": "B10",
+     "pgn": "1. e4 c6 2. Nc3 d5 3. Nf3"
+    },
+    {
+     "n": "Caro-Kann Defense: Karpov Variation",
+     "eco": "B17",
+     "pgn": "1. e4 c6 2. d4 d5 3. Nd2 dxe4 4. Nxe4 Nd7"
+    }
+   ]
+  },
+  {
+   "name": "Scandinavian Defense",
+   "side": "Black",
+   "level": "Beginner",
+   "idea": "Black challenges e4 at once. After the queen or a knight recaptures on d5, Black gets an easy, clear setup at the cost of a little time.",
+   "lines": [
+    {
+     "n": "Scandinavian Defense",
+     "eco": "B01",
+     "pgn": "1. e4 d5"
+    },
+    {
+     "n": "Scandinavian Defense: Modern Variation",
+     "eco": "B01",
+     "pgn": "1. e4 d5 2. exd5 Nf6"
+    }
+   ]
+  },
+  {
+   "name": "Pirc Defense",
+   "side": "Black",
+   "level": "Advanced",
+   "idea": "Black invites a big white centre and then attacks it with the g7 bishop and pawn breaks.",
+   "lines": [
+    {
+     "n": "Pirc Defense",
+     "eco": "B00",
+     "pgn": "1. e4 d6"
+    },
+    {
+     "n": "Pirc Defense: Austrian Attack",
+     "eco": "B09",
+     "pgn": "1. e4 d6 2. d4 Nf6 3. Nc3 g6 4. f4"
+    },
+    {
+     "n": "Pirc Defense: Classical Variation",
+     "eco": "B08",
+     "pgn": "1. e4 d6 2. d4 Nf6 3. Nc3 g6 4. Nf3"
+    }
+   ]
+  },
+  {
+   "name": "Modern Defense",
+   "side": "Black",
+   "level": "Advanced",
+   "idea": "Fianchetto first, decide on the pawn structure later. Flexible, but White gets a free hand in the centre.",
+   "lines": [
+    {
+     "n": "Modern Defense",
+     "eco": "B06",
+     "pgn": "1. e4 g6"
+    }
+   ]
+  },
+  {
+   "name": "Alekhine Defense",
+   "side": "Black",
+   "level": "Advanced",
+   "idea": "The knight tempts White's pawns forward so that they can be undermined later.",
+   "lines": [
+    {
+     "n": "Alekhine Defense",
+     "eco": "B02",
+     "pgn": "1. e4 Nf6"
+    },
+    {
+     "n": "Alekhine Defense: Four Pawns Attack",
+     "eco": "B03",
+     "pgn": "1. e4 Nf6 2. e5 Nd5 3. d4 d6 4. c4 Nb6 5. f4"
+    },
+    {
+     "n": "Alekhine Defense: Exchange Variation",
+     "eco": "B03",
+     "pgn": "1. e4 Nf6 2. e5 Nd5 3. d4 d6 4. c4 Nb6 5. exd6"
+    },
+    {
+     "n": "Alekhine Defense: Modern Variation",
+     "eco": "B04",
+     "pgn": "1. e4 Nf6 2. e5 Nd5 3. d4 d6 4. Nf3"
+    }
+   ]
+  },
+  {
+   "name": "Petrov's Defense",
+   "side": "Black",
+   "level": "Intermediate",
+   "idea": "Black answers the attack on e5 by attacking e4. Symmetrical and very reliable.",
+   "lines": [
+    {
+     "n": "Petrov's Defense",
+     "eco": "C42",
+     "pgn": "1. e4 e5 2. Nf3 Nf6"
+    },
+    {
+     "n": "Petrov's Defense: Classical Attack",
+     "eco": "C42",
+     "pgn": "1. e4 e5 2. Nf3 Nf6 3. Nxe5 d6 4. Nf3 Nxe4 5. d4"
+    },
+    {
+     "n": "Petrov's Defense: Modern Attack",
+     "eco": "C43",
+     "pgn": "1. e4 e5 2. Nf3 Nf6 3. d4"
+    }
+   ]
+  },
+  {
+   "name": "Philidor Defense",
+   "side": "Black",
+   "level": "Beginner",
+   "idea": "Black holds e5 with ...d6: a small, safe centre, with less room for the dark-squared bishop.",
+   "lines": [
+    {
+     "n": "Philidor Defense",
+     "eco": "C41",
+     "pgn": "1. e4 e5 2. Nf3 d6"
+    }
+   ]
+  },
+  {
+   "name": "Scotch Game",
+   "side": "White",
+   "level": "Beginner",
+   "idea": "White opens the centre on move three for quick, free piece play.",
+   "lines": [
+    {
+     "n": "Scotch Game",
+     "eco": "C44",
+     "pgn": "1. e4 e5 2. Nf3 Nc6 3. d4"
+    },
+    {
+     "n": "Scotch Game: Classical Variation",
+     "eco": "C45",
+     "pgn": "1. e4 e5 2. Nf3 Nc6 3. d4 exd4 4. Nxd4 Bc5"
+    },
+    {
+     "n": "Scotch Game: Mieses Variation",
+     "eco": "C45",
+     "pgn": "1. e4 e5 2. Nf3 Nc6 3. d4 exd4 4. Nxd4 Nf6 5. Nxc6 bxc6 6. e5"
+    }
+   ]
+  },
+  {
+   "name": "Vienna Game",
+   "side": "White",
+   "level": "Intermediate",
+   "idea": "The queen's knight comes out first, keeping f4 available for a delayed King's Gambit.",
+   "lines": [
+    {
+     "n": "Vienna Game",
+     "eco": "C25",
+     "pgn": "1. e4 e5 2. Nc3"
+    },
+    {
+     "n": "Vienna Game: Vienna Gambit",
+     "eco": "C29",
+     "pgn": "1. e4 e5 2. Nc3 Nf6 3. f4"
+    }
+   ]
+  },
+  {
+   "name": "King's Gambit",
+   "side": "White",
+   "level": "Intermediate",
+   "idea": "White offers the f-pawn to get the centre and an open f-file for a fast attack.",
+   "lines": [
+    {
+     "n": "King's Gambit",
+     "eco": "C30",
+     "pgn": "1. e4 e5 2. f4"
+    }
+   ]
+  },
+  {
+   "name": "Four Knights Game",
+   "side": "White",
+   "level": "Beginner",
+   "idea": "Both sides bring both knights out. Calm development with chances to trade.",
+   "lines": [
+    {
+     "n": "Four Knights Game",
+     "eco": "C47",
+     "pgn": "1. e4 e5 2. Nf3 Nc6 3. Nc3 Nf6"
+    },
+    {
+     "n": "Four Knights Game: Spanish Variation",
+     "eco": "C48",
+     "pgn": "1. e4 e5 2. Nf3 Nc6 3. Nc3 Nf6 4. Bb5"
+    },
+    {
+     "n": "Four Knights Game: Scotch Variation",
+     "eco": "C47",
+     "pgn": "1. e4 e5 2. Nf3 Nc6 3. Nc3 Nf6 4. d4"
+    }
+   ]
+  },
+  {
+   "name": "Queen's Gambit",
+   "side": "White",
+   "level": "Beginner",
+   "idea": "White offers the c-pawn to pull Black's d-pawn away from the centre. The pawn is not really given up: White can win it back.",
+   "lines": [
+    {
+     "n": "Queen's Gambit",
+     "eco": "D06",
+     "pgn": "1. d4 d5 2. c4"
+    }
+   ]
+  },
+  {
+   "name": "Queen's Gambit Declined",
+   "side": "Black",
+   "level": "Intermediate",
+   "idea": "Black keeps the d5 strongpoint with ...e6. Solid; the work is in freeing the light-squared bishop.",
+   "lines": [
+    {
+     "n": "Queen's Gambit Declined",
+     "eco": "D30",
+     "pgn": "1. d4 d5 2. c4 e6"
+    },
+    {
+     "n": "Queen's Gambit Declined: Exchange Variation",
+     "eco": "D35",
+     "pgn": "1. d4 Nf6 2. c4 e6 3. Nc3 d5 4. cxd5"
+    },
+    {
+     "n": "Queen's Gambit Declined: Ragozin Defense",
+     "eco": "D38",
+     "pgn": "1. d4 Nf6 2. c4 e6 3. Nf3 d5 4. Nc3 Bb4"
+    }
+   ]
+  },
+  {
+   "name": "Queen's Gambit Accepted",
+   "side": "Black",
+   "level": "Intermediate",
+   "idea": "Black takes on c4 and gives the pawn back at a good moment in return for free piece play.",
+   "lines": [
+    {
+     "n": "Queen's Gambit Accepted",
+     "eco": "D20",
+     "pgn": "1. d4 d5 2. c4 dxc4"
+    }
+   ]
+  },
+  {
+   "name": "Slav Defense",
+   "side": "Black",
+   "level": "Intermediate",
+   "idea": "Black supports d5 with ...c6 and keeps the light-squared bishop free.",
+   "lines": [
+    {
+     "n": "Slav Defense",
+     "eco": "D10",
+     "pgn": "1. d4 d5 2. c4 c6"
+    },
+    {
+     "n": "Slav Defense: Exchange Variation",
+     "eco": "D10",
+     "pgn": "1. d4 d5 2. c4 c6 3. cxd5"
+    },
+    {
+     "n": "Slav Defense: Czech Variation",
+     "eco": "D17",
+     "pgn": "1. d4 d5 2. c4 c6 3. Nf3 Nf6 4. Nc3 dxc4 5. a4 Bf5"
+    }
+   ]
+  },
+  {
+   "name": "Semi-Slav Defense",
+   "side": "Black",
+   "level": "Expert",
+   "idea": "...c6 and ...e6 together: a compact position that can explode into very sharp lines.",
+   "lines": [
+    {
+     "n": "Semi-Slav Defense",
+     "eco": "D43",
+     "pgn": "1. d4 d5 2. c4 c6 3. Nf3 Nf6 4. Nc3 e6"
+    },
+    {
+     "n": "Semi-Slav Defense: Meran Variation",
+     "eco": "D47",
+     "pgn": "1. d4 d5 2. c4 c6 3. Nc3 Nf6 4. e3 e6 5. Nf3 Nbd7 6. Bd3 dxc4 7. Bxc4 b5"
+    }
+   ]
+  },
+  {
+   "name": "Nimzo-Indian Defense",
+   "side": "Black",
+   "level": "Advanced",
+   "idea": "The bishop pins the c3 knight to fight for e4, often giving up the bishop pair to damage White's pawns.",
+   "lines": [
+    {
+     "n": "Nimzo-Indian Defense",
+     "eco": "E20",
+     "pgn": "1. d4 Nf6 2. c4 e6 3. Nc3 Bb4"
+    },
+    {
+     "n": "Nimzo-Indian Defense: Classical Variation",
+     "eco": "E32",
+     "pgn": "1. d4 Nf6 2. c4 e6 3. Nc3 Bb4 4. Qc2"
+    },
+    {
+     "n": "Nimzo-Indian Defense: Sämisch Variation",
+     "eco": "E24",
+     "pgn": "1. d4 Nf6 2. c4 e6 3. Nc3 Bb4 4. a3"
+    },
+    {
+     "n": "Nimzo-Indian Defense: Leningrad Variation",
+     "eco": "E30",
+     "pgn": "1. d4 Nf6 2. c4 e6 3. Nc3 Bb4 4. Bg5"
+    }
+   ]
+  },
+  {
+   "name": "Queen's Indian Defense",
+   "side": "Black",
+   "level": "Advanced",
+   "idea": "Black controls e4 from the flank with the bishop on b7.",
+   "lines": [
+    {
+     "n": "Queen's Indian Defense",
+     "eco": "E12",
+     "pgn": "1. d4 Nf6 2. c4 e6 3. Nf3 b6"
+    }
+   ]
+  },
+  {
+   "name": "Bogo-Indian Defense",
+   "side": "Black",
+   "level": "Advanced",
+   "idea": "A check on b4 to develop and simplify, a quieter relative of the Nimzo-Indian.",
+   "lines": [
+    {
+     "n": "Bogo-Indian Defense",
+     "eco": "E11",
+     "pgn": "1. d4 Nf6 2. c4 e6 3. Nf3 Bb4+"
+    }
+   ]
+  },
+  {
+   "name": "King's Indian Defense",
+   "side": "Black",
+   "level": "Advanced",
+   "idea": "Black lets White build a big centre, then hits back with ...e5 or ...c5, often with a kingside attack.",
+   "lines": [
+    {
+     "n": "King's Indian Defense",
+     "eco": "E61",
+     "pgn": "1. d4 Nf6 2. c4 g6 3. Nc3"
+    },
+    {
+     "n": "King's Indian Defense: Orthodox Variation",
+     "eco": "E91",
+     "pgn": "1. d4 Nf6 2. c4 g6 3. Nc3 Bg7 4. e4 d6 5. Nf3 O-O 6. Be2"
+    },
+    {
+     "n": "King's Indian Defense: Sämisch Variation",
+     "eco": "E80",
+     "pgn": "1. d4 Nf6 2. c4 g6 3. Nc3 Bg7 4. e4 d6 5. f3"
+    },
+    {
+     "n": "King's Indian Defense: Fianchetto Variation",
+     "eco": "E60",
+     "pgn": "1. d4 Nf6 2. c4 g6 3. Nf3 Bg7 4. g3"
+    },
+    {
+     "n": "King's Indian Defense: Four Pawns Attack",
+     "eco": "E76",
+     "pgn": "1. d4 Nf6 2. c4 g6 3. Nc3 Bg7 4. e4 d6 5. f4"
+    },
+    {
+     "n": "King's Indian Defense: Petrosian Variation",
+     "eco": "E92",
+     "pgn": "1. d4 Nf6 2. c4 g6 3. Nc3 Bg7 4. e4 d6 5. Nf3 O-O 6. Be2 e5 7. d5"
+    }
+   ]
+  },
+  {
+   "name": "Grünfeld Defense",
+   "side": "Black",
+   "level": "Expert",
+   "idea": "Black allows a white pawn centre on purpose and then pounds it with pieces and ...c5.",
+   "lines": [
+    {
+     "n": "Grünfeld Defense",
+     "eco": "D80",
+     "pgn": "1. d4 Nf6 2. c4 g6 3. Nc3 d5"
+    },
+    {
+     "n": "Grünfeld Defense: Exchange Variation",
+     "eco": "D85",
+     "pgn": "1. d4 Nf6 2. c4 g6 3. Nc3 d5 4. cxd5 Nxd5"
+    },
+    {
+     "n": "Grünfeld Defense: Russian Variation",
+     "eco": "D96",
+     "pgn": "1. d4 Nf6 2. c4 g6 3. Nc3 d5 4. Nf3 Bg7 5. Qb3"
+    }
+   ]
+  },
+  {
+   "name": "Benoni Defense",
+   "side": "Black",
+   "level": "Advanced",
+   "idea": "Black accepts less space for a queenside pawn majority and active pieces.",
+   "lines": [
+    {
+     "n": "Benoni Defense",
+     "eco": "A56",
+     "pgn": "1. d4 Nf6 2. c4 c5"
+    },
+    {
+     "n": "Benoni Defense: Modern Variation",
+     "eco": "A60",
+     "pgn": "1. d4 Nf6 2. c4 c5 3. d5 e6"
+    }
+   ]
+  },
+  {
+   "name": "Benko Gambit",
+   "side": "Black",
+   "level": "Advanced",
+   "idea": "A queenside pawn for lasting pressure along the a- and b-files.",
+   "lines": [
+    {
+     "n": "Benko Gambit",
+     "eco": "A57",
+     "pgn": "1. d4 Nf6 2. c4 c5 3. d5 b5"
+    }
+   ]
+  },
+  {
+   "name": "Dutch Defense",
+   "side": "Black",
+   "level": "Advanced",
+   "idea": "...f5 fights for e4 and aims at a kingside attack, loosening Black's own king.",
+   "lines": [
+    {
+     "n": "Dutch Defense",
+     "eco": "A80",
+     "pgn": "1. d4 f5"
+    },
+    {
+     "n": "Dutch Defense: Leningrad Variation",
+     "eco": "A86",
+     "pgn": "1. d4 f5 2. c4 Nf6 3. g3 g6"
+    },
+    {
+     "n": "Dutch Defense: Classical Variation",
+     "eco": "A84",
+     "pgn": "1. d4 f5 2. c4 e6"
+    },
+    {
+     "n": "Dutch Defense: Stonewall Variation",
+     "eco": "A92",
+     "pgn": "1. d4 f5 2. c4 Nf6 3. g3 e6 4. Bg2 Be7 5. Nf3 O-O 6. O-O d5"
+    }
+   ]
+  },
+  {
+   "name": "London System",
+   "side": "White",
+   "level": "Beginner",
+   "idea": "The same solid setup against almost anything: bishop to f4, pawns on d4, e3 and c3.",
+   "lines": [
+    {
+     "n": "London System",
+     "eco": "A48",
+     "pgn": "1. d4 Nf6 2. Nf3 g6 3. Bf4"
+    },
+    {
+     "n": "Queen's Pawn Game: London System",
+     "eco": "D02",
+     "pgn": "1. d4 d5 2. Nf3 Nf6 3. Bf4"
+    },
+    {
+     "n": "Queen's Pawn Game: Accelerated London System",
+     "eco": "D00",
+     "pgn": "1. d4 d5 2. Bf4"
+    }
+   ]
+  },
+  {
+   "name": "Catalan Opening",
+   "side": "White",
+   "level": "Expert",
+   "idea": "A Queen's Gambit with a fianchettoed bishop that presses down the long diagonal.",
+   "lines": [
+    {
+     "n": "Catalan Opening",
+     "eco": "E00",
+     "pgn": "1. d4 Nf6 2. c4 e6 3. g3"
+    }
+   ]
+  },
+  {
+   "name": "Trompowsky Attack",
+   "side": "White",
+   "level": "Intermediate",
+   "idea": "An early bishop to g5 takes the game out of the main Indian lines.",
+   "lines": [
+    {
+     "n": "Trompowsky Attack",
+     "eco": "A45",
+     "pgn": "1. d4 Nf6 2. Bg5"
+    }
+   ]
+  },
+  {
+   "name": "English Opening",
+   "side": "White",
+   "level": "Intermediate",
+   "idea": "White controls d5 from the side with c4 and often transposes into other openings.",
+   "lines": [
+    {
+     "n": "English Opening",
+     "eco": "A10",
+     "pgn": "1. c4"
+    },
+    {
+     "n": "English Opening: Symmetrical Variation",
+     "eco": "A30",
+     "pgn": "1. c4 c5"
+    },
+    {
+     "n": "English Opening: King's English Variation",
+     "eco": "A20",
+     "pgn": "1. c4 e5"
+    },
+    {
+     "n": "English Opening: Anglo-Indian Defense",
+     "eco": "A15",
+     "pgn": "1. c4 Nf6"
+    }
+   ]
+  },
+  {
+   "name": "Réti Opening",
+   "side": "White",
+   "level": "Advanced",
+   "idea": "Knight first and pawns later: White watches the centre before committing.",
+   "lines": [
+    {
+     "n": "Réti Opening",
+     "eco": "A09",
+     "pgn": "1. Nf3 d5 2. c4"
+    }
+   ]
+  },
+  {
+   "name": "Bird Opening",
+   "side": "White",
+   "level": "Advanced",
+   "idea": "1.f4: a Dutch Defence with an extra move.",
+   "lines": [
+    {
+     "n": "Bird Opening",
+     "eco": "A02",
+     "pgn": "1. f4"
+    }
+   ]
+  }
+ ]
+}

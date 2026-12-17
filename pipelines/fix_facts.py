@@ -364,7 +364,7 @@ def clean(world, items):
         # the source sometimes lists one player twice: same name, birth year and height, one of them a stub with almost no points
         by = {}
         for x in items:
-            if x.get("kind") == "bplayer" and x.get("born") and x.get("h"): by.setdefault((norm(x["n"]), x["born"], x["h"]), []).append(x)
+            if x.get("kind") == "bplayer" and x.get("born"): by.setdefault((norm(x["n"]), x["born"]), []).append(x)
         drop = set()
         for group in by.values():
             if len(group) < 2: continue
@@ -372,6 +372,17 @@ def clean(world, items):
             for x in group:
                 if x is not main and (x.get("pts") or 0) < 20:
                     main["hist"] = list(dict.fromkeys((main.get("hist") or []) + (x.get("hist") or []))); drop.add(x["id"]); gone["duplicate profile"] += 1
+        return [x for x in items if x.get("id") not in drop], gone
+    if world == "anime":
+        # the same character under two spellings ("Maki Zenin", "Maki Zen'in"): keep the one with a picture, then the better known
+        best, drop = {}, set()
+        for x in items:
+            if x.get("kind") != "character": continue
+            key = (re.sub(r"[^a-z0-9]", "", x["n"].lower()), x.get("anime"))
+            other = best.get(key)
+            if not other: best[key] = x; continue
+            keep, lose = sorted((other, x), key=lambda y: (bool(y.get("img")), y.get("fame") or 0), reverse=True)
+            best[key] = keep; drop.add(lose["id"]); gone["duplicate profile"] += 1
         return [x for x in items if x.get("id") not in drop], gone
     return items, gone
 

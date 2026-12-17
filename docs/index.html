@@ -1447,6 +1447,54 @@ body:has(.cpwrap) #mascot{display:none}   /* nothing floats over a chess board *
 .ecafter{justify-content:center;gap:8px;margin-top:8px}
 @media (max-width:520px){.eccard{padding:9px;gap:5px}.eccard .ecreview{font-size:15px;padding:8px}.ecnote{display:none}}
 
+.opb{display:grid;grid-template-columns:repeat(8,1fr);grid-template-rows:repeat(8,1fr);aspect-ratio:1;width:100%;max-width:440px;margin:0 auto;border-radius:12px;overflow:hidden;user-select:none}
+.opb i{position:relative;display:block;min-width:0;min-height:0;font-style:normal}
+.opb i.l{background:#f0d9b5}.opb i.d{background:#b58863}
+.opb i.last{box-shadow:inset 0 0 0 100px rgba(255,214,10,.4)}
+.opb i.sel{outline:3px solid #19a463;outline-offset:-3px}
+.opb i[data-opsq]{cursor:pointer}
+.opb i.tgt::after{content:"";position:absolute;inset:36%;border-radius:50%;background:rgba(0,0,0,.3)}
+.opb .pcz{position:absolute;inset:3%;width:auto;height:auto;display:block;background-size:contain;background-repeat:no-repeat;background-position:center}
+.opb .co{position:absolute;font:700 10px/1 var(--mono,monospace);color:#5a3d22;opacity:.85}.opb .co.r{top:2px;left:2px}.opb .co.f{right:2px;bottom:2px}
+.opb.mini{max-width:none;border-radius:8px}
+.opwrap .opmodes,.cxwrap .opmodes,.orwrap .opmodes,.opmodes{flex-wrap:wrap;gap:8px;margin:12px 0;align-items:center}
+.opgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px;margin:14px 0}
+.opcard{display:flex;flex-direction:column;gap:6px;text-align:left;padding:10px;border-radius:14px;border:1px solid var(--line);background:var(--card2,rgba(127,127,127,.08));color:inherit;cursor:pointer;min-width:0}
+.opcard b{font-family:var(--display);font-size:18px;line-height:1.1}.opcard span{font-size:12px;opacity:.75}
+.opcard:hover{transform:translateY(-3px);transition:transform .15s}
+.opcols{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:22px;align-items:start}
+@media (max-width:760px){.opcols{grid-template-columns:1fr}}
+.opname{min-height:44px;margin-bottom:6px}.opname b{font-family:var(--display);font-size:20px}
+.opctl{display:flex;justify-content:center;gap:6px;margin:10px 0;flex-wrap:wrap}
+.opctl button{min-width:46px;height:40px;border-radius:10px;border:1px solid var(--line);background:transparent;color:inherit;font-size:16px;cursor:pointer}
+.opmoves{display:flex;flex-wrap:wrap;gap:4px 6px;align-items:center;font-family:var(--mono,monospace);font-size:14px;margin-top:8px}
+.opmoves small{opacity:.6}.opmv{border:0;background:transparent;color:inherit;font:inherit;padding:3px 6px;border-radius:6px;cursor:pointer}.opmv.on{background:#19a463;color:#fff}
+#opGuess{width:100%;max-width:420px;padding:12px;border-radius:10px;border:1px solid var(--line);background:transparent;color:inherit;font-size:16px}
+.cxgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:12px 0}
+.cxt{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;min-height:96px;padding:6px 4px;border-radius:12px;border:2px solid var(--line);background:var(--card2,rgba(127,127,127,.08));color:inherit;cursor:pointer;min-width:0}
+.cxt img{width:52px;height:52px;border-radius:50%;object-fit:cover;object-position:50% 20%}.cxt img.contain{object-fit:contain;border-radius:6px}
+.cxt span{font-weight:700;font-size:13px;line-height:1.15;text-align:center;overflow-wrap:anywhere}
+.cxt.on{border-color:#ffd60a;background:rgba(255,214,10,.2)}
+.cxdone{border-radius:12px;padding:10px 14px;margin:8px 0;color:#141414;display:flex;flex-direction:column;text-align:center}
+.cxdone b{font-family:var(--display);font-size:19px}.cxdone span{font-size:13px}
+.cxdone.c0{background:#ffd966}.cxdone.c1{background:#9fdc8f}.cxdone.c2{background:#97c3f2}.cxdone.c3{background:#d3aef0}.cxdone.lost{opacity:.65}
+.cxbar{justify-content:space-between}.cxlives{font-size:20px;letter-spacing:3px;color:#ffd60a}
+.orgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin:14px 0}
+.orc{position:relative;display:flex;flex-direction:column;align-items:center;gap:6px;padding:12px 8px;border-radius:14px;border:2px solid var(--line);background:var(--card2,rgba(127,127,127,.08));color:inherit;cursor:pointer;min-width:0}
+.orc img{width:100%;height:110px;object-fit:cover;object-position:50% 20%;border-radius:9px}.orc img.contain{object-fit:contain}
+.orc b{font-size:14px;text-align:center;line-height:1.2;overflow-wrap:anywhere}.orc small{font-size:12px;opacity:.8;text-align:center}
+.orc em{position:absolute;top:-8px;left:-8px;width:30px;height:30px;border-radius:50%;background:#ffd60a;color:#141414;font:800 17px/30px var(--display);font-style:normal}
+.orc.on{border-color:#ffd60a}.orc.ok{border-color:#2bb673;background:rgba(43,182,115,.18)}.orc.no{border-color:#e5484d;background:rgba(229,72,77,.16)}.orc:disabled{cursor:default;color:inherit;opacity:1}
+
+.opchoices{display:grid;gap:10px;margin:12px 0}
+.opans{font:inherit;font-weight:600;text-align:left;padding:14px 16px;border-radius:12px;border:2px solid rgba(128,128,128,.35);background:transparent;color:inherit;cursor:pointer}
+.opans:hover:not(:disabled){border-color:currentColor}
+.opans:disabled{cursor:default}
+.opans.right{border-color:#2fa862;background:rgba(47,168,98,.22)}
+.opans.wrong{border-color:#d9534f;background:rgba(217,83,79,.18);opacity:.65}
+.opbuzz{display:block;width:100%;margin:14px 0;padding:30px;border:0;border-radius:18px;background:#e5484d;color:#fff;font:inherit;font-size:34px;font-weight:800;letter-spacing:.08em;cursor:pointer;box-shadow:0 7px 0 #9e2a2e}
+.opbuzz:active{transform:translateY(5px);box-shadow:0 2px 0 #9e2a2e}
+
 </style>
 </head>
 <body>
@@ -1529,7 +1577,7 @@ const $ = (s, r = document) => r.querySelector(s);
 const REDUCED = (() => { let own = ""; try { own = localStorage.getItem("gp_motion"); } catch (e) { /* blocked */ } if (own === "reduced") document.documentElement.setAttribute("data-motion", "reduced"); return own === "reduced" || !!(window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches); })();
 
 </script>
-<script src="data.41ab2df288.js"></script>
+<script src="data.36174a7392.js"></script>
 <script>
 if (!window.PACKS) document.body.innerHTML = '<p style="padding:24px;font:16px system-ui">The game data did not load. Check your connection and <a href="">reload</a>.</p>';
 </script>
@@ -3058,10 +3106,27 @@ function inLevel(x, w) {
   // each level is its own band, so a name belongs to one level only (ties in fame land in the easier one)
   return d === "easy" ? f >= c.easy : d === "medium" ? f >= c.medium && f < c.easy : d === "hard" ? f >= c.hard && f < c.medium : f < c.hard && f >= c.floor;
 }
+/* K-pop levels are rank bands inside each kind (idols, groups, songs): many idols tie on the same popularity figure, so fixed cut-offs
+   would leave levels empty. Ties are broken by how well known the idol's group is. Each name belongs to exactly one band. */
+const KBANDS = { easy: [0, 0.2], medium: [0.2, 0.45], hard: [0.45, 0.72], elite: [0.72, 1] };
+let kRanked = null;
+function kRank() {
+  if (kRanked) return kRanked; kRanked = new Map();
+  const gf = {}; items("kpop", (x) => x.kind === "group").forEach((g) => { gf[g.n] = g.fame || 0; });
+  const score = (x) => (x.fame || 0) * 1000 + Math.max(0, ...(x.groups || (x.by ? [x.by] : [])).map((n) => gf[n] || 0));
+  const kinds = {}; items("kpop").forEach((x) => (kinds[x.kind] = kinds[x.kind] || []).push(x));
+  Object.values(kinds).forEach((l) => l.sort((a, b) => score(b) - score(a) || a.n.localeCompare(b.n)).forEach((x, i) => kRanked.set(x.id, i / l.length)));
+  return kRanked;
+}
+function kBand(list, k) { const [a, b] = KBANDS[k] || [0, 1], r = kRank(); return list.filter((x) => { const q = r.get(x.id); return q === undefined ? true : q >= a && q < b; }); }
 function byFame(list) {
   if (!list.length) return list;
   if (list[0].kind === "club") clubFame();
-  if (S.world === "kpop" || (list[0] && items("kpop").includes(list[0]))) return list;   // K-pop: the whole eligible database, weighted by Pick (see social.js); difficulty metadata stays for later
+  if (S.world === "kpop" || (list[0] && items("kpop").includes(list[0]))) {   // K-pop: Mixed is the whole database (weighted by Pick, social.js); a chosen level keeps only that band
+    /* survival climbs the levels by itself */
+    const k = Q.s && Q.s.surv ? S.diff : kLevel(); if (k === "all") return list;
+    const r = kBand(list, k); return r.length >= 8 ? r : list;
+  }
   const w = S.world && items(S.world).includes(list[0]) ? S.world : WORLD_IDS.find((x) => items(x).includes(list[0])), s2 = list.slice().sort((a, b) => (b.fame || 0) - (a.fame || 0));
   // where the data ranks everything the same (the 30 NBA teams), a level changes the clock and the clues, not the list
   if (s2[0].kind !== "trivia") { const c = fameCuts(w, s2[0].kind, ""); if (c.easy === c.floor) return s2; }
@@ -3070,6 +3135,8 @@ function byFame(list) {
   if (r.length < 4) r = s2.slice(0, Math.max(4, Math.ceil(s2.length * ({ easy: 0.15, medium: 0.4, hard: 0.75, elite: 1 })[S.diff])));   // a very short list: its own best known
   return r;
 }
+/* K-pop's own level choice; "all" (Mixed) is the default */
+function kLevel() { try { const v = localStorage.getItem("gp_kdiff"); return v && DIFFNOTE[v] ? v : "all"; } catch (e) { return "all"; } }
 const startClues = () => (S.diff === "easy" ? 2 : 1);
 const answerTime = () => ({ easy: 15, medium: 12, hard: 10, elite: 8 })[S.diff];
 const rouTurn = (solo) => (solo ? { easy: 75, medium: 60, hard: 50, elite: 40 } : { easy: 16, medium: 12, hard: 9, elite: 7 })[S.diff];
@@ -3574,11 +3641,12 @@ const Aud = {
   stop() { this.pause(); if (this.a) { this.a.src = ""; this.a = null; } if (this.b) { this.b.src = ""; this.b = null; } },
 };
 const gamesBar = (title) => `<div class="row" style="margin-bottom:12px"><button class="btn ghost" id="gamesBack" type="button">← Back</button><h2 style="font-size:24px">${title}</h2></div>`;
-const diffBar = () => S.world === "kpop" || S.game === "thard" ? "" : `<div class="label" style="margin-top:14px">Difficulty</div><div class="diffbar" role="group" aria-label="Difficulty">${DIFFS.map(([k]) => [k, diffName(k)]).map(([k, n]) => `<button type="button" class="chip" data-diff="${k}" aria-pressed="${S.diff === k}">${n}</button>`).join("")}</div><div class="fine" id="diffNote" style="margin-top:6px">${DIFFNOTE[S.diff]}</div>${S.world === "general" ? `<div class="fine">Trivia is rated in three levels by its source, so Elite uses the Hard questions with the Elite clock.</div>` : ""}`;
+const kDiffBar = () => `<div class="label" style="margin-top:14px">Difficulty</div><div class="diffbar" role="group" aria-label="Difficulty">${[["all", "Mixed"], ...DIFFS.map(([k]) => [k, diffName(k)])].map(([k, n]) => `<button type="button" class="chip" data-kdiff="${k}" aria-pressed="${kLevel() === k}">${n}</button>`).join("")}</div><div class="fine" style="margin-top:6px">Mixed draws from everything. A level keeps that band of popularity, measured separately for groups, idols and songs, with its own clock and score multiplier.</div>`;
+const diffBar = () => S.world === "kpop" ? kDiffBar() : S.game === "thard" ? "" : `<div class="label" style="margin-top:14px">Difficulty</div><div class="diffbar" role="group" aria-label="Difficulty">${DIFFS.map(([k]) => [k, diffName(k)]).map(([k, n]) => `<button type="button" class="chip" data-diff="${k}" aria-pressed="${S.diff === k}">${n}</button>`).join("")}</div><div class="fine" id="diffNote" style="margin-top:6px">${DIFFNOTE[S.diff]}</div>${S.world === "general" ? `<div class="fine">Trivia is rated in three levels by its source, so Elite uses the Hard questions with the Elite clock.</div>` : ""}`;
 const modeIntro = (title, blurb, opts, noDiff) => `<div class="card">${gamesBar(title)}<p class="sub">${blurb}</p>${noDiff ? "" : diffBar()}<div class="label" style="margin-top:16px">Players and devices</div><div class="modes">${opts.map((o) => `<button class="mode" data-mode="${o.id}" type="button"><b>${o.t}</b><span>${o.d}</span></button>`).join("")}</div><div id="roomBox"></div></div>`;
 const NAMES = () => { try { const n = JSON.parse(sessionStorage.getItem("gp_names") || "null"); return n && n.length === 2 ? n : ["Player 1", "Player 2"]; } catch (e) { return ["Player 1", "Player 2"]; } };
 function openGame(id) {
-  S.game = id; Fin.s = null; Ic.s = null; if (S.world === "kpop") S.diff = "medium"; else { try { S.diff = localStorage.getItem("gp_diff") || "medium"; } catch (e) { /* blocked */ } } const g = gameOf(S.world, id); stopQuiz(); Net.close(); if (typeof Watch !== "undefined") Watch.stop(); Q.s = null; H.s = null; document.body.classList.remove("ingame");
+  S.game = id; Fin.s = null; Ic.s = null; if (S.world === "kpop") S.diff = kLevel() === "all" ? "medium" : kLevel(); else { try { S.diff = localStorage.getItem("gp_diff") || "medium"; } catch (e) { /* blocked */ } } const g = gameOf(S.world, id); stopQuiz(); Net.close(); if (typeof Watch !== "undefined") Watch.stop(); Q.s = null; H.s = null; document.body.classList.remove("ingame");
   const how = { play: "Solo, you choose who sits across the board.", photo: /third/.test(g.tag) ? "" : "Hints arrive at one third and two thirds of the time.", clue: "Clues start hard and get easier.", blur: "The picture starts blurred and sharpens every few seconds.", scramble: "The letters of every word are shuffled. Hints arrive slowly.", hol: "Two picks, one question. Tap the right side.", all: "Type names in any order. Initials cost 30 points, a wrong name 20.", finish: "Fewer places of slack on the harder levels.", iconic: "", ttt: "Tap a square and name someone who fits its row and column. A wrong or repeated name loses your turn.", roulette: "Name as many as you can. In a duel, take turns: blank, repeat or run out of time and you lose the round.", audio: "A real song plays in short slices: 3 seconds, then 5 more, then the rest." }[g.kind];
   if (g.kind === "iconic") { document.body.classList.add("ingame"); Snd.mode("game"); addPlay(S.world); return Ic.menu(); }
   if (g.kind === "finish") { $("#room").innerHTML = modeIntro(esc(g.name), `${esc(g.tag)} ${how}`, [{ id: "solo", t: "Solo streak", d: "Keep going while you stay within a few places. The first bigger miss ends the run." }, { id: "duo", t: "Two players, one device", d: "Five rounds. Each slides in turn; the closest scores most." }]); $("#room .modes").insertAdjacentHTML("afterend", duoNamesHTML()); Snd.mode("game"); return; }
@@ -3635,13 +3703,30 @@ function addPlay(w) { const p = prof(); const W = p.worlds[w] || (p.worlds[w] = 
 function newQuiz(w, game, mode, mix) { Q.hold = false; clearTimeout(Q.auto); Q.s = { w, game, mode, round: 0, rounds: mix ? mix.length : mode === "solo" ? 10 : 5, scores: mode === "solo" ? [0] : [0, 0], streak: 0, phase: "run", mix: mix || null, wins: [0, 0], used: new Set() }; if (Q.next) { Object.assign(Q.s, Q.next); Q.next = null; } nextRound(); }
 function curDef() { const s = Q.s; return s.mix ? gameOf(s.mix[s.round - 1].w, s.mix[s.round - 1].g) : gameOf(s.w, s.game); }
 function curWorld() { const s = Q.s; return s.mix ? s.mix[s.round - 1].w : s.w; }
+/* what this browser was asked recently, per category, so new games bring new questions (K-pop has its own cooldown in social.js) */
+const seenGet = (w) => { try { const a = JSON.parse(localStorage.getItem("gp_seen_" + w) || "[]"); return Array.isArray(a) ? a : []; } catch (e) { return []; } };
+function seenAdd(w, id) { try { const a = seenGet(w).filter((x) => x !== id); a.push(id); localStorage.setItem("gp_seen_" + w, JSON.stringify(a.slice(-500))); } catch (e) { /* storage blocked */ } }
+/* How fast points fall depends on what the game asks of you.
+   [seconds at full points, how much slower than normal the clues arrive and the points fall] */
+function pace(d) {
+  const id = d.id, k = d.kind;
+  if (["quiz", "thard"].includes(id)) return [6, 1.6];                                    // a whole question to read first
+  if (k === "scramble") return [5, 1.5];                                                   // letters have to be worked out
+  if (["capital", "origin", "whose", "from", "albumname"].includes(id)) return [2, 0.85]; // one short prompt: you know it or you don't
+  if (k === "clue") return [4, 1.3];                                                       // clues take reading
+  if (["missing", "odd", "album", "where", "faces", "unit", "leader", "maknae"].includes(id)) return [3, 1.15]; // a picture you have to reason about
+  if (k === "audio") return [3, 1];                                                        // listen before the fall starts
+  if (k === "blur") return [2, 1];                                                         // nothing to see in the first moment
+  if (k === "photo") return [1, 0.75];                                                     // a face, place or badge: recognised at a glance
+  return [0, 1];
+}
 function nextRound() {
   const s = Q.s; s.round++; if (s.surv) S.diff = DIFFS[Math.min(3, Math.floor((s.round - 1) / 3))][0]; const d = curDef(), pool = byFame(d.pool()); let r;
   const kp = curWorld() === "kpop" && !s.daily && !s.redo; s.pk = s.pk || Pick.ctx();
   const fresh = (x) => !s.used.has(x.id) && (d.kind !== "scramble" || qnorm(x.n).length >= 4);
   const pickR = s.daily ? (k) => pool[Math.floor(seeded(`${s.daily}:${s.round}:${k}`) * pool.length)] : () => rnd(pool);
-  if (kp) { const cand = pool.filter(fresh); r = Pick.choose(cand.length ? cand : pool, s.pk); } else for (let k = 0; k < 60; k++) { r = pickR(k); if (fresh(r)) break; }
-  if (kp) Pick.record(r, s.pk);
+  if (kp) { const cand = pool.filter(fresh); r = Pick.choose(cand.length ? cand : pool, s.pk); } else { const seen = s.daily ? null : new Set(seenGet(curWorld())), unseen = seen ? pool.filter((x) => fresh(x) && !seen.has(x.id)) : []; if (unseen.length >= 8) r = rnd(unseen); else for (let k = 0; k < 60; k++) { r = pickR(k); if (fresh(r)) break; } }
+  if (kp) Pick.record(r, s.pk); else if (r && !s.daily) seenAdd(curWorld(), r.id);
   if (s.fixed) r = items(s.w).find((x) => x.id === s.fixed[s.round - 1]) || r;   // a challenge replays the challenger's exact rounds
   if (s.redo) r = d.pool().find((x) => x.id === s.redo[s.round - 1]) || r;
   if (Q.first && s.round === 1) { r = d.pool().find((x) => x.id === Q.first) || r; Q.first = null; }   // "play this one" from search
@@ -3650,11 +3735,11 @@ function nextRound() {
   /* a hint must never contain the answer (Tottenham Hotspur Stadium for Tottenham, "Albanian lek" for Albania): drop it, unless the clue IS the prompt */
   if (!["capital", "whose", "albumname", "where", "from", "quiz"].includes(d.id) && d.kind !== "scramble" && d.kind !== "audio") { const an = qnorm(nameOfAnswer(d, r)); if (an.length >= 5) { const stem = an.slice(0, Math.max(5, an.length - 2)), keep = s.clues.filter((c, i) => i === 0 || !qnorm(String(c[1])).includes(stem) || /^(Initials|Starts with)$/.test(c[0])); if (keep.length >= 2) s.clues = keep; } }
   s.elapsed = 0; s.paused = false; s.buzzed = null; s.locked = [false, false]; s.phase = "run"; s.result = null; s.hn = 0;
-  Aud.load(d.kind === "audio" ? r.pv : null, r.pv2); s.cs = (d.kind === "audio" ? 7 : d.kind === "blur" ? 3.2 : d.kind === "scramble" ? 7 : d.kind === "photo" ? 8 : 6) * clueSpeed(); s.total = d.kind === "photo" ? 3 * s.cs : s.clues.length * s.cs + 6;
+  Aud.load(d.kind === "audio" ? r.pv : null, r.pv2); s.cs = (d.kind === "audio" ? 7 : d.kind === "blur" ? 3.2 : d.kind === "scramble" ? 7 : d.kind === "photo" ? 8 : 6) * clueSpeed(); const [grace, slow] = pace(d); s.grace = grace; s.cs *= slow; s.total = grace + (d.kind === "photo" ? 3 * s.cs : s.clues.length * s.cs + 6 * slow);
   if (s.mix) { setTheme(curWorld()); }
   renderQuiz(); if (Q.timer) clearInterval(Q.timer); Q.timer = setInterval(tickQuiz, 250); Net.sync();   /* not stopQuiz(): that would also stop this round's song */
 }
-const worth = () => { const s = Q.s; return Math.max(100, Math.round(1000 * (1 - s.elapsed / s.total) * (curDef().kind === "scramble" ? Math.max(0.4, 1 - 0.15 * s.hn) : 1))); };
+const worth = () => { const s = Q.s, g = s.grace || 0; return Math.max(100, Math.round(1000 * (1 - Math.max(0, s.elapsed - g) / (s.total - g)) * (curDef().kind === "scramble" ? Math.max(0.4, 1 - 0.15 * s.hn) : 1))); };
 const shownCount = () => { const s = Q.s, k = curDef().kind; return k === "photo" ? Math.min(s.clues.length, (S.diff === "easy" ? 1 : 0) + Math.floor(s.elapsed / s.cs)) : k === "scramble" ? Math.min(s.clues.length, startClues() + s.hn) : Math.min(s.clues.length, (k === "audio" ? 1 : startClues()) + Math.floor(s.elapsed / s.cs)); };
 function tickQuiz() {
   const s = Q.s; if (!s || s.phase !== "run") return; if (!$("#qMeter")) { stopQuiz(); return; }
@@ -3978,6 +4063,7 @@ document.addEventListener("click", (e) => {
   if (t.dataset.wplay) { if (WikiAud.a) WikiAud.a.pause(); WikiAud.a = new Audio(t.dataset.wplay); WikiAud.a.play().catch(() => {}); return; }
   if (t.dataset.go) { Snd.tick(); const to = t.dataset.go; if (to.startsWith("w-") && to.split("-").length === 2) { loadingScreen(to.slice(2), () => go(to, e)); return; } go(to, e); return; }
   if (t.dataset.game) { Snd.tick(); go(`w-${S.world}-${t.dataset.game}`, e); return; }
+  if (t.dataset.kdiff) { try { localStorage.setItem("gp_kdiff", t.dataset.kdiff); } catch (x) { /* blocked */ } S.diff = t.dataset.kdiff === "all" ? "medium" : t.dataset.kdiff; Snd.tick(); document.querySelectorAll("[data-kdiff]").forEach((b) => b.setAttribute("aria-pressed", b.dataset.kdiff === t.dataset.kdiff)); return; }
   if (t.dataset.diff) { S.diff = t.dataset.diff; try { localStorage.setItem("gp_diff", S.diff); } catch (x) { /* blocked */ } Snd.tick(); document.querySelectorAll("[data-diff]").forEach((b) => b.setAttribute("aria-pressed", b.dataset.diff === S.diff)); $("#diffNote").textContent = DIFFNOTE[S.diff]; return; }
   if (t.dataset.mode) { startMode(t.dataset.mode); return; }
   if (t.id === "gamesBack") { if (Q.s && Q.s.redo) { Q.s = null; go("home"); return; } if (Q.s && Q.s.mix) { const back = Q.s.marathon ? "w-" + Q.s.marathon : "mix"; Q.s = null; go(back); return; } go("w-" + S.world); return; }
@@ -6316,12 +6402,12 @@ const Party = {
   next() {
     const h = this.h; if (h.round >= PARTY_ROUNDS) { h.phase = "done"; this.publish(); return; }
     const q = this.question(); if (!q) { h.phase = "done"; this.publish(); return; }
-    h.q = q; h.round++; h.phase = "ask"; h.elapsed = 0; h.players.forEach((p) => { p.got = false; p.fb = ""; p.tries = 0; }); this.publish();
+    h.q = q; h.round++; h.phase = "ask"; h.elapsed = 0; [h.grace, h.slow] = pace(q.d); h.secs = Math.round(h.grace + PARTY_SECS * h.slow); h.players.forEach((p) => { p.got = false; p.fb = ""; p.tries = 0; }); this.publish();
   },
   here() { const t = Date.now(); return this.h.players.filter((p) => p.pid === "host" || t - p.seen < 20000); },
   tick() {
     const h = this.h; if (!h) return;
-    if (h.phase === "ask") { h.elapsed += 0.5; if (h.elapsed >= PARTY_SECS || this.here().every((p) => p.got)) { h.phase = "reveal"; h.wait = 6; } }
+    if (h.phase === "ask") { h.elapsed += 0.5; if (h.elapsed >= h.secs || this.here().every((p) => p.got)) { h.phase = "reveal"; h.wait = 6; } }
     else if (h.phase === "reveal") { h.wait -= 0.5; if (h.wait <= 0) return this.next(); }
     if (Math.round(h.elapsed * 2) % 2 === 0) this.publish();
   },
@@ -6332,15 +6418,15 @@ const Party = {
     let ok = nameOK(t, ans, altsFor(d, x, ans));
     if (!ok) { const m = resolveGuess(t, suggestPool(d, w), (y) => y.n); ok = !!m && qnorm(m.n) === qnorm(ans); }
     p.tries++;
-    if (ok) { const pts = Math.max(100, Math.round(1000 * (1 - h.elapsed / PARTY_SECS))); p.score += pts; p.got = true; p.fb = `Right! +${pts}`; }
+    if (ok) { const pts = Math.max(100, Math.round(1000 * (1 - Math.max(0, h.elapsed - h.grace) / (h.secs - h.grace)))); p.score += pts; p.got = true; p.fb = `Right! +${pts}`; }
     else { p.score = Math.max(0, p.score - 50); p.fb = "Not that. Try again."; }
     this.publish();
   },
   view() {
-    const h = this.h, q = h.q, s = { phase: h.phase, round: h.round, rounds: PARTY_ROUNDS, world: this.world, left: Math.max(0, Math.ceil(PARTY_SECS - h.elapsed)),
+    const h = this.h, q = h.q, s = { phase: h.phase, round: h.round, rounds: PARTY_ROUNDS, world: this.world, left: Math.max(0, Math.ceil((h.secs || PARTY_SECS) - h.elapsed)),
       players: h.players.map((p) => ({ pid: p.pid, n: p.n, score: p.score, got: p.got, fb: p.fb, tries: p.tries, here: p.pid === "host" || Date.now() - p.seen < 20000 })) };
     if (q && (h.phase === "ask" || h.phase === "reveal")) {
-      const kind = q.d.kind, n = kind === "photo" ? Math.floor(h.elapsed / (PARTY_SECS / 3)) : 1 + Math.floor(h.elapsed / (PARTY_SECS / (q.clues.length + 1)));
+      const kind = q.d.kind, n = kind === "photo" ? Math.floor(h.elapsed / (h.secs / 3)) : 1 + Math.floor(h.elapsed / (h.secs / (q.clues.length + 1)));
       s.game = q.d.name; s.img = q.img; s.blur = kind === "blur" && h.phase === "ask" ? BLUR[Math.min(BLUR.length - 1, Math.floor(h.elapsed / 4))] : 0;
       s.clues = h.phase === "reveal" ? q.clues : q.clues.slice(0, n);
       if (h.phase === "reveal") s.answer = q.ans;
@@ -6785,6 +6871,352 @@ const I18N = {
 }; }
 document.addEventListener("click", (e) => { const t = e.target.closest("button[data-lang]"); if (!t) return; try { localStorage.setItem("gp_lang", t.dataset.lang); } catch (x) { /* blocked */ } location.reload(); });
 I18N.start();
+
+/* Opening trainer: learn an opening move by move on a board, play the moves yourself, or name it from the position.
+   Lines, names and ECO codes are lichess-org/chess-openings (CC0), built by pipelines/openings_trainer.py. */
+const OPL = { fam: null, line: null, ply: 0, flip: false, timer: null, level: "All", side: "All", quiz: null, drill: null, sel: null };
+const OP_LEVELS = ["All", "Beginner", "Intermediate", "Advanced", "Expert"];
+const opFams = () => (window.OPENINGS && window.OPENINGS.families) || [];
+const opMoves = (pgn) => pgn.split(/\s+/).filter((t) => t && !/^\d+\.+$/.test(t));
+function opAt(moves, n) { const c = new Chess(); let last = null; for (let i = 0; i < n; i++) last = c.move(moves[i], { sloppy: true }); return { c, last }; }
+const opKey = (c) => c.fen().split(" ").slice(0, 3).join(" ");
+let opIndexCache = null;
+function opIndex() {
+  if (opIndexCache) return opIndexCache; opIndexCache = new Map();
+  opFams().forEach((f) => f.lines.forEach((l) => { const mv = opMoves(l.pgn), k = opKey(opAt(mv, mv.length).c); if (!opIndexCache.has(k)) opIndexCache.set(k, l); }));
+  return opIndexCache;
+}
+/* the name of the position: the deepest named position reached so far, so it sharpens as the moves are played */
+function opNameAt(moves, ply) { for (let p = ply; p > 0; p--) { const hit = opIndex().get(opKey(opAt(moves, p).c)); if (hit) return hit; } return null; }
+function opStop() { clearInterval(OPL.timer); clearInterval(OPL.clock); OPL.timer = OPL.clock = null; }
+
+function opBoard(c, last, o = {}) {
+  const b = c.board(), order = o.flip ? [7, 6, 5, 4, 3, 2, 1, 0] : [0, 1, 2, 3, 4, 5, 6, 7]; let h = "";
+  order.forEach((r, ri) => order.forEach((f, fi) => {
+    const pc = b[r][f], sq = "abcdefgh"[f] + (8 - r);
+    h += `<i ${o.tap ? `data-opsq="${sq}" role="button" tabindex="0" aria-label="${sq}${pc ? ` ${pc.color === "w" ? "white" : "black"} ${pc.type}` : ""}"` : ""} class="${(r + f) % 2 ? "d" : "l"}${last && (last.from === sq || last.to === sq) ? " last" : ""}${o.sel === sq ? " sel" : ""}${o.tgts && o.tgts.includes(sq) ? " tgt" : ""}${o.hint === sq ? " sel" : ""}">${pc ? `<b class="pcz pc-${pc.color}${pc.type}"></b>` : ""}${!o.mini && fi === 0 ? `<span class="co r">${8 - r}</span>` : ""}${!o.mini && ri === 7 ? `<span class="co f">${"abcdefgh"[f]}</span>` : ""}</i>`;
+  }));
+  return `<div class="opb${o.mini ? " mini" : ""}">${h}</div>`;
+}
+
+const opShell = (title, body) => { $("#room").innerHTML = `<div class="card opwrap">${gamesBar(title)}${body}</div>`; };
+function opList() {
+  opStop(); OPL.fam = OPL.line = OPL.quiz = OPL.drill = null; document.body.classList.add("gameopen");
+  const done = prof().opdone || {};
+  const fams = opFams().filter((f) => (OPL.level === "All" || f.level === OPL.level) && (OPL.side === "All" || f.side === OPL.side));
+  const chips = (list, cur, key) => `<div class="diffbar" role="group" aria-label="${key}">${list.map((x) => `<button type="button" class="chip" data-op="${key}" data-v="${x}" aria-pressed="${x === cur}">${x}</button>`).join("")}</div>`;
+  const n = opFams().reduce((s, f) => s + f.lines.length, 0);
+  opShell("Opening trainer", `<p class="sub">${opFams().length} openings and ${n} named lines. Pick one to walk through it on the board, play the moves yourself, or test whether you can name them.</p>
+    <div class="row opmodes"><button type="button" class="btn" data-op="quiz">Name the opening</button><button type="button" class="btn ghost" data-op="drillrandom">Practise a random line</button></div>
+    <div class="label">Level</div>${chips(OP_LEVELS, OPL.level, "level")}<div class="label">Who chooses it</div>${chips(["All", "White", "Black"], OPL.side, "side")}
+    <div class="opgrid">${fams.map((f) => { const mv = opMoves(f.lines[0].pgn), at = opAt(mv, mv.length), got = f.lines.filter((l) => done[l.n]).length;
+      return `<button type="button" class="opcard" data-op="open" data-v="${esc(f.name)}">${opBoard(at.c, at.last, { mini: true, flip: f.side === "Black" })}<b>${esc(f.name)}</b><span>${f.level} · ${f.side} · ${f.lines.length} ${f.lines.length > 1 ? "lines" : "line"}${got ? ` · ${got} learned` : ""}</span></button>`; }).join("")}</div>
+    <p class="fine">Moves and names: Lichess opening data (CC0). Levels are a judgement of how much there is to know, not a rating of the opening.</p>`);
+}
+const opSub = (f, l) => (l.n === f.name ? "Main line" : l.n.startsWith(f.name + ": ") ? l.n.slice(f.name.length + 2) : l.n);
+function opOpen(name, lineName) {
+  opStop(); const f = opFams().find((x) => x.name === name); if (!f) return opList();
+  OPL.fam = f; OPL.line = f.lines.find((l) => l.n === lineName) || f.lines[0]; OPL.ply = 0; OPL.flip = f.side === "Black"; OPL.drill = OPL.quiz = null; opStudy();
+}
+function opStudy() {
+  const f = OPL.fam, l = OPL.line, mv = opMoves(l.pgn), at = opAt(mv, OPL.ply), here = opNameAt(mv, OPL.ply);
+  const list = mv.map((m, i) => `${i % 2 === 0 ? `<small>${i / 2 + 1}.</small>` : ""}<button type="button" class="opmv${i + 1 === OPL.ply ? " on" : ""}" data-op="ply" data-v="${i + 1}">${esc(m)}</button>`).join("");
+  opShell(esc(f.name), `<div class="opcols"><div>
+      <div class="opname" aria-live="polite">${here ? `<b>${esc(here.n)}</b> <span class="fine">ECO ${here.eco}</span>` : `<span class="fine">${OPL.ply ? "No named opening yet" : "Starting position"}</span>`}</div>
+      ${opBoard(at.c, at.last, { flip: OPL.flip })}
+      <div class="opctl"><button type="button" data-op="first" aria-label="Back to the start">⏮</button><button type="button" data-op="prev" aria-label="Previous move">◀</button><button type="button" data-op="play" aria-label="Play the line">${OPL.timer ? "❚❚" : "▶"}</button><button type="button" data-op="next" aria-label="Next move">▶▏</button><button type="button" data-op="last" aria-label="To the end">⏭</button><button type="button" data-op="flip" aria-label="Flip the board">⇅</button></div>
+      <div class="opmoves">${list}</div></div>
+    <div><div class="label">${f.level} · chosen by ${f.side}</div><p class="sub">${esc(f.idea)}</p>
+      <div class="label">Lines</div><div class="diffbar oplines">${f.lines.map((x) => `<button type="button" class="chip" data-op="line" data-v="${esc(x.n)}" aria-pressed="${x === l}">${esc(opSub(f, x))}</button>`).join("")}</div>
+      <div class="row opmodes"><button type="button" class="btn" data-op="drill">Play these moves yourself</button><button type="button" class="btn ghost" data-op="list">All openings</button></div></div></div>`);
+}
+function opStep(to) { const n = opMoves(OPL.line.pgn).length; const next = Math.max(0, Math.min(n, to)); if (next !== OPL.ply && next > 0) Snd.tick(); OPL.ply = next; opStudy(); }
+function opPlay() {
+  if (OPL.timer) { opStop(); return opStudy(); }
+  if (OPL.ply >= opMoves(OPL.line.pgn).length) OPL.ply = 0;
+  OPL.timer = setInterval(() => { if (!$(".opwrap") || !OPL.line) return opStop(); opStep(OPL.ply + 1); if (OPL.ply >= opMoves(OPL.line.pgn).length) { opStop(); opStudy(); } }, 900);
+  opStudy();
+}
+
+/* practise: you play the moves of the side that chooses the opening, the book answers */
+function opDrill(f, l) {
+  opStop(); OPL.fam = f; OPL.line = l; OPL.quiz = null; OPL.sel = null;
+  OPL.drill = { ply: 0, me: f.side === "White" ? "w" : "b", miss: 0, wrong: 0, msg: "" }; opDrillPaint(); opDrillReply();
+}
+function opDrillReply() {
+  const d = OPL.drill, l = OPL.line; if (!d) return; const mv = opMoves(l.pgn);
+  if (d.ply >= mv.length) return;
+  if ((d.ply % 2 ? "b" : "w") !== d.me) setTimeout(() => { if (OPL.drill !== d || !$(".opwrap")) return; d.ply++; Snd.tick(); opDrillPaint(); opDrillReply(); }, 550);
+}
+function opDrillPaint() {
+  const d = OPL.drill, l = OPL.line, f = OPL.fam, mv = opMoves(l.pgn), at = opAt(mv, d.ply), over = d.ply >= mv.length;
+  const mine = !over && (d.ply % 2 ? "b" : "w") === d.me;
+  const tgts = OPL.sel ? at.c.moves({ square: OPL.sel, verbose: true }).map((m) => m.to) : [];
+  const hint = mine && d.miss >= 2 ? opAt(mv, d.ply + 1).last.from : null;
+  opShell(esc(l.n), `<div class="opcols"><div>${opBoard(at.c, at.last, { flip: d.me === "b", tap: mine, sel: OPL.sel, tgts, hint })}</div>
+    <div><div class="label">You play ${d.me === "w" ? "White" : "Black"} · move ${Math.min(mv.length, d.ply + 1)} of ${mv.length}</div>
+    <p class="sub" aria-live="polite">${over ? `<b>Line complete.</b> ${d.wrong ? `${d.wrong} wrong ${d.wrong > 1 ? "tries" : "try"} on the way.` : "No mistakes."}` : d.msg || (mine ? "Your move. Tap a piece, then its square." : "The book is replying…")}</p>
+    <p class="fine">${esc(f.idea)}</p>
+    <div class="row opmodes">${over ? `<button type="button" class="btn" data-op="drillnext">Next line</button><button type="button" class="btn ghost" data-op="drill">Again</button>` : ""}<button type="button" class="btn ghost" data-op="back">Study this line</button><button type="button" class="btn ghost" data-op="list">All openings</button></div></div></div>`);
+}
+function opTap(sq) {
+  const d = OPL.drill; if (!d) return; const mv = opMoves(OPL.line.pgn), at = opAt(mv, d.ply), pc = at.c.get(sq);
+  if (pc && pc.color === d.me) { OPL.sel = OPL.sel === sq ? null : sq; return opDrillPaint(); }
+  if (!OPL.sel) return;
+  const want = opAt(mv, d.ply + 1).last, ok = want.from === OPL.sel && want.to === sq;
+  const legal = at.c.moves({ square: OPL.sel, verbose: true }).some((m) => m.to === sq);
+  OPL.sel = null; if (!legal) return opDrillPaint();
+  if (!ok) { d.miss++; d.wrong++; Snd.wrong(); d.msg = d.miss >= 2 ? `The book move is <b>${esc(want.san)}</b>. Play it.` : "Legal, but not this line. Try again."; return opDrillPaint(); }
+  d.ply++; d.miss = 0; d.msg = ""; Snd.right(); opDrillPaint();
+  if (d.ply >= mv.length) { const p = prof(); p.opdone = p.opdone || {}; if (!p.opdone[OPL.line.n]) { p.opdone[OPL.line.n] = 1; saveProf(); addXP(15, "chess"); } return; }
+  opDrillReply();
+}
+
+/* name it: the pieces move on the board, you buzz in when you know it, then pick one of four names; the earlier the buzz, the more it is worth */
+const opAll = () => opFams().flatMap((f) => f.lines.map((l) => ({ f, l })));
+function opQuizStart() {
+  opStop(); const pool = opAll().filter((x) => OPL.level === "All" || x.f.level === OPL.level);
+  OPL.drill = null; OPL.quiz = { list: shuffle(pool).slice(0, 10), i: 0, score: 0, right: 0 }; addPlay("chess"); opQuizRound();
+}
+/* wrong answers come from other families, those that begin with the same first move before the rest */
+function opChoices(cur) {
+  const first = opMoves(cur.l.pgn)[0], used = new Set([cur.f.name]), out = [cur.l.n];
+  const others = shuffle(opAll().filter((x) => x.f !== cur.f));
+  others.sort((a, b) => Number(opMoves(b.l.pgn)[0] === first) - Number(opMoves(a.l.pgn)[0] === first));
+  others.forEach((x) => { if (out.length < 4 && !used.has(x.f.name)) { used.add(x.f.name); out.push(x.l.n); } });
+  return shuffle(out);
+}
+function opQuizRound() {
+  const q = OPL.quiz; opStop();
+  if (q.i >= q.list.length) {
+    const p = prof(), k = "chess:opening"; if (!p.best[k] || q.score > p.best[k].score) { p.best[k] = { score: q.score, t: Date.now() }; saveProf(); }
+    return opShell("Name the opening", `<h3 style="font-size:34px">${q.score.toLocaleString()} points</h3><p class="sub">${q.right} of ${q.list.length} named. Best: ${p.best[k].score.toLocaleString()}.</p><div class="row opmodes"><button type="button" class="btn" data-op="quiz">Play again</button><button type="button" class="btn ghost" data-op="list">Learn the openings</button></div>`);
+  }
+  q.cur = q.list[q.i]; q.ply = 1; q.done = null; q.out = []; q.buzzed = false; q.note = ""; q.choices = opChoices(q.cur); opQuizPaint(); opQuizRun();
+}
+function opQuizRun() {
+  const q = OPL.quiz, total = opMoves(q.cur.l.pgn).length; opStop();
+  OPL.timer = setInterval(() => { if (!$("#opQB") || q.done) return opStop(); if (q.ply < total) { q.ply++; Snd.tick(); opQuizBoard(); } }, 1100);
+}
+function opQuizBoard() {
+  const q = OPL.quiz, mv = opMoves(q.cur.l.pgn), at = opAt(mv, q.ply), el = $("#opQB"); if (!el) return;
+  el.innerHTML = opBoard(at.c, at.last, {}) + `<div class="opmoves">${mv.slice(0, q.ply).map((m, i) => `${i % 2 === 0 ? `<small>${i / 2 + 1}.</small>` : ""}<span>${esc(m)}</span>`).join(" ")}</div>`;
+}
+/* buzzing freezes the board and starts an 8-second clock to answer */
+function opBuzz() {
+  const q = OPL.quiz; if (!q || q.done || q.buzzed) return; opStop(); q.buzzed = true; q.left = 8; Snd.tick(); opQuizPaint();
+  const first = $(".opans:not(:disabled)"); if (first) first.focus({ preventScroll: true });
+  OPL.clock = setInterval(() => { if (!$("#opClock")) return opStop(); q.left--; $("#opClock").textContent = q.left; if (q.left <= 0) opMiss("Too slow."); }, 1000);
+}
+/* a wrong or late answer costs that pick; the moves carry on, and the third miss ends the round */
+function opMiss(why) {
+  const q = OPL.quiz; opStop(); q.buzzed = false; Snd.wrong();
+  if (why) q.out.push("");
+  if (q.out.length >= 3) { q.done = `It was <b>${esc(q.cur.l.n)}</b> (ECO ${q.cur.l.eco}).`; return opQuizPaint(); }
+  q.note = why || "Wrong. The moves carry on; buzz again."; opQuizPaint(); opQuizRun();
+}
+function opQuizPaint() {
+  const q = OPL.quiz;
+  const answers = q.choices.map((n) => {
+    const cls = q.done && n === q.cur.l.n ? " right" : q.out.includes(n) ? " wrong" : "";
+    return `<button type="button" class="opans${cls}" data-op="pick" data-v="${esc(n)}"${q.done || q.out.includes(n) ? " disabled" : ""}>${esc(n)}</button>`;
+  }).join("");
+  opShell("Name the opening", `<div class="qhud"><span class="label">Round ${q.i + 1} of ${q.list.length}</span><span class="num qscore"><b>${q.score}</b></span></div>
+    <div class="opcols"><div id="opQB"></div><div>
+    <p class="sub" aria-live="polite">${q.done || (q.buzzed ? `Which opening is it? <b class="num" id="opClock">${q.left}</b>` : esc(q.note || "Watch the pieces. Buzz when you know it."))}</p>
+    ${q.done || q.buzzed ? `<div class="opchoices">${answers}</div>` : `<button type="button" class="opbuzz" data-op="buzz">BUZZ</button>`}
+    ${q.done ? `<p class="fine">${esc(q.cur.f.idea)}</p><div class="row opmodes"><button type="button" class="btn" data-op="qnext" id="opQNext">${q.i + 1 >= q.list.length ? "See the result" : "Next"}</button></div>`
+      : q.buzzed ? "" : `<div class="row opmodes"><button type="button" class="btn ghost" data-op="replay">Replay the moves</button></div><p class="fine">Space bar also buzzes.</p>`}
+    </div></div>`);
+  if (q.done) q.ply = opMoves(q.cur.l.pgn).length;
+  opQuizBoard();
+}
+/* first try scores full, less the more moves you waited for; each wrong pick halves it */
+function opPick(name) {
+  const q = OPL.quiz; if (!q || q.done || !q.buzzed || q.out.includes(name)) return;
+  const { l } = q.cur, total = opMoves(l.pgn).length;
+  if (name !== l.n) { q.out.push(name); return opMiss(); }
+  opStop();
+  const pts = Math.round(1000 * (1 - 0.5 * (q.ply - 1) / Math.max(1, total)) / 2 ** q.out.length);
+  q.score += pts; q.right++; Snd.right(); addXP(10, "chess");
+  q.done = `Correct: <b>${esc(l.n)}</b> (ECO ${l.eco}). +${pts}`;
+  opQuizPaint(); const nx = $("#opQNext"); if (nx) nx.focus({ preventScroll: true });
+}
+
+document.addEventListener("click", (e) => {
+  const sq = e.target.closest && e.target.closest("[data-opsq]"); if (sq) return opTap(sq.dataset.opsq);
+  const t = e.target.closest && e.target.closest("[data-op]"); if (!t) return; const a = t.dataset.op, v = t.dataset.v;
+  if (a === "level") { OPL.level = v; opList(); } else if (a === "side") { OPL.side = v; opList(); }
+  else if (a === "open") opOpen(v); else if (a === "list") opList();
+  else if (a === "line") opOpen(OPL.fam.name, v);
+  else if (a === "first") { opStop(); opStep(0); } else if (a === "prev") { opStop(); opStep(OPL.ply - 1); } else if (a === "next") { opStop(); opStep(OPL.ply + 1); }
+  else if (a === "last") { opStop(); opStep(99); } else if (a === "ply") { opStop(); opStep(Number(v)); } else if (a === "play") opPlay(); else if (a === "flip") { OPL.flip = !OPL.flip; opStudy(); }
+  else if (a === "drill") opDrill(OPL.fam, OPL.line); else if (a === "back") { OPL.drill = null; OPL.ply = 0; opStudy(); }
+  else if (a === "drillrandom" || a === "drillnext") { const pool = opFams().filter((f) => OPL.level === "All" || f.level === OPL.level).flatMap((f) => f.lines.map((l) => ({ f, l }))), done = prof().opdone || {}, fresh = pool.filter((x) => !done[x.l.n] && x.l !== OPL.line), x = shuffle(fresh.length ? fresh : pool)[0]; if (x) opDrill(x.f, x.l); }
+  else if (a === "quiz") opQuizStart(); else if (a === "buzz") opBuzz(); else if (a === "pick") opPick(v); else if (a === "replay") { OPL.quiz.ply = 1; opQuizBoard(); opQuizRun(); } else if (a === "qnext") { OPL.quiz.i++; opQuizRound(); }
+});
+document.addEventListener("keydown", (e) => {
+  if (!$(".opwrap")) return;
+  if (e.code === "Space" && OPL.quiz && !OPL.quiz.done && !OPL.quiz.buzzed) { e.preventDefault(); return opBuzz(); }
+  if (e.key === "Enter" && e.target.dataset && e.target.dataset.opsq) return opTap(e.target.dataset.opsq);
+  if (!OPL.line || OPL.drill || OPL.quiz) return;
+  if (e.key === "ArrowRight") { opStop(); opStep(OPL.ply + 1); } else if (e.key === "ArrowLeft") { opStop(); opStep(OPL.ply - 1); }
+});
+window.addEventListener("hashchange", opStop);
+
+if (opFams().length) GAMES.chess.splice(1, 0, G("openlab", "Opening trainer", "openlab", { tag: "Walk through real openings on the board, play the moves yourself, then name them from the position.", pool: () => [{ id: "board", n: "Openings" }], min: 1 }));
+const openGameBeforeOp = openGame;
+openGame = function (id) {
+  const quiz = id === "opening" && S.world === "chess" && opFams().length;
+  if (id !== "openlab" && !quiz) return openGameBeforeOp(id);
+  S.game = id; stopQuiz(); Net.close(); Q.s = null; H.s = null; document.body.classList.remove("ingame"); OPL.level = "All"; OPL.side = "All";
+  if (quiz) { document.body.classList.add("gameopen"); opQuizStart(); } else opList();
+};
+
+/* Two games that are not quizzes, built from the same data for every category that can support them:
+   Connections (sort sixteen into four hidden groups) and Put in order (five things, earliest or smallest first).
+   An item is only used when the field a group or an order needs is actually in the data. */
+const decade = (y) => (y ? `${Math.floor(y / 10) * 10}s` : null);
+const many = (v) => (Array.isArray(v) ? v : v ? [v] : []);
+/* each attribute: [the group's title, the values an item has]. An item can sit in a puzzle only if it fits exactly one of the four chosen groups. */
+const CX = {
+  football: { kind: "player", attrs: [["Play for {v}", (x) => many(x.club), (x) => many(x.hist).map((h) => h.club || h)], ["From {v}", (x) => many(x.nat)], ["Born in the {v}", (x) => many(decade(x.born))]] },
+  basketball: { kind: "bplayer", attrs: [["{v} (latest team)", (x) => many(x.club), (x) => many(x.hist).map((h) => h.club || h)], ["From {v}", (x) => (x.nat && x.nat !== "United States" ? [x.nat] : [])], ["Born in the {v}", (x) => many(decade(x.born))], ["{v}s", (x) => many(x.pos)]] },
+  chess: { kind: "cplayer", attrs: [["From {v}", (x) => many(x.nat)], ["Born in the {v}", (x) => many(decade(x.born))], ["{v}", (x) => (x.champ ? ["World champions"] : [])]] },
+  kpop: { kind: "idol", attrs: [["Members of {v}", (x) => many(x.groups)], ["Born in {v}", (x) => many(x.born && String(x.born))]] },
+  anime: { kind: "character", attrs: [["Characters from {v}", (x) => many(x.anime)]] },
+  geography: { kind: "country", attrs: [["In {v}", (x) => many(x.continent)], ["Speak {v}", (x) => many(x.language)], ["Use the {v}", (x) => many(x.currency)]] },
+  history: { kind: "person", attrs: [["From {v}", (x) => many(x.ctry)], ["Born in the {v}", (x) => many(x.born && x.born > 0 ? `${Math.floor((x.born - 1) / 100) + 1}th century` : null)], ["{v}", (x) => many(x.occ)]] },
+  food: { kind: "dish", attrs: [["Dishes from {v}", (x) => many(x.origin)], ["Made with {v}", (x) => many(x.made)]] },
+};
+/* Put in order: [question, value, how to show it, the two ends] */
+const ORD = {
+  football: [["player", "Put these players in order of birth", (x) => x.born, String, ["born first", "born last"]]],
+  basketball: [["bplayer", "Put these players in order of birth", (x) => x.born, String, ["born first", "born last"]], ["bplayer", "Put these players in order of career points", (x) => x.pts, (v) => v.toLocaleString(), ["fewest", "most"]]],
+  chess: [["cplayer", "Put these grandmasters in order of birth", (x) => x.born, String, ["born first", "born last"]], ["cplayer", "Put these grandmasters in order of peak rating", (x) => x.peak, String, ["lowest", "highest"]]],
+  kpop: [["group", "Which group debuted first?", (x) => x.debut, String, ["debuted first", "debuted last"]], ["song", "Put these songs in order of release", (x) => x.date && Number(x.date.slice(0, 10).replace(/-/g, "")), (v) => `${String(v).slice(0, 4)}-${String(v).slice(4, 6)}`, ["released first", "released last"]]],
+  anime: [["anime", "Put these series in order of first airing", (x) => x.year, String, ["aired first", "aired last"]], ["anime", "Put these series in order of episode count", (x) => x.eps, String, ["fewest", "most"]]],
+  geography: [["country", "Put these countries in order of population", (x) => x.pop, (v) => (v >= 1e6 ? `${(v / 1e6).toFixed(1)}M` : v.toLocaleString()), ["smallest", "largest"]], ["country", "Put these countries in order of area", (x) => x.area, (v) => `${Math.round(v).toLocaleString()} km²`, ["smallest", "largest"]]],
+  history: [["event", "Put these events in order", (x) => x.year, (v) => (v < 0 ? `${-v} BC` : String(v)), ["earliest", "latest"]], ["invention", "Put these inventions in order", (x) => x.year, (v) => (v < 0 ? `${-v} BC` : String(v)), ["earliest", "latest"]]],
+};
+/* the slice of the fame ranking each level draws from */
+const BAND = { easy: [0, 0.25], medium: [0.05, 0.55], hard: [0.2, 0.85], elite: [0.45, 1] };
+function band(list) {
+  const all = list.slice().sort((a, b) => (b.fame || 0) - (a.fame || 0)).slice(0, 1200), pics = all.filter((x) => imgOf(x)), s = pics.length >= 60 ? pics : all;
+  const [a, b] = BAND[S.diff] || BAND.medium, out = s.slice(Math.floor(a * s.length), Math.ceil(b * s.length)); return out.length >= 24 ? out : s;
+}
+function seeded(str) { let h = 2166136261; for (const ch of str) h = Math.imul(h ^ ch.charCodeAt(0), 16777619); return () => { h += 0x6d2b79f5; let t = Math.imul(h ^ (h >>> 15), 1 | h); t ^= t + Math.imul(t ^ (t >>> 7), 61 | t); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; }
+const mixWith = (r, a) => { const b = a.slice(); for (let i = b.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [b[i], b[j]] = [b[j], b[i]]; } return b; };
+
+function cxBuild(w, r) {
+  const cfg = CX[w]; let pool = band(items(w, (x) => x.kind === cfg.kind && x.n));
+  if (w === "kpop") pool = items(w, (x) => x.kind === "idol" && x.n);
+  const groups = new Map();
+  cfg.attrs.forEach(([title, vals], a) => pool.forEach((x) => vals(x).forEach((v) => { const k = a + "|" + v; if (!groups.has(k)) groups.set(k, { a, v: String(v), title: title.replace("{v}", v), list: [] }); groups.get(k).list.push(x); })));
+  const cands = [...groups.values()].filter((g) => g.list.length >= 4);
+  const has = (x, g) => { const [, vals, past] = cfg.attrs[g.a]; return vals(x).map(String).includes(g.v) || (past ? past(x).map(String).includes(g.v) : false); };
+  for (let tries = 0; tries < 80; tries++) {
+    const chosen = [], names = new Set(), picks = [];
+    const byAttr = cfg.attrs.map((_, a) => mixWith(r, cands.filter((g) => g.a === a)));
+    const order = mixWith(r, byAttr.map((_, a) => a));
+    for (let k = 0; k < 24 && chosen.length < 4; k++) {
+      const list = byAttr[order[k % order.length]], g = list.pop(); if (!g) continue;
+      if (chosen.some((c) => c.title === g.title)) continue;
+      chosen.push(g);
+    }
+    if (chosen.length < 4) continue;
+    for (const g of chosen) {
+      const fit = mixWith(r, g.list.filter((x) => !names.has(x.n) && chosen.every((o) => o === g || !has(x, o)))).slice(0, 4);
+      if (fit.length < 4) break; fit.forEach((x) => names.add(x.n)); picks.push({ title: g.title, items: fit });
+    }
+    if (picks.length === 4) return picks;
+  }
+  return null;
+}
+const CXS = { s: null };
+function cxStart(w, daily) {
+  const date = new Date().toISOString().slice(0, 10), r = daily ? seeded("cx" + w + date) : Math.random;
+  const keep = S.diff; if (daily) S.diff = "medium"; const groups = cxBuild(w, r); S.diff = keep;
+  if (!groups) { $("#room").innerHTML = `<div class="card">${gamesBar("Connections")}<p class="sub">There is not enough data for a fair puzzle at this level. Try another level.</p></div>`; return; }
+  CXS.s = { w, daily: daily ? date : null, groups, tiles: mixWith(r, groups.flatMap((g, i) => g.items.map((x) => ({ x, g: i })))), sel: new Set(), found: [], lives: 4, msg: "", over: false };
+  document.body.classList.add("ingame"); addPlay(w); cxPaint();
+}
+function cxPaint() {
+  const s = CXS.s, left = s.tiles.filter((t) => !s.found.includes(t.g));
+  const group = (i, lost) => `<div class="cxdone c${i}${lost ? " lost" : ""}"><b>${esc(s.groups[i].title)}</b><span>${s.groups[i].items.map((x) => esc(x.n)).join(" · ")}</span></div>`;
+  const score = s.found.length * 500 + (s.found.length === 4 ? s.lives * 250 : 0);
+  $("#room").innerHTML = `<div class="card cxwrap">${gamesBar(s.daily ? "Connections · today's puzzle" : "Connections")}
+    <p class="sub">Sixteen names, four hidden groups of four. Pick four that belong together.</p>
+    ${s.found.map((i) => group(i, false)).join("")}${s.over ? s.groups.map((_, i) => (s.found.includes(i) ? "" : group(i, true))).join("") : ""}
+    ${s.over ? `<h3 style="font-size:30px;margin-top:14px">${s.found.length === 4 ? "Solved." : "Out of lives."} ${score.toLocaleString()} points</h3><div class="row opmodes"><button type="button" class="btn" data-cx="again">New puzzle</button>${s.daily ? "" : `<button type="button" class="btn ghost" data-cx="daily">Today's puzzle</button>`}</div>`
+    : `<div class="cxgrid">${left.map((t) => { const i = s.tiles.indexOf(t), img = imgOf(t.x); return `<button type="button" class="cxt${s.sel.has(i) ? " on" : ""}" data-cx="tile" data-v="${i}" aria-pressed="${s.sel.has(i)}">${img ? `<img src="${thumb(img)}" alt="" class="${t.x.logo || t.x.flag ? "contain" : ""}" loading="lazy">` : ""}<span>${esc(t.x.n)}</span></button>`; }).join("")}</div>
+      <div class="row cxbar"><span class="fine" aria-live="polite">${esc(s.msg)}</span><span class="cxlives" aria-label="${s.lives} mistakes left">${"●".repeat(s.lives)}${"○".repeat(4 - s.lives)}</span></div>
+      <div class="row opmodes"><button type="button" class="btn" data-cx="go" ${s.sel.size === 4 ? "" : "disabled"}>Submit</button><button type="button" class="btn ghost" data-cx="clear">Clear</button><button type="button" class="btn ghost" data-cx="shuffle">Shuffle</button></div>`}</div>`;
+}
+function cxSubmit() {
+  const s = CXS.s; if (s.over || s.sel.size !== 4) return;
+  const count = {}; [...s.sel].forEach((i) => { const g = s.tiles[i].g; count[g] = (count[g] || 0) + 1; });
+  const [g, n] = Object.entries(count).sort((a, b) => b[1] - a[1])[0];
+  if (n === 4) { s.found.push(Number(g)); s.sel.clear(); s.msg = ""; Snd.right(); addXP(10, s.w); }
+  else { s.lives--; s.msg = n === 3 ? "One away." : "Not a group."; Snd.wrong(); }
+  if (s.found.length === 4 || s.lives === 0) { s.over = true; const p = prof(), k = s.w + ":connect", score = s.found.length * 500 + (s.found.length === 4 ? s.lives * 250 : 0); if (!p.best[k] || score > p.best[k].score) { p.best[k] = { score, t: Date.now() }; saveProf(); } }
+  cxPaint();
+}
+
+const ORS = { s: null };
+function ordStart(w) { ORS.s = { w, round: 0, score: 0, rounds: 5, used: new Set() }; document.body.classList.add("ingame"); addPlay(w); ordRound(); }
+function ordRound() {
+  const s = ORS.s; s.round++; const sets = ORD[s.w]; const set = sets[(s.round - 1 + Math.floor(Math.random() * sets.length)) % sets.length], [kind, q, val] = set;
+  const pool = band(items(s.w, (x) => x.kind === kind && x.n && val(x) && !s.used.has(x.id)));
+  /* easier levels keep the values further apart, the hardest allows near neighbours */
+  const gap = { easy: 0.12, medium: 0.07, hard: 0.035, elite: 0 }[S.diff] ?? 0.07;
+  const all = pool.map(val).sort((a, b) => a - b), span = all[Math.floor(all.length * 0.95)] - all[Math.floor(all.length * 0.05)];
+  let pick = [];
+  for (let t = 0; t < 40 && pick.length < 5; t++) { pick = []; for (const x of shuffle(pool)) { if (pick.every((y) => val(y) !== val(x) && Math.abs(val(y) - val(x)) >= span * gap * (t > 20 ? 0.3 : 1) && y.n !== x.n)) pick.push(x); if (pick.length === 5) break; } }
+  pick.forEach((x) => s.used.add(x.id)); s.set = set; s.q = q; s.cards = pick; s.order = []; s.done = false; ordPaint();
+}
+function ordPaint() {
+  const s = ORS.s, [, , val, show, ends] = s.set, truth = s.cards.slice().sort((a, b) => val(a) - val(b));
+  const card = (x, i) => { const img = imgOf(x), at = s.order.indexOf(i), right = s.done && truth[at] === x;
+    return `<button type="button" class="orc${at >= 0 ? " on" : ""}${s.done ? (right ? " ok" : " no") : ""}" data-ord="pick" data-v="${i}" ${s.done ? "disabled" : ""}>${at >= 0 ? `<em>${at + 1}</em>` : ""}${img ? `<img src="${thumb(img)}" alt="" class="${x.logo || x.flag ? "contain" : ""}">` : ""}<b>${esc(x.n)}</b>${x.by && x.kind === "song" ? `<small>${esc(x.by)}</small>` : ""}${s.done ? `<small>${esc(show(val(x)))} · position ${truth.indexOf(x) + 1}</small>` : ""}</button>`; };
+  if (s.over) { const p = prof(), k = s.w + ":order"; if (!p.best[k] || s.score > p.best[k].score) { p.best[k] = { score: s.score, t: Date.now() }; saveProf(); }
+    $("#room").innerHTML = `<div class="card">${gamesBar("Put in order")}<h3 style="font-size:34px">${s.score.toLocaleString()} points</h3><p class="sub">Out of 5,000. Best: ${p.best[k].score.toLocaleString()}.</p><div class="row opmodes"><button type="button" class="btn" data-ord="again">Play again</button></div></div>`; return; }
+  $("#room").innerHTML = `<div class="card orwrap">${gamesBar("Put in order")}<div class="qhud"><span class="label">Round ${s.round} of ${s.rounds}</span><span class="num qscore"><b>${s.score}</b></span></div>
+    <p class="sub">${esc(s.q)}. Tap them from <b>${ends[0]}</b> to <b>${ends[1]}</b>.</p>
+    <div class="orgrid">${s.cards.map(card).join("")}</div>
+    <div class="row opmodes">${s.done ? `<span class="sub">${s.hits} of 5 in the right place.</span><button type="button" class="btn" data-ord="next">${s.round >= s.rounds ? "See the result" : "Next round"}</button>` : `<button type="button" class="btn" data-ord="check" ${s.order.length === 5 ? "" : "disabled"}>Check</button><button type="button" class="btn ghost" data-ord="clear">Clear</button>`}</div></div>`;
+}
+
+document.addEventListener("click", (e) => {
+  const c = e.target.closest && e.target.closest("[data-cx]");
+  if (c) { const a = c.dataset.cx, s = CXS.s;
+    if (a === "tile") { const i = Number(c.dataset.v); if (s.sel.has(i)) s.sel.delete(i); else if (s.sel.size < 4) s.sel.add(i); Snd.tick(); cxPaint(); }
+    else if (a === "go") cxSubmit(); else if (a === "clear") { s.sel.clear(); cxPaint(); } else if (a === "shuffle") { s.tiles = shuffle(s.tiles); s.sel.clear(); cxPaint(); }
+    else if (a === "again") cxStart(s.w, false); else if (a === "daily") cxStart(s.w, true); return; }
+  const o = e.target.closest && e.target.closest("[data-ord]"); if (!o) return; const a = o.dataset.ord, s = ORS.s;
+  if (a === "pick") { const i = Number(o.dataset.v), at = s.order.indexOf(i); if (at >= 0) s.order.splice(at, 1); else s.order.push(i); Snd.tick(); ordPaint(); }
+  else if (a === "clear") { s.order = []; ordPaint(); }
+  else if (a === "check") { const [, , val] = s.set, truth = s.cards.slice().sort((x, y) => val(x) - val(y)); s.hits = s.order.filter((i, k) => s.cards[i] === truth[k]).length; s.score += s.hits * 200; s.done = true; (s.hits === 5 ? Snd.right : Snd.wrong).call(Snd); if (s.hits) addXP(s.hits * 2, s.w); ordPaint(); }
+  else if (a === "next") { if (s.round >= s.rounds) { s.over = true; ordPaint(); } else ordRound(); }
+  else if (a === "again") ordStart(s.w);
+});
+
+Object.keys(CX).forEach((w) => GAMES[w] && GAMES[w].push(G("connect", "Connections", "connect", { tag: "Sixteen names, four hidden groups. Find what links them before you run out of mistakes.", pool: () => items(w, (x) => x.kind === CX[w].kind && imgOf(x)), min: 1 })));
+Object.keys(ORD).forEach((w) => GAMES[w] && GAMES[w].push(G("order", "Put in order", "order", { tag: "Five at a time. Line them up from first to last.", pool: () => items(w, (x) => x.kind === ORD[w][0][0] && imgOf(x)), min: 1 })));
+const openGameBeforePx = openGame;
+openGame = function (id) {
+  if (id !== "connect" && id !== "order") return openGameBeforePx(id);
+  const w = S.world, g = gameOf(w, id); S.game = id; stopQuiz(); Net.close(); Q.s = null; H.s = null; document.body.classList.remove("ingame");
+  try { S.diff = localStorage.getItem("gp_diff") || "medium"; } catch (e) { /* storage blocked */ }
+  const note = `<div class="label" style="margin-top:14px">Difficulty</div><div class="diffbar" role="group" aria-label="Difficulty">${DIFFS.map(([k]) => `<button type="button" class="chip" data-diff="${k}" data-px="1" aria-pressed="${S.diff === k}">${diffName(k)}</button>`).join("")}</div><p class="fine">${id === "connect" ? "Easier levels use better known names." : "Easier levels use better known names with values further apart."}</p>`;
+  $("#room").innerHTML = `<div class="card">${gamesBar(esc(g.name))}<p class="sub">${esc(g.tag)}</p>${w === "kpop" && id === "connect" ? "" : note}
+    <div class="row opmodes">${id === "connect" ? `<button type="button" class="btn" data-px="daily">Today's puzzle</button><button type="button" class="btn ghost" data-px="new">Random puzzle</button>` : `<button type="button" class="btn" data-px="order">Start: five rounds</button>`}</div></div>`;
+  document.body.classList.add("gameopen"); Snd.mode("game");
+};
+document.addEventListener("click", (e) => {
+  const b = e.target.closest && e.target.closest("button[data-px]"); if (!b || b.dataset.diff) return;
+  if (b.dataset.px === "order") ordStart(S.world); else cxStart(S.world, b.dataset.px === "daily");
+});
 
 /* Shelves: one card per idea. Games that share a mechanic are versions of one card, picked with chips on its start screen.
    Nothing is removed: every game keeps its id, address, scores and leaderboard. To undo a merge, delete its line in SHELF.
